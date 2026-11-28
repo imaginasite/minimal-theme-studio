@@ -1033,6 +1033,8 @@ Il fonctionne sans le plugin. Les guides, fonds cyan et poignées ne sont pas ex
 
 ## Sources et vérification
 
+À la racine du dépôt, lancez `php tools/build-release.php` pour produire le ZIP installable dans `dist/`. Il contient les fichiers du plugin, ses ressources, la licence et le `readme.txt` WordPress.org. Les tests, les rapports de validation et la documentation de développement restent dans le dépôt.
+
 Le ZIP installable contient toutes les sources non minifiées :
 
 - `includes/class-mts-hierarchy.php` : répartition des rangs et des préréglages typographiques ;

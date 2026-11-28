@@ -6,16 +6,16 @@ class MTS_Fonts {
     /** Stable slugs keep projects independent of native database IDs. Original OFL font binaries. */
     public static function bundled() {
         $definitions = array(
-            'libre-baskerville' => array('Libre Baskerville', 'serif', '400 700', 'LibreBaskerville[wght].ttf', 'LibreBaskerville-Italic[wght].ttf'),
-            'source-sans-3' => array('Source Sans 3', 'sans-serif', '200 900', 'SourceSans3[wght].ttf', 'SourceSans3-Italic[wght].ttf'),
-            'eb-garamond' => array('EB Garamond', 'serif', '400 800', 'EBGaramond[wght].ttf', 'EBGaramond-Italic[wght].ttf'),
+            'libre-baskerville' => array('Libre Baskerville', 'serif', '400 700', 'LibreBaskerville-Variable.ttf', 'LibreBaskerville-Italic-Variable.ttf'),
+            'source-sans-3' => array('Source Sans 3', 'sans-serif', '200 900', 'SourceSans3-Variable.ttf', 'SourceSans3-Italic-Variable.ttf'),
+            'eb-garamond' => array('EB Garamond', 'serif', '400 800', 'EBGaramond-Variable.ttf', 'EBGaramond-Italic-Variable.ttf'),
             'instrument-serif' => array('Instrument Serif', 'serif', '400', 'InstrumentSerif-Regular.ttf', 'InstrumentSerif-Italic.ttf'),
-            'work-sans' => array('Work Sans', 'sans-serif', '100 900', 'WorkSans[wght].ttf', 'WorkSans-Italic[wght].ttf'),
-            'open-sans' => array('Open Sans', 'sans-serif', '300 800', 'OpenSans[wdth,wght].ttf', 'OpenSans-Italic[wdth,wght].ttf'),
-            'outfit' => array('Outfit', 'sans-serif', '100 900', 'Outfit[wght].ttf', null),
+            'work-sans' => array('Work Sans', 'sans-serif', '100 900', 'WorkSans-Variable.ttf', 'WorkSans-Italic-Variable.ttf'),
+            'open-sans' => array('Open Sans', 'sans-serif', '300 800', 'OpenSans-Variable.ttf', 'OpenSans-Italic-Variable.ttf'),
+            'outfit' => array('Outfit', 'sans-serif', '100 900', 'Outfit-Variable.ttf', null),
             'poppins' => array('Poppins', 'sans-serif', '400', array('100'=>'Poppins-Thin.ttf', '200'=>'Poppins-ExtraLight.ttf', '300'=>'Poppins-Light.ttf', '400'=>'Poppins-Regular.ttf', '500'=>'Poppins-Medium.ttf', '600'=>'Poppins-SemiBold.ttf', '700'=>'Poppins-Bold.ttf', '800'=>'Poppins-ExtraBold.ttf', '900'=>'Poppins-Black.ttf'), array('100'=>'Poppins-ThinItalic.ttf', '200'=>'Poppins-ExtraLightItalic.ttf', '300'=>'Poppins-LightItalic.ttf', '400'=>'Poppins-Italic.ttf', '500'=>'Poppins-MediumItalic.ttf', '600'=>'Poppins-SemiBoldItalic.ttf', '700'=>'Poppins-BoldItalic.ttf', '800'=>'Poppins-ExtraBoldItalic.ttf', '900'=>'Poppins-BlackItalic.ttf')),
-            'inter' => array('Inter', 'sans-serif', '100 900', 'Inter[opsz,wght].ttf', 'Inter-Italic[opsz,wght].ttf'),
-            'dm-sans' => array('DM Sans', 'sans-serif', '100 1000', 'DMSans[opsz,wght].ttf', 'DMSans-Italic[opsz,wght].ttf'),
+            'inter' => array('Inter', 'sans-serif', '100 900', 'Inter-Variable.ttf', 'Inter-Italic-Variable.ttf'),
+            'dm-sans' => array('DM Sans', 'sans-serif', '100 1000', 'DMSans-Variable.ttf', 'DMSans-Italic-Variable.ttf'),
         );
         $out = array();
         foreach ($definitions as $slug => $d) {
@@ -82,6 +82,7 @@ class MTS_Fonts {
                 if (!is_readable($source)) { $failed = true; break; }
                 $name = 'mts-' . $slug . '-' . substr(hash_file('sha256', $source),0,16) . '.ttf';
                 $path = $dir['basedir'] . '/' . $name;
+                // phpcs:ignore PluginCheck.CodeAnalysis.WriteFile.PluginDirectoryWrite -- Copy a bundled font into the writable directory returned by wp_font_dir().
                 if (!is_file($path)) { if (!copy($source, $path)) { $failed = true; break; } $created[] = $path; }
                 $face['src'] = trailingslashit($dir['baseurl']) . $name;
                 $request = new WP_REST_Request('POST', '/wp/v2/font-families/' . $id . '/font-faces');

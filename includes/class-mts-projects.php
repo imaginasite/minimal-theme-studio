@@ -8,10 +8,12 @@ class MTS_Projects {
     private static function prefix(){return is_multisite()?'mts_site_'.get_current_blog_id().'_project_':self::PREFIX;}
     private static function read_meta($key){
         global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read one current project record for revision checks without loading every project into the user-meta cache.
         return maybe_unserialize($wpdb->get_var($wpdb->prepare("SELECT meta_value FROM $wpdb->usermeta WHERE user_id=%d AND meta_key=%s ORDER BY umeta_id LIMIT 1",get_current_user_id(),$key)));
     }
     private static function rows($prefix){
         global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read the current rows for this site's prefix, with only the summaries loaded for project lists.
         return $wpdb->get_results($wpdb->prepare("SELECT meta_key,meta_value FROM $wpdb->usermeta WHERE user_id=%d AND meta_key LIKE %s",get_current_user_id(),$wpdb->esc_like($prefix).'%'),ARRAY_A);
     }
     private static function summary($id,$r){

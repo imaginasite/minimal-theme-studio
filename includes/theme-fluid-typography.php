@@ -102,7 +102,11 @@ class MTS_Theme_Fluid_Typography {
             if ($fluid !== $size && preg_match('/^[a-z0-9-]+$/D', $preset['slug'] ?? '')) { $rules .= '--wp--preset--font-size--'.$preset['slug'].':'.$fluid.';'; }
         }
         if (!$rules) { return; }
-        if (!wp_style_is('global-styles', 'registered')) { wp_register_style('global-styles', false); wp_enqueue_style('global-styles'); }
+        if (!wp_style_is('global-styles', 'registered')) {
+            // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The handle only carries inline CSS and has no URL to version.
+            wp_register_style('global-styles', false, array(), null);
+            wp_enqueue_style('global-styles');
+        }
         wp_add_inline_style('global-styles', 'body{'.$rules.'}');
     }
     public static function editor() {

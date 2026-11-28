@@ -124,18 +124,18 @@ MTS_PHP;
         if ( ! $path ) { return new WP_Error( 'mts_temp_failed', 'Impossible de créer un fichier temporaire.' ); }
         $zip = new ZipArchive();
         if ( true !== $zip->open( $path, ZipArchive::OVERWRITE ) ) {
-            @unlink( $path );
+            wp_delete_file( $path );
             return new WP_Error( 'mts_zip_failed', 'Impossible de créer le ZIP.' );
         }
         $root = MTS_Project::slug( $project ) . '/';
         foreach ( $files as $relative => $contents ) {
             if ( ! $zip->addFromString( $root . $relative, $contents ) ) {
                 $zip->close();
-                @unlink( $path );
+                wp_delete_file( $path );
                 return new WP_Error( 'mts_zip_failed', 'Échec de l’ajout des fichiers au ZIP.' );
             }
         }
-        if ( ! $zip->close() ) { @unlink( $path ); return new WP_Error( 'mts_zip_failed', 'Échec de la finalisation du ZIP.' ); }
+        if ( ! $zip->close() ) { wp_delete_file( $path ); return new WP_Error( 'mts_zip_failed', 'Échec de la finalisation du ZIP.' ); }
         return $path;
     }
 }

@@ -398,6 +398,7 @@ class MTS_Design {
     }
     public static function minimum( $p ) { if(!empty($p['siteBackground']['imageId'])&&!empty($p['siteBackground']['gradient']))return '7.1'; $v=(MTS_Content::has_form($p)||MTS_Elements::has_focus($p))?'6.9':'6.6';foreach(self::design($p)['canvas']as $item){if('tabs'===$item['type']){return '7.1';}if('accordion'===$item['type']){$v='6.9';}}return $v; }
     public static function theme_setup( $p ) {
+        // phpcs:disable WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Serialize the style names and labels as PHP literals in the exported theme's functions.php.
         $styles=self::design($p)['listStyles'];$code='';foreach($styles as $s){$code.="    register_block_style( 'core/list', ".var_export(array('name'=>$s['slug'],'label'=>$s['name'].(!empty($s['ordered'])?' · OL':' · UL')),true)." );\n";}
         foreach(self::design($p)['buttonStyles']??self::defaults()['buttonStyles'] as $s){
             if('outline'===$s['slug']){continue;}
@@ -407,6 +408,7 @@ class MTS_Design {
             if(in_array($s['slug'],array('wide','dots'),true)){continue;}
             $code.="    register_block_style( 'core/separator', ".var_export(array('name'=>$s['slug'],'label'=>$s['name'].(!empty($s['ordered'])?' · OL':' · UL')),true)." );\n";
         }
+        // phpcs:enable WordPress.PHP.DevelopmentFunctions.error_log_var_export
         return ($code?"add_action( 'init', function () {\n".$code."} );\n":'' ) . MTS_Styles::setup($p);
     }
 }

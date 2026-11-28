@@ -19,7 +19,11 @@ class MTS_Abilities {
         update_option(self::OPTION,$input['enabled'],false);return self::status();
     }
     private static function error($message,$status=400){return new WP_Error('mts_ability',$message,array('status'=>$status));}
-    public static function category(){wp_register_ability_category('minimal-theme-studio',array('label'=>'Minimal Theme Studio','description'=>'Conception et validation de projets de thèmes blocs.'));}
+    public static function category(){
+        if(function_exists('wp_register_ability_category')){
+            wp_register_ability_category('minimal-theme-studio',array('label'=>'Minimal Theme Studio','description'=>'Conception et validation de projets de thèmes blocs.'));
+        }
+    }
     private static function object_schema($properties=array(),$required=array()){
         return array('type'=>$properties?'object':array('object','null'),'properties'=>$properties,'required'=>$required,'additionalProperties'=>false);
     }
@@ -75,6 +79,7 @@ class MTS_Abilities {
         );
     }
     public static function register(){
+        if(!function_exists('wp_register_ability')){return;}
         foreach(self::definitions()as $name=>$d){
             wp_register_ability(self::NS.$name,array('label'=>$d[0],'description'=>$d[1],'category'=>'minimal-theme-studio','input_schema'=>$d[2],
                 'output_schema'=>array('type'=>'object','additionalProperties'=>true),

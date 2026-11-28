@@ -29,5 +29,9 @@ class MTS_Patterns {
         $b('image-texte','Image et texte',self::group(self::columns(array($img,self::heading($d['imageTitle']).self::text($d['imageText'][0]).self::button('Découvrir'))),true),'media');
         return $out;
     }
-    public static function setup($p){$slug=var_export(MTS_Project::slug($p),true);return "\n// Hide compositions requiring blocks unavailable on this WordPress version.\nadd_action( 'init', static function () {\n    \$registry = WP_Block_Type_Registry::get_instance();\n    foreach ( array( 'faq' => 'core/accordion', 'onglets' => 'core/tabs' ) as \$pattern => \$block ) {\n        if ( ! \$registry->is_registered( \$block ) ) { unregister_block_pattern( ".$slug." . '/' . \$pattern ); }\n    }\n}, 20 );\n";}
+    public static function setup($p){
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Serialize the slug as a PHP string literal in the exported theme's functions.php.
+        $slug=var_export(MTS_Project::slug($p),true);
+        return "\n// Hide compositions requiring blocks unavailable on this WordPress version.\nadd_action( 'init', static function () {\n    \$registry = WP_Block_Type_Registry::get_instance();\n    foreach ( array( 'faq' => 'core/accordion', 'onglets' => 'core/tabs' ) as \$pattern => \$block ) {\n        if ( ! \$registry->is_registered( \$block ) ) { unregister_block_pattern( ".$slug." . '/' . \$pattern ); }\n    }\n}, 20 );\n";
+    }
 }

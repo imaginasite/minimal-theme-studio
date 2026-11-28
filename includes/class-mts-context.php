@@ -29,7 +29,9 @@ class MTS_Context {
     }
     public static function pattern($p,$path){
         $d=self::data($p);$slug=MTS_Project::slug($p);
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Serialize the theme-relative image path as a PHP string literal in the exported pattern.
+        $path_literal=var_export($path,true);
         return "<?php\n/**\n * Title: Image — ".$d['name']."\n * Slug: ".$slug."/charte-image\n * Categories: media\n */\n?>\n".
-            '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( '.var_export($path,true).' ) ); ?>" alt="'.esc_attr($d['alt']).'"/><figcaption class="wp-element-caption">'.esc_html($d['caption']).'</figcaption></figure><!-- /wp:image -->';
+            '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( '.$path_literal.' ) ); ?>" alt="'.esc_attr($d['alt']).'"/><figcaption class="wp-element-caption">'.esc_html($d['caption']).'</figcaption></figure><!-- /wp:image -->';
     }
 }

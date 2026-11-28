@@ -127,6 +127,17 @@ class MTS_Plugin {
         return MTS_Projects::save($data['id']??'', $data['project']??null, $data['revision']??null);
     }
 
+    private static function preview_stylesheet() {
+        // Give the iframe its own handle without changing the page's style queue.
+        $styles = clone wp_styles();
+        $styles->do_concat = false;
+        $handle = 'mts-preview-block-library';
+        $styles->add( $handle, includes_url( 'css/dist/block-library/style.min.css' ) );
+        ob_start();
+        $styles->do_item( $handle );
+        return ob_get_clean();
+    }
+
     public static function preview( $request ) {
         $project = MTS_Project::validate( $request->get_json_params() );
         if ( is_wp_error( $project ) ) { return $project; }
@@ -147,7 +158,7 @@ class MTS_Plugin {
         $preview_content='colors'===$mode?MTS_Color_Demo::html($project,$images):MTS_Demo::comparison($project,$images).('page'===$mode?MTS_Demo::html($project,$images):'<div class="mts-workshop-preview is-layout-flow">'.MTS_Design::specimen($separator,$images).MTS_Design::specimen($workshop,$images).'</div>');
         $preview_config = array( 'mode'=>$mode,'demoItems'=>$demo_items,'channel' => $channel, 'project' => $project, 'specimens' => MTS_Specimens::catalogue() );
         $html = '<!doctype html><html lang="fr" data-mts-mode="' . $mode . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aperçu typographique</title>' .
-            '<link rel="stylesheet" href="' . esc_url( includes_url( 'css/dist/block-library/style.min.css' ) ) . '">' .
+            self::preview_stylesheet() .
             MTS_Fonts::preview_styles( $fonts ) .
             '<style>' . $css . MTS_Project::rhythm_css( $project ) . MTS_Design::css( $project, true, $images ) . MTS_Forms::css($project,true) . MTS_Motion::css($project) . MTS_Background::css($project,$images) . '</style>' .
             '<style>' . file_get_contents( dirname( __DIR__ ) . '/assets/preview.css' ) . $preview_gutters . '</style></head><body><div class="wp-site-blocks">' .
@@ -161,6 +172,7 @@ class MTS_Plugin {
     public static function download() {
         if ( ! self::allowed() ) { wp_die( 'Accès refusé.', '', array( 'response' => 403 ) ); }
         check_admin_referer( 'mts_export' );
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decode the JSON intact so the project validator can check each field.
         $raw = isset( $_POST['project'] ) && is_string( $_POST['project'] ) ? wp_unslash( $_POST['project'] ) : '';
         if ( strlen( $raw ) > MTS_Limits::PROJECT_BYTES ) { wp_die( 'Projet trop volumineux.', '', array( 'response' => 400 ) ); }
         $project = MTS_Project::validate( json_decode( $raw, true ) );
@@ -173,7 +185,7 @@ class MTS_Plugin {
         header( 'Content-Disposition: attachment; filename="' . MTS_Project::slug( $project ) . '.zip"' );
         header( 'Content-Length: ' . filesize( $path ) );
         readfile( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
-        @unlink( $path );
+        wp_delete_file( $path );
         exit;
     }
 }

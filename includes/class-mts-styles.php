@@ -172,6 +172,7 @@ JS;
         return array('assets/editor-heading-styles.js'=>str_replace('MTS_SCOPED_STYLES',$json,$script));
     }
     public static function setup($p){
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Serialize the style slug and label as PHP literals in the exported theme's functions.php.
         $code='';foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){$code.="    register_block_style( '".self::families()[$family]."', ".var_export(array('name'=>$s['slug'],'label'=>$s['name'].('heading'===$family&&!empty($s['level'])?' · '.strtoupper($s['level']):'')),true)." );\n";}}
         $out=$code?"add_action( 'init', function () {\n".$code."} );\n":'';
         if(self::editor_files($p))$out.="add_action( 'enqueue_block_editor_assets', function () {\n    wp_enqueue_script( 'mts-heading-styles', get_theme_file_uri( 'assets/editor-heading-styles.js' ), array( 'wp-blocks', 'wp-data', 'wp-dom-ready' ), hash_file( 'sha256', get_theme_file_path( 'assets/editor-heading-styles.js' ) ), true );\n} );\n";
