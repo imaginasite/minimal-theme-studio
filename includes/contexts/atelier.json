@@ -1,0 +1,105 @@
+{
+  "name": "Atelier Rivage",
+  "title": "Des objets pour les jours ordinaires",
+  "lead": "À l’Atelier Rivage, la terre prend la forme de bols, de vases et de pièces à vivre. Des objets façonnés à la main, pour accompagner les gestes du quotidien.",
+  "sectionTitle": "La matière comme point de départ",
+  "intro": [
+    "Chaque pièce commence par une forme simple. Le tournage, le séchage et la cuisson lui donnent peu à peu son équilibre, sa texture et sa couleur.",
+    "Nous travaillons en petites séries. Les légères différences d’une pièce à l’autre racontent le geste qui les a fait naître."
+  ],
+  "imageTitle": "Entre la main et la matière",
+  "imageText": [
+    "Un émail profond, un bord souple, une surface qui accroche la lumière : la céramique se découvre autant par le regard que par le toucher.",
+    "Nos collections réunissent des teintes minérales et des verts inspirés des paysages de bord de mer."
+  ],
+  "caption": "Grès clair et émaux vert pétrole, sur la table de l’atelier.",
+  "alt": "Bols en céramique et vase vert pétrole sur un établi en bois clair dans un atelier lumineux.",
+  "linkBefore": "Prenez le temps de ",
+  "linkText": "parcourir les collections",
+  "linkAfter": " pour découvrir les formes et les émaux de la saison.",
+  "more": "Entrer dans l’atelier →",
+  "list": [
+    "Des pièces façonnées et émaillées à la main",
+    "Des petites séries et des formes durables",
+    "Des ateliers pour découvrir le travail de la terre"
+  ],
+  "quote": "Nous cherchons des objets que l’on choisit pour leur présence et que l’on garde pour leur usage.",
+  "cite": "Le carnet de l’Atelier Rivage",
+  "cards": [
+    [
+      "Les pièces du quotidien",
+      "Bols, tasses et petites assiettes pensés pour être utilisés, chaque jour.",
+      "Voir les collections"
+    ],
+    [
+      "Les pièces singulières",
+      "Des vases et des formes libres, où l’émail et la matière prennent toute leur place.",
+      "Découvrir les pièces"
+    ],
+    [
+      "Les mains dans la terre",
+      "Une première rencontre avec le modelage, le tournage et les gestes de l’atelier.",
+      "Voir les ateliers"
+    ]
+  ],
+  "tableHeaders": [
+    "Étape",
+    "Geste",
+    "Intention"
+  ],
+  "tableRows": [
+    [
+      "Façonner",
+      "Tourner ou modeler",
+      "Trouver la forme"
+    ],
+    [
+      "Émailler",
+      "Déposer la couleur",
+      "Révéler la matière"
+    ],
+    [
+      "Cuire",
+      "Laisser agir la chaleur",
+      "Donner sa résistance"
+    ]
+  ],
+  "tableCaption": "Trois moments dans la fabrication d’une pièce en céramique.",
+  "tableText": "La fabrication laisse une place au temps et à la surprise. C’est aussi ce qui rend chaque pièce familière et légèrement différente.",
+  "formTitle": "Passer nous voir",
+  "formIntro": "Une question sur une pièce, une envie de découvrir la terre ou un projet à imaginer ensemble ?",
+  "formSubmit": "Écrire à l’atelier",
+  "headings": [
+    "Des objets pour les jours ordinaires",
+    "La matière comme point de départ",
+    "Entre la main et la matière",
+    "Le sens du détail",
+    "Des gestes qui durent",
+    "Une pièce, une histoire"
+  ],
+  "formLegend": "Votre message",
+  "navCards": "Les collections",
+  "navStory": "Dans l’atelier",
+  "navContact": "Nous écrire",
+  "landing": {
+    "tableTitle": "Du geste à la pièce",
+    "faqTitle": "À propos des pièces",
+    "subjectLabel": "Ce qui vous intéresse",
+    "faq": [
+      [
+        "Les pièces sont-elles toutes identiques ?",
+        "Chaque pièce est façonnée et émaillée à la main. Les nuances et les légères différences font partie de son caractère."
+      ],
+      [
+        "Comment choisir une pièce ?",
+        "Pensez à son usage, à sa prise en main et à la place qu’elle trouvera chez vous. Nous pouvons vous guider parmi les formes et les émaux."
+      ],
+      [
+        "Peut-on découvrir le travail de la terre ?",
+        "Les ateliers invitent à rencontrer la matière et les gestes du modelage. Écrivez-nous pour connaître les prochaines possibilités."
+      ]
+    ],
+    "formNote": "Page de démonstration : aucune donnée n’est envoyée.",
+    "footer": "Atelier Rivage · Page d’exemple"
+  }
+}

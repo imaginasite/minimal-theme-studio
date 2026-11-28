@@ -1,0 +1,105 @@
+{
+  "name": "Point de départ",
+  "title": "Un site clair pour vos projets",
+  "lead": "Point de départ accompagne les petites équipes qui veulent présenter leur activité simplement. Des contenus utiles, une navigation lisible et une présence en ligne facile à faire évoluer.",
+  "sectionTitle": "Commencer par l’essentiel",
+  "intro": [
+    "Un bon site explique ce que vous faites, à qui vous vous adressez et comment vous contacter. Nous commençons par organiser ces informations avant de choisir les détails visuels.",
+    "Une base sobre permet ensuite de mettre en valeur vos services, vos réalisations et les personnes qui font vivre votre activité."
+  ],
+  "imageTitle": "Un cadre simple pour avancer",
+  "imageText": [
+    "Nous privilégions des outils compréhensibles et des choix durables. L’objectif est de vous laisser un site que vous pouvez prendre en main.",
+    "Du premier échange à la mise en ligne, chaque étape sert un besoin concret de votre projet."
+  ],
+  "caption": "Un espace de travail simple, pour donner une direction claire à un projet web.",
+  "alt": "Ordinateur portable, carnet et crayon sur un bureau gris clair près d’une fenêtre.",
+  "linkBefore": "Pour préparer notre premier échange, vous pouvez ",
+  "linkText": "consulter notre méthode",
+  "linkAfter": " et rassembler les contenus déjà disponibles.",
+  "more": "En savoir plus →",
+  "list": [
+    "Présenter clairement votre activité",
+    "Organiser les contenus et les contacts",
+    "Garder un site simple à mettre à jour"
+  ],
+  "quote": "Un site utile commence par une idée claire de ce que ses visiteurs viennent chercher.",
+  "cite": "La méthode Point de départ",
+  "cards": [
+    [
+      "Présenter votre activité",
+      "Un site vitrine pour expliquer vos services et faciliter la prise de contact.",
+      "Voir les services"
+    ],
+    [
+      "Partager vos contenus",
+      "Des pages et des articles organisés pour rendre vos informations faciles à trouver.",
+      "Découvrir la méthode"
+    ],
+    [
+      "Faire évoluer le site",
+      "Une base maîtrisée pour ajouter des contenus et accompagner les prochaines étapes.",
+      "Parler du projet"
+    ]
+  ],
+  "tableHeaders": [
+    "Étape",
+    "Objectif",
+    "Livrable"
+  ],
+  "tableRows": [
+    [
+      "Cadrer",
+      "Comprendre le besoin",
+      "Une direction partagée"
+    ],
+    [
+      "Construire",
+      "Organiser les contenus",
+      "Un site prêt à publier"
+    ],
+    [
+      "Transmettre",
+      "Faciliter la prise en main",
+      "Des repères pratiques"
+    ]
+  ],
+  "tableCaption": "Un parcours simple, du premier échange à la prise en main.",
+  "tableText": "La méthode s’adapte à votre équipe et aux contenus dont vous disposez. Chaque décision doit rester compréhensible et servir le projet.",
+  "formTitle": "Parlons de votre projet",
+  "formIntro": "Présentez-nous votre activité et ce que vous souhaitez améliorer sur votre site.",
+  "formSubmit": "Envoyer ma demande",
+  "headings": [
+    "Un site clair pour vos projets",
+    "Commencer par l’essentiel",
+    "Un cadre simple pour avancer",
+    "Des repères partagés",
+    "Des choix durables",
+    "La prochaine étape"
+  ],
+  "formLegend": "Votre projet",
+  "navCards": "Les services",
+  "navStory": "Notre approche",
+  "navContact": "Nous contacter",
+  "landing": {
+    "tableTitle": "Les étapes du projet",
+    "faqTitle": "Avant de commencer",
+    "subjectLabel": "Votre besoin",
+    "faq": [
+      [
+        "Par où commencer ?",
+        "Présentez votre activité et les informations essentielles à partager. Nous définirons ensemble les premières pages."
+      ],
+      [
+        "Pourrai-je enrichir mon site ?",
+        "La structure est pensée pour accueillir de nouveaux contenus et accompagner les prochaines étapes de votre activité."
+      ],
+      [
+        "Comment préparer nos échanges ?",
+        "Quelques textes, des exemples et une idée de vos priorités suffisent pour engager la discussion."
+      ]
+    ],
+    "formNote": "Page de démonstration : aucune donnée n’est envoyée.",
+    "footer": "Point de départ · Page d’exemple"
+  }
+}

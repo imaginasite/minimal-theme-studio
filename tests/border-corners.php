@@ -1,0 +1,7 @@
+<?php
+require getenv('WP_ROOT').'/wp-load.php';$n=0;function corner_check($ok,$label){global $n;if(!$ok)throw new RuntimeException($label);$n++;}
+$p=MTS_Project::defaults();$corners=array('topLeft'=>2,'topRight'=>8,'bottomRight'=>16,'bottomLeft'=>0);$p['design']['styles']['h1']['normal']=array('radius'=>4,'radiusCorners'=>$corners,'radiusLinked'=>false);
+$q=MTS_Project::validate($p);corner_check(!is_wp_error($q),'Validate corners');corner_check(MTS_Project::validate($q)===$q,'Save round trip');$j=MTS_Project::theme_json($q);foreach($corners as $key=>$v)corner_check($j['styles']['elements']['h1']['border']['radius'][$key]===$v.'px','Native corner '.$key);
+$css=MTS_Design::css($q);corner_check(strpos($css,'border-bottom-right-radius:16px;')!==false,'CSS independent corner');corner_check(strpos($css,'border-bottom-left-radius:0px;')!==false,'Zero corner');$f=MTS_Exporter::files($q);corner_check(strpos($f['theme.json'],'"topLeft": "2px"')!==false,'Export corners');
+foreach(array(array('topLeft'=>-1),array('topLeft'=>65),array('oops'=>8),array('topLeft'=>'8px'))as $invalid){$bad=$p;$bad['design']['styles']['h1']['normal']['radiusCorners']=$invalid;corner_check(is_wp_error(MTS_Project::validate($bad)),'Reject invalid corners');}
+$legacy=MTS_Design::native_style(array('radius'=>8),8);corner_check($legacy['border']['radius']==='8px','Legacy scalar radius');echo "$n border corner checks passed.\n";

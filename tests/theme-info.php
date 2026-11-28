@@ -1,0 +1,18 @@
+<?php
+require getenv('WP_ROOT').'/wp-load.php';require_once ABSPATH.'wp-admin/includes/file.php';
+$n=0;function info_check($ok,$label){global $n;if(!$ok)throw new RuntimeException($label);$n++;echo "PASS $label\n";}
+$u=wp_create_user('mts-info-'.wp_generate_password(8,false),'test');(new WP_User($u))->set_role('administrator');wp_set_current_user($u);$slug='';
+add_filter('pre_http_request',static function(){return new WP_Error('test_offline','Offline test');});
+try{
+ $p=MTS_Project::defaults();unset($p['themeInfo']);info_check(MTS_Project::validate($p)['themeInfo']['themeVersion']==='1.0.0','Legacy defaults');
+ $record=MTS_Projects::create('Info '.substr(wp_generate_uuid4(),0,8));$id=$record['id'];$before=$record['project'];$info=array('screenshotId'=>0,'description'=>"Première ligne\nDeuxième ligne",'author'=>'Studio Étoile','authorUri'=>'https://example.org/auteur','themeVersion'=>'2.3.4','themeUri'=>'https://example.org/theme','license'=>'GPL-3.0-or-later','licenseUri'=>'https://www.gnu.org/licenses/gpl-3.0.html');
+ $args=array('operation'=>'theme-info','id'=>$id,'revision'=>1,'themeInfo'=>$info);$result=MTS_Projects::action($args);info_check(!is_wp_error($result),'Save metadata');$opened=MTS_Projects::open($id);info_check($opened['project']['themeInfo']===$info,'Reopen preserves all fields');$expected=$before;$expected['themeInfo']=$info;info_check($opened['project']===$expected,'Design unchanged');info_check(is_wp_error(MTS_Projects::action($args)),'Stale revision rejected');
+ $p=$opened['project'];$p['grid']['base']=10;$saved=MTS_Projects::save($id,$p,$opened['revision']);info_check(!is_wp_error($saved)&&$saved['project']['themeInfo']===$info,'Design save preserves metadata');
+ $chart=MTS_Charts::apply($p,'standard');info_check($chart['themeInfo']===$info,'Chart change preserves metadata');
+ $copy=MTS_Projects::action(array('operation'=>'duplicate','id'=>$id,'name'=>'Copy'));info_check($copy['project']['themeInfo']===$info,'Duplicate preserves metadata');
+ $files=MTS_Exporter::files($p);info_check(!is_wp_error($files)&&strpos($files['style.css'],'Author: Studio Étoile')!==false&&strpos($files['style.css'],'Version: 2.3.4')!==false,'Export header');
+ $unsafe=$p;$unsafe['themeInfo']['description']="*/\nTemplate: injected\n/*";$files=MTS_Exporter::files($unsafe);info_check(substr_count($files['style.css'],'*/')===1&&!preg_match('/^Template:/m',$files['style.css']),'No injected header or comment');
+ foreach(array(array('authorUri','javascript:alert(1)'),array('author',array()),array('description',str_repeat('a',2001)))as $bad){$invalid=$p;$invalid['themeInfo'][$bad[0]]=$bad[1];info_check(is_wp_error(MTS_Project::validate($invalid)),'Invalid metadata rejected');}
+ $slug=MTS_Project::slug($p);$plan=MTS_Installer::dispatch(array('operation'=>'inspect','project'=>$p));info_check(!is_wp_error($plan),'Installation inspection');$installed=MTS_Installer::dispatch(array('operation'=>'install','project'=>$p,'token'=>$plan['token']));info_check(!is_wp_error($installed),'Native installation');wp_clean_themes_cache();$theme=wp_get_theme($slug);info_check($theme->get('Author')==='Studio Étoile'&&$theme->get('Version')==='2.3.4'&&$theme->get('ThemeURI')===$info['themeUri'],'WordPress reads installed metadata');
+ wp_set_current_user(0);info_check(is_wp_error(MTS_Projects::open($id)),'Other user cannot read metadata');echo "$n checks passed\n";
+}finally{wp_set_current_user($u);if($slug&&is_dir(get_theme_root().'/'.$slug)){require_once ABSPATH.'wp-admin/includes/theme.php';delete_theme($slug);}require_once ABSPATH.'wp-admin/includes/user.php';wp_delete_user($u);}

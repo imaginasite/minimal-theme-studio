@@ -1,0 +1,15 @@
+<?php
+/** Disposable WordPress: WP_ROOT=/path/to/wp php tests/presets.php */
+$root=getenv('WP_ROOT');if(!$root||!is_file($root.'/wp-load.php')){exit("Set WP_ROOT.\n");}require $root.'/wp-load.php';
+$count=0;function preset_check($condition,$message){global $count;if(!$condition){throw new RuntimeException($message);}++$count;echo "PASS $message\n";}
+foreach(array(1.125,1.25,1.5)as $ratio){foreach(array(1,1.25)as $base){$p=MTS_Project::defaults();$p['scale']=array('base'=>$base,'ratio'=>$ratio);$p=MTS_Project::validate($p);$j=MTS_Project::theme_json($p);$sizes=$j['settings']['typography']['fontSizes'];
+preset_check(array_column($sizes,'slug')===array('small','medium','large','x-large','xx-large'),'Exactly five stable slugs');
+$expected=array($base*.875,$base,$base*pow($ratio,3),$base*pow($ratio,4),$base*pow($ratio,5));foreach($sizes as $i=>$s){preset_check(abs((float)$s['size']-$expected[$i])<.000001,'Preset follows chosen reference/ratio');}
+preset_check('var:preset|font-size|xx-large'===$j['styles']['elements']['h1']['typography']['fontSize'],'Linked H1 references largest preset');
+preset_check($p['typography']['h4']['size'].'rem'===$j['styles']['elements']['h4']['typography']['fontSize'],'H4 keeps intermediate size without a sixth preset');
+}}
+$p=MTS_Project::defaults();$p['typography']['h1']['scaleLinked']=false;$p['typography']['h1']['size']=3.2;$j=MTS_Project::theme_json($p);preset_check('3.2rem'===$j['styles']['elements']['h1']['typography']['fontSize'],'Custom H1 size remains local');preset_check('3.051758rem'===$j['settings']['typography']['fontSizes'][4]['size'],'Custom size does not change scale palette');preset_check('var:preset|font-size|small'===$j['styles']['elements']['caption']['typography']['fontSize'],'Captions use small');
+$old=MTS_Project::defaults();$old['version']=8;$old['design']['styles']=array('h2'=>array('normal'=>array('letterSpacing'=>.05)),'body'=>array('normal'=>array('letterSpacing'=>-.02)),'button'=>array('normal'=>array('size'=>1.25,'letterSpacing'=>.1),'hover'=>array('size'=>2,'letterSpacing'=>.05)));
+$m=MTS_Project::validate($old);preset_check(!is_wp_error($m)&&MTS_Project::defaults()['version']===$m['version'],'Old tracking migrates to current version');preset_check(abs($m['design']['styles']['h2']['normal']['letterSpacing']-1.953125)<.00001,'Heading em converted at actual font size');preset_check(-.32===$m['design']['styles']['body']['normal']['letterSpacing'],'Negative tracking converted');preset_check(2.0===$m['design']['styles']['button']['normal']['letterSpacing'],'Component tracking uses own normal size');preset_check(1.6===$m['design']['styles']['button']['hover']['letterSpacing'],'Hover tracking uses own state size');preset_check($m['design']===MTS_Project::validate($m)['design'],'Tracking conversion is not repeated');
+$j=MTS_Project::theme_json($m);preset_check('1.953125px'===$j['styles']['elements']['h2']['typography']['letterSpacing'],'Native tracking exports px');preset_check(false!==strpos(MTS_Design::css($m),'letter-spacing:1.6px;'),'Hover stylesheet exports px');
+echo "$count preset and migration checks passed.\n";
