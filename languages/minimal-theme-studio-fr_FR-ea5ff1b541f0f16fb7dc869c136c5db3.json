@@ -1,0 +1,189 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/effects-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Detailed margins": [
+                "Marges d\u00e9taill\u00e9es"
+            ],
+            "Unit ": [
+                "Unit\u00e9 "
+            ],
+            "Shadow type": [
+                "Type d\u2019ombre"
+            ],
+            "Default": [
+                "Par d\u00e9faut"
+            ],
+            "Outline": [
+                "Contour"
+            ],
+            "Natural": [
+                "Naturelle"
+            ],
+            "Deep": [
+                "Profonde"
+            ],
+            "Crisp": [
+                "Nette"
+            ],
+            "Bold contrast": [
+                "Franche"
+            ],
+            "Custom": [
+                "Personnalis\u00e9"
+            ],
+            "Unit": [
+                "Unit\u00e9"
+            ],
+            "Close": [
+                "Fermer"
+            ],
+            "Top left": [
+                "Haut gauche"
+            ],
+            "Top right": [
+                "Haut droite"
+            ],
+            "Bottom left": [
+                "Bas gauche"
+            ],
+            "Bottom right": [
+                "Bas droite"
+            ],
+            "Horizontal": [
+                "Horizontale"
+            ],
+            "Vertical": [
+                "Verticale"
+            ],
+            "Top": [
+                "Haut"
+            ],
+            "Right": [
+                "Droite"
+            ],
+            "Bottom": [
+                "Bas"
+            ],
+            "Left": [
+                "Gauche"
+            ],
+            "Sides": [
+                "C\u00f4t\u00e9s"
+            ],
+            "Unlink ": [
+                "D\u00e9lier "
+            ],
+            "Link ": [
+                "Lier "
+            ],
+            "Unlink sides": [
+                "D\u00e9lier les c\u00f4t\u00e9s"
+            ],
+            "Link sides": [
+                "Lier les c\u00f4t\u00e9s"
+            ],
+            "Blur": [
+                "Flou"
+            ],
+            "Spread": [
+                "\u00c9tendue"
+            ],
+            "Opacity": [
+                "Opacit\u00e9"
+            ],
+            "Shadow color": [
+                "Couleur de l\u2019ombre"
+            ],
+            "Edit shadow ": [
+                "Modifier l\u2019ombre "
+            ],
+            "Select shadow ": [
+                "Choisir l\u2019ombre "
+            ],
+            "Theme shadows": [
+                "Ombres du th\u00e8me"
+            ],
+            "Layer 1": [
+                "Couche 1"
+            ],
+            "Layer ": [
+                "Couche "
+            ],
+            "Shadow ": [
+                "Ombre "
+            ],
+            "+ Add a shadow": [
+                "+ Ajouter une ombre"
+            ],
+            "Shadow name": [
+                "Nom de l\u2019ombre"
+            ],
+            "Drop shadow": [
+                "Ombre port\u00e9e"
+            ],
+            "Shadow mode": [
+                "Mode d\u2019ombre"
+            ],
+            "None": [
+                "Aucune"
+            ],
+            "Choose a shadow": [
+                "Choisir une ombre"
+            ],
+            "Box \u00b7 box-shadow": [
+                "Bo\u00eete \u00b7 box-shadow"
+            ],
+            "Silhouette \u00b7 drop-shadow": [
+                "Silhouette \u00b7 drop-shadow"
+            ],
+            "Follows the silhouette without spread.": [
+                "Suit la silhouette ; sans \u00e9tendue."
+            ],
+            "Advanced CSS": [
+                "CSS avanc\u00e9"
+            ],
+            "CSS declarations for this element": [
+                "D\u00e9clarations CSS de cet \u00e9l\u00e9ment"
+            ],
+            "Declarations only, without selectors or braces. Can override visual settings.": [
+                "Sans s\u00e9lecteur ni accolades. Peut remplacer les r\u00e9glages visuels."
+            ],
+            "CSS not applied. Complete the declarations. Selectors, at-rules, URLs, and loading functions are unsupported.": [
+                "CSS non appliqu\u00e9 : terminer les d\u00e9clarations. S\u00e9lecteurs, r\u00e8gles @, URL et fonctions de chargement non accept\u00e9s."
+            ],
+            "Spacing": [
+                "Espacements"
+            ],
+            "spacing": [
+                "les espacements"
+            ],
+            "Padding \u00b7 inner spacing": [
+                "Padding \u00b7 marges internes"
+            ],
+            "Inner spacing \u00b7 padding": [
+                "Marge interne \u00b7 padding"
+            ],
+            "Outer spacing \u00b7 margin": [
+                "Marge externe \u00b7 margin"
+            ],
+            "Borders": [
+                "Bordures"
+            ],
+            "borders": [
+                "les bordures"
+            ],
+            "Border \u00b7 width": [
+                "Bordure \u00b7 \u00e9paisseur"
+            ]
+        }
+    }
+}

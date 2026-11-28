@@ -20,7 +20,7 @@ try {
     }
 
     $files = array( $main_file, 'readme.txt', 'LICENSE' );
-    foreach ( array( 'assets', 'includes' ) as $directory ) {
+    foreach ( array( 'assets', 'includes', 'languages' ) as $directory ) {
         $items = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/' . $directory, FilesystemIterator::SKIP_DOTS ) );
         foreach ( $items as $item ) {
             if ( $item->isLink() || ! $item->isFile() ) {

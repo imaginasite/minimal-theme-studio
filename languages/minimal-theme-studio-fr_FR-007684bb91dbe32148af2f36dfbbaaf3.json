@@ -1,0 +1,192 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/preview.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Link": [
+                "Lien"
+            ],
+            "Table": [
+                "Tableau"
+            ],
+            "Tabs": [
+                "Onglets"
+            ],
+            "Accordion": [
+                "Accord\u00e9on"
+            ],
+            " \u00b7 shared rhythm": [
+                " \u00b7 rythme partag\u00e9"
+            ],
+            "Caption": [
+                "L\u00e9gende"
+            ],
+            "Quote": [
+                "Citation"
+            ],
+            "Button": [
+                "Bouton"
+            ],
+            "Numbered list": [
+                "Liste num\u00e9rot\u00e9e"
+            ],
+            "Separator": [
+                "S\u00e9parateur"
+            ],
+            "Default": [
+                "Par d\u00e9faut"
+            ],
+            "Remove this example from the grid": [
+                "Retirer cet exemple de la grille"
+            ],
+            "\u00d7 Remove example": [
+                "\u00d7 Retirer l\u2019exemple"
+            ],
+            "Edit ": [
+                "Modifier "
+            ],
+            "Preformatted code": [
+                "Code pr\u00e9format\u00e9"
+            ],
+            "Form": [
+                "Formulaire"
+            ],
+            "Image and figure": [
+                "Image et figure"
+            ],
+            "Navigation": [
+                "Navigation"
+            ],
+            "Pagination": [
+                "Pagination"
+            ],
+            "Bulleted list": [
+                "Liste \u00e0 puces"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "Hover": [
+                "Survol"
+            ],
+            "Focus": [
+                "Focus"
+            ],
+            "Styles": [
+                "Styles"
+            ],
+            "Check the value of this field.": [
+                "V\u00e9rifiez la valeur de ce champ."
+            ],
+            "Submit \u00b7 hover": [
+                "Envoyer \u00b7 survol"
+            ],
+            "Click once to select the normal style. Click again to activate the tab.": [
+                "Premier clic : style normal. Deuxi\u00e8me clic : activer l\u2019onglet."
+            ],
+            "Click once to select the normal style. Click again to open the accordion.": [
+                "Premier clic : style normal. Deuxi\u00e8me clic : ouvrir l\u2019accord\u00e9on."
+            ],
+            "Restore the automatic grid position": [
+                "Revenir \u00e0 la position automatique de la grille"
+            ],
+            "Move the grid vertically \u00b7 Up and Down arrows": [
+                "D\u00e9placer la grille verticalement \u00b7 fl\u00e8ches haut et bas"
+            ],
+            "Vertical grid offset": [
+                "D\u00e9calage vertical de la grille"
+            ],
+            "Move the block in the article": [
+                "D\u00e9placer le bloc dans l\u2019article"
+            ],
+            "Move this block up": [
+                "Monter ce bloc"
+            ],
+            "Move this block down": [
+                "Descendre ce bloc"
+            ],
+            "Gutter: ": [
+                "Goutti\u00e8re : "
+            ],
+            "LINK": [
+                "LIEN"
+            ],
+            "BUTTON": [
+                "BOUTON"
+            ],
+            "LIST": [
+                "LISTE"
+            ],
+            "TABS": [
+                "ONGLETS"
+            ],
+            "ACCORDION": [
+                "ACCORD\u00c9ON"
+            ],
+            "SEPARATOR": [
+                "S\u00c9PARATEUR"
+            ],
+            "QUOTE": [
+                "CITATION"
+            ],
+            "CODE": [
+                "CODE"
+            ],
+            "CAPTION": [
+                "L\u00c9GENDE"
+            ],
+            "FORM": [
+                "FORMULAIRE"
+            ],
+            "IMAGE": [
+                "IMAGE"
+            ],
+            "TABLE": [
+                "TABLEAU"
+            ],
+            "NAVIGATION": [
+                "NAVIGATION"
+            ],
+            "PAGINATION": [
+                "PAGINATION"
+            ],
+            " \u00b7 PANEL": [
+                " \u00b7 PANNEAU"
+            ],
+            " \u00b7 ELEMENT": [
+                " \u00b7 \u00c9L\u00c9MENT"
+            ],
+            "Line height: ": [
+                "Hauteur de ligne : "
+            ],
+            "this style": [
+                "ce style"
+            ],
+            "this element": [
+                "cet \u00e9l\u00e9ment"
+            ],
+            "Spacing: ": [
+                "Espacement : "
+            ],
+            " reference px": [
+                " px de r\u00e9f\u00e9rence"
+            ],
+            " \u00b7 reference: ": [
+                " \u00b7 r\u00e9f\u00e9rence : "
+            ],
+            " px \u00b7 rendered: ": [
+                " px \u00b7 rendu : "
+            ],
+            " px \u00b7 drag or press \u2191\u2193 \u00b7 Alt: free movement": [
+                " px \u00b7 glisser ou fl\u00e8ches \u2191\u2193 \u00b7 Alt : libre"
+            ]
+        }
+    }
+}

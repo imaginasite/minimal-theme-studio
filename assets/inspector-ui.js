@@ -1,6 +1,7 @@
 /* Presentation helpers only: resolving an inherited value never writes project data. */
 (function(){
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => message);
     const{createElement:el,createContext,useContext,useState,useEffect,useRef}=wp.element,{Button,TextControl,SelectControl}=wp.components;
     const Context=createContext(null);
     const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k)&&o[k]!==null&&o[k]!==undefined;
@@ -70,7 +71,7 @@
     }
     function ResetIcon(){return el('svg',{width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'none','aria-hidden':true,focusable:false},el('path',{d:'M4 10L3.29289 10.7071L2.58579 10L3.29289 9.29289L4 10ZM21 18C21 18.5523 20.5523 19 20 19C19.4477 19 19 18.5523 19 18L21 18ZM8.29289 15.7071L3.29289 10.7071L4.70711 9.29289L9.70711 14.2929L8.29289 15.7071ZM3.29289 9.29289L8.29289 4.29289L9.70711 5.70711L4.70711 10.7071L3.29289 9.29289ZM4 9L14 9L14 11L4 11L4 9ZM21 16L21 18L19 18L19 16L21 16ZM14 9C17.866 9 21 12.134 21 16L19 16C19 13.2386 16.7614 11 14 11L14 9Z',fill:'currentColor',stroke:'none'}));}
     function ResetButton({label,onClick,disabled=false}){
-        return el(Button,{variant:'tertiary',className:'mts-inherit-action mts-reset-icon','aria-label':'Réinitialiser '+label,title:'Réinitialiser '+label,onClick,disabled},el(ResetIcon));
+        return el(Button,{variant:'tertiary',className:'mts-inherit-action mts-reset-icon','aria-label':__( 'Reset ', 'minimal-theme-studio' )+label,title:__( 'Reset ', 'minimal-theme-studio' )+label,onClick,disabled},el(ResetIcon));
     }
     function rgb(value){
         if(!value||value==='transparent')return 'transparent';
@@ -109,14 +110,14 @@
     }
     function source(ctx,prop){
         const raw=ctx.project.design.styles[ctx.key]?.[ctx.state||'normal'];
-        if(own(raw,prop))return 'Personnalisé';
-        if(ctx.state&&ctx.state!=='normal')return 'État Normal / référence du style';
-        if(ctx.key.includes('--'))return 'Référence du style';
-        if(prop==='font')return window.MTS_DesignUI.effective(ctx.project,ctx.key,ctx.state||'normal').font?'Référence de l’élément':'Police par défaut du thème';
-        return 'Référence du thème';
+        if(own(raw,prop))return __( 'Custom', 'minimal-theme-studio' );
+        if(ctx.state&&ctx.state!=='normal')return __( 'Normal state / style reference', 'minimal-theme-studio' );
+        if(ctx.key.includes('--'))return __( 'Style reference', 'minimal-theme-studio' );
+        if(prop==='font')return window.MTS_DesignUI.effective(ctx.project,ctx.key,ctx.state||'normal').font?__( 'Element reference', 'minimal-theme-studio' ):__( 'Default theme font', 'minimal-theme-studio' );
+        return __( 'Theme reference', 'minimal-theme-studio' );
     }
     function Provider({value,children}){return el(Context.Provider,{value},children);}
-    function Origin({local,source:from}){return el('span',{className:'mts-value-origin'+(local?' is-local':''),title:(local?'Local':'Inherited')+(from?' · '+from:''),'aria-label':local?'Valeur personnalisée':'Valeur héritée'},local?'Local':'Hérité');}
+    function Origin({local,source:from}){return el('span',{className:'mts-value-origin'+(local?' is-local':''),title:(local?__( 'Local', 'minimal-theme-studio' ):__( 'Inherited', 'minimal-theme-studio' ))+(from?' · '+from:''),'aria-label':local?__( 'Custom value', 'minimal-theme-studio' ):__( 'Inherited value', 'minimal-theme-studio' )},local?__( 'Local', 'minimal-theme-studio' ):__( 'Inherited', 'minimal-theme-studio' ));}
     function Field({label,value,local,onCustomize,onReset,resetDisabled=false,source:from,children,help}){
         return el('div',{className:'mts-inherit-field','data-field':label,'data-origin':local?'local':'inherited'},
             el('div',{className:'mts-inherit-heading'},el('span',null,label),el('span',{className:'mts-field-actions'},el(ResetButton,{label,onClick:onReset,disabled:resetDisabled}))),
@@ -139,7 +140,7 @@
     }
     function SizePreview({computed={}}){
         const pixels=computed.sizePixels;
-        return el('p',{className:'mts-help mts-size-preview'},Number.isFinite(pixels)?'Aperçu : '+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(pixels)+' px':' ');
+        return el('p',{className:'mts-help mts-size-preview'},Number.isFinite(pixels)?__( 'Preview: ', 'minimal-theme-studio' )+new Intl.NumberFormat(document.documentElement.lang || undefined,{maximumFractionDigits:2}).format(pixels)+' px':' ');
     }
     function Property({prop,label,type='number',min,max,step=1,options,suffix,transform,reverse}){
         const ctx=useContext(Context);if(!ctx)return null;
@@ -148,9 +149,9 @@
         const change=x=>{if(x===''){ctx.update(prop,null);return;}if(type==='number'){const n=Number(x);if(!Number.isFinite(n)||(min!==undefined&&n<min)||(max!==undefined&&n>max))return;ctx.update(prop,reverse?reverse(n):n);}else ctx.update(prop,x);};
         const labelWithUnit=label+(suffix?' ('+suffix+')':'');
         const props={label:labelWithUnit,hideLabelFromVision:true,value:v??'',placeholder:type==='number'&&!local&&Number.isFinite(effective)?formatNumber(transform?transform(effective):effective):undefined,onChange:change,__nextHasNoMarginBottom:true};
-        const help=prop==='size'?el(SizePreview,{computed:ctx.computed}):prop==='line'&&Number.isFinite(effective)&&el('p',{className:'mts-help mts-line-result'},'Référence : '+formatNumber(effective*(resolve(ctx,'size')||1)*16)+' px'+(Number.isFinite(ctx.computed?.linePixels)?' · Aperçu : '+formatNumber(ctx.computed.linePixels)+' px':''));
+        const help=prop==='size'?el(SizePreview,{computed:ctx.computed}):prop==='line'&&Number.isFinite(effective)&&el('p',{className:'mts-help mts-line-result'},__( 'Reference: ', 'minimal-theme-studio' )+formatNumber(effective*(resolve(ctx,'size')||1)*16)+' px'+(Number.isFinite(ctx.computed?.linePixels)?__( ' · Preview: ', 'minimal-theme-studio' )+formatNumber(ctx.computed.linePixels)+' px':''));
         return el(Field,{label:labelWithUnit,help,local,resetDisabled:!canReset(ctx,prop==='size'?['size','sizeRank']:[prop]),source:source(ctx,prop),onCustomize:()=>ctx.update(prop,type==='number'&&Number.isFinite(effective)?Math.max(min??-Infinity,Math.min(max??Infinity,effective)):effective),onReset:()=>ctx.setProject(p=>chartReset(p,ctx.key,ctx.state||'normal',prop==='size'?['size','sizeRank']:[prop],ctx.sourceSelected))},
-            options?el(SelectControl,{...props,options:[{value:'',label:'Défaut'},...options.filter(o=>o.value!=='')]}):el(NumberInput,{...props,min,max,step,nullable:true}));
+            options?el(SelectControl,{...props,options:[{value:'',label:__( 'Default', 'minimal-theme-studio' )},...options.filter(o=>o.value!=='')]}):el(NumberInput,{...props,min,max,step,nullable:true}));
     }
     function Color({prop,label,value,onChange,children}){
         const ctx=useContext(Context);if(!ctx)return children;

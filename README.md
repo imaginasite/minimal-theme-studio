@@ -1035,6 +1035,15 @@ Il fonctionne sans le plugin. Les guides, fonds cyan et poignées ne sont pas ex
 
 À la racine du dépôt, lancez `php tools/build-release.php` pour produire le ZIP installable dans `dist/`. Il contient les fichiers du plugin, ses ressources, la licence et le `readme.txt` WordPress.org. Les tests, les rapports de validation et la documentation de développement restent dans le dépôt.
 
+L’anglais est la langue source. Le français (`fr_FR`) est livré dans `languages/` et suit la langue du profil WordPress, ou celle du site si le profil hérite de ce réglage. Pour actualiser les traductions après avoir modifié les textes sources, régénérez le gabarit, mettez le catalogue français à jour, puis compilez les fichiers lus par WordPress.
+
+```sh
+wp i18n make-pot . languages/minimal-theme-studio.pot --exclude=tests,tools,dist,languages
+wp i18n update-po languages/minimal-theme-studio.pot languages/minimal-theme-studio-fr_FR.po
+wp i18n make-mo languages
+wp i18n make-json languages/minimal-theme-studio-fr_FR.po --no-purge --pretty-print
+```
+
 Le ZIP installable contient toutes les sources non minifiées :
 
 - `includes/class-mts-hierarchy.php` : répartition des rangs et des préréglages typographiques ;

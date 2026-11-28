@@ -5,8 +5,8 @@ class MTS_Motion {
     public static function defaults(){return array('cssTransitions'=>false,'jsAnimations'=>false,'smoothScroll'=>true);}
     public static function validate($value){
         if(null===$value)return self::defaults();
-        if(!is_array($value)||array_diff(array_keys($value),array_keys(self::defaults())))return new WP_Error('mts_motion','Options d’animation invalides.',array('status'=>400));
-        foreach($value as $v)if(!is_bool($v))return new WP_Error('mts_motion','Les options d’animation doivent être activées ou désactivées.',array('status'=>400));
+        if(!is_array($value)||array_diff(array_keys($value),array_keys(self::defaults())))return new WP_Error('mts_motion',__( 'Invalid animation options.', 'minimal-theme-studio' ),array('status'=>400));
+        foreach($value as $v)if(!is_bool($v))return new WP_Error('mts_motion',__( 'Animation settings must be enabled or disabled.', 'minimal-theme-studio' ),array('status'=>400));
         return array_replace(self::defaults(),$value);
     }
     public static function css($p){

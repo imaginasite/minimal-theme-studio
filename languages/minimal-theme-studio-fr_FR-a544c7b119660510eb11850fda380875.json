@@ -1,0 +1,78 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/layout-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Small": [
+                "Petit"
+            ],
+            "Large": [
+                "Grand"
+            ],
+            "Extra large": [
+                "Tr\u00e8s grand"
+            ],
+            "Extra small": [
+                "Tr\u00e8s petit"
+            ],
+            "Medium": [
+                "Moyen"
+            ],
+            "Disabled": [
+                "D\u00e9sactiv\u00e9"
+            ],
+            "Spacing": [
+                "Espacements"
+            ],
+            "Reference conversion: 1 rem = 16 px.": [
+                "\u00c9quivalent de r\u00e9f\u00e9rence : 1 rem = 16 px."
+            ],
+            "Maximum width, constrained by the available space and site padding.": [
+                "Largeur maximale, limit\u00e9e par l\u2019espace disponible et les bords du site."
+            ],
+            "Global block gap": [
+                "Intervalle g\u00e9n\u00e9ral entre blocs"
+            ],
+            "Site padding": [
+                "Marges int\u00e9rieures du site"
+            ],
+            "Site padding \u00b7 padding": [
+                "Marges int\u00e9rieures du site \u00b7 padding"
+            ],
+            "Content width (rem)": [
+                "Largeur du contenu (rem)"
+            ],
+            "Wide width (rem)": [
+                "Grande largeur (rem)"
+            ],
+            "Fluid widths": [
+                "Largeurs fluides"
+            ],
+            "Content and wide width": [
+                "Contenu et grande largeur"
+            ],
+            "Content only": [
+                "Contenu uniquement"
+            ],
+            "Wide width only": [
+                "Grande largeur uniquement"
+            ],
+            "Content: ": [
+                "Contenu : "
+            ],
+            "Wide width up to (rem)": [
+                "Grande largeur jusqu\u2019\u00e0 (rem)"
+            ],
+            "Maximum wide width (rem)": [
+                "Grande largeur max. (rem)"
+            ]
+        }
+    }
+}

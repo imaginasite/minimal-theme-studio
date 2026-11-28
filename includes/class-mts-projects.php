@@ -55,9 +55,9 @@ class MTS_Projects {
         usort($out,static function($a,$b){return strcmp($b['updated'],$a['updated']);});return $out;
     }
     public static function record($id){
-        if(!is_string($id)||!preg_match('/^[a-z0-9-]{1,48}$/D',$id)){return self::error('Projet introuvable.',404);}
+        if(!is_string($id)||!preg_match('/^[a-z0-9-]{1,48}$/D',$id)){return self::error(__( 'Project not found.', 'minimal-theme-studio' ),404);}
         self::migrate();$r=self::read_meta(self::prefix().$id);
-        return is_array($r)&&isset($r['project'])?$r:self::error('Projet introuvable.',404);
+        return is_array($r)&&isset($r['project'])?$r:self::error(__( 'Project not found.', 'minimal-theme-studio' ),404);
     }
     public static function open($id){
         $r=self::record($id);if(is_wp_error($r)){return $r;}
@@ -69,29 +69,29 @@ class MTS_Projects {
         require_once ABSPATH.'wp-admin/includes/class-wp-upgrader.php';
         $key='mts_projects_'.get_current_blog_id().'_'.get_current_user_id();
         if(isset(self::$locks[$key])){return $callback();}
-        if(!WP_Upgrader::create_lock($key,5*MINUTE_IN_SECONDS)){return self::error('Une modification est en cours. Réessayez dans un instant.',409);}
+        if(!WP_Upgrader::create_lock($key,5*MINUTE_IN_SECONDS)){return self::error(__( 'A change is already in progress. Try again in a moment.', 'minimal-theme-studio' ),409);}
         self::$locks[$key]=true;
         try{return $callback();}finally{unset(self::$locks[$key]);WP_Upgrader::release_lock($key);}
     }
     public static function create($name,$source=null){return self::write(static function()use($name,$source){return self::create_record($name,$source);});}
     private static function create_record($name,$source=null){
-        if(!is_string($name)||!trim($name)||strlen($name)>200){return self::error('Indiquez un nom de thème.');}
+        if(!is_string($name)||!trim($name)||strlen($name)>200){return self::error(__( 'Enter a theme name.', 'minimal-theme-studio' ));}
         self::migrate();
-        if(count(self::listing())>=self::MAX_PROJECTS){return self::error('Limite de 50 projets par compte et par site. Supprimez un projet avant d’en créer ou dupliquer un autre.',409);}
+        if(count(self::listing())>=self::MAX_PROJECTS){return self::error(__( 'Limit of 50 projects per account and site. Delete a project before creating or duplicating another.', 'minimal-theme-studio' ),409);}
         $project=$source??MTS_Charts::apply(MTS_Project::defaults(),'standard');if(is_wp_error($project)){return $project;}$project['name']=$name;$project=MTS_Project::validate($project);
         if(is_wp_error($project)){return $project;}
         $id=wp_generate_uuid4();$r=array('project'=>$project,'updated'=>gmdate('c'),'revision'=>1);
-        if(!add_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($r),true)){return self::error('Enregistrement impossible.',500);}
+        if(!add_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($r),true)){return self::error(__( 'Unable to save.', 'minimal-theme-studio' ),500);}
         self::summary($id,$r);return self::open($id);
     }
     public static function save($id,$project,$revision){return self::write(static function()use($id,$project,$revision){return self::save_record($id,$project,$revision);});}
     private static function save_record($id,$project,$revision){
         $r=self::record($id);if(is_wp_error($r)){return $r;}
-        if($revision!==$r['revision']){return self::error('Ce projet a changé dans une autre fenêtre. Revenez à la liste et rouvrez-le avant de continuer.',409);}
+        if($revision!==$r['revision']){return self::error(__( 'This project changed in another window. Return to the list and reopen it before continuing.', 'minimal-theme-studio' ),409);}
         $project=MTS_Project::validate($project);if(is_wp_error($project)){return $project;}
         $fonts=MTS_Fonts::install_for_project($project);if(is_wp_error($fonts)){return $fonts;}
         $next=array('project'=>$project,'updated'=>gmdate('c'),'revision'=>$r['revision']+1);
-        if(!update_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($next),$r)){return self::error('Enregistrement impossible : le projet a peut-être changé dans une autre fenêtre.',409);}
+        if(!update_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($next),$r)){return self::error(__( 'Unable to save. The project may have changed in another window.', 'minimal-theme-studio' ),409);}
         self::summary($id,$next);
         return array('project'=>$project,'revision'=>$next['revision']);
     }
@@ -106,20 +106,20 @@ class MTS_Projects {
         if('create'===$op){return self::create($data['name']??'');}
         $r=self::record($id);if(is_wp_error($r)){return $r;}
         if(in_array($op,array('rename','theme-info'),true)){
-            if(($data['revision']??null)!==$r['revision']){return self::error('Ce projet a changé. Actualisez la liste avant de le modifier.',409);}
+            if(($data['revision']??null)!==$r['revision']){return self::error(__( 'This project has changed. Refresh the list before editing it.', 'minimal-theme-studio' ),409);}
             $project=$r['project'];if('rename'===$op)$project['name']=$data['name']??null;else $project['themeInfo']=$data['themeInfo']??null;$project=MTS_Project::validate($project);if(is_wp_error($project)){return $project;}
             if('theme-info'===$op&&($project['themeInfo']['screenshotId']??0)!==($r['project']['themeInfo']['screenshotId']??0)){$image=MTS_Images::screenshot($project['themeInfo']['screenshotId']);if(is_wp_error($image))return $image;}
             $next=array('project'=>$project,'updated'=>gmdate('c'),'revision'=>$r['revision']+1);
-            if(!update_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($next),$r)){return self::error('Enregistrement impossible : le projet a peut-être changé.',409);}
+            if(!update_user_meta(get_current_user_id(),self::prefix().$id,wp_slash($next),$r)){return self::error(__( 'Unable to save. The project may have changed.', 'minimal-theme-studio' ),409);}
             self::summary($id,$next);return array('projects'=>self::listing());
         }
         if('duplicate'===$op){return self::create($data['name']??($r['project']['name'].' — copie'),$r['project']);}
-        if('delete'===$op){if(true!==($data['confirm']??false)){return self::error('Confirmez la suppression du projet.');}
-            if(($data['revision']??null)!==$r['revision']){return self::error('Ce projet a changé. Actualisez la liste avant de le supprimer.',409);}
-            if(!delete_user_meta(get_current_user_id(),self::prefix().$id,$r)){return self::error('Le projet a changé pendant la suppression. Actualisez la liste.',409);}
+        if('delete'===$op){if(true!==($data['confirm']??false)){return self::error(__( 'Confirm that you want to delete the project.', 'minimal-theme-studio' ));}
+            if(($data['revision']??null)!==$r['revision']){return self::error(__( 'This project has changed. Refresh the list before deleting it.', 'minimal-theme-studio' ),409);}
+            if(!delete_user_meta(get_current_user_id(),self::prefix().$id,$r)){return self::error(__( 'The project changed while it was being deleted. Refresh the list.', 'minimal-theme-studio' ),409);}
             delete_user_meta(get_current_user_id(),self::prefix().'summary_'.$id);
             return array('projects'=>self::listing());
         }
-        return self::error('Action inconnue.');
+        return self::error(__( 'Unknown action.', 'minimal-theme-studio' ));
     }
 }

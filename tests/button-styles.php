@@ -2,7 +2,7 @@
 /** WP_ROOT=/path/to/disposable/wordpress php tests/button-styles.php */
 $root=getenv('WP_ROOT');if(!$root||!is_file($root.'/wp-load.php')){exit("Set WP_ROOT.\n");}require $root.'/wp-load.php';
 $count=0;function button_check($ok,$label){global $count;if(!$ok){throw new RuntimeException($label);}++$count;echo "PASS $label\n";}
-$p=MTS_Project::defaults();button_check($p['design']['buttonStyles']===array(array('slug'=>'outline','name'=>'Contour')),'Native outline available by default');
+$p=MTS_Project::defaults();button_check($p['design']['buttonStyles']===array(array('slug'=>'outline','name'=>__( 'Outline', 'minimal-theme-studio' ))),'Native outline available by default');
 $legacy=$p;unset($legacy['design']['buttonStyles']);$legacy['design']['styles']['button']['normal']=array('background'=>'palette:accent','paddingH'=>4);
 $legacy=MTS_Project::validate($legacy);button_check(!is_wp_error($legacy)&&$legacy['design']['styles']['button']['normal']['paddingH']===4.0,'Existing filled settings preserved');
 button_check(count($legacy['design']['buttonStyles'])===1,'Old projects gain outline without duplicate styles');

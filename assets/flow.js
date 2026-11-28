@@ -1,9 +1,10 @@
 /* Shared preview order and spacing ownership. No DOM or persistence side effects. */
 (function(){
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => globalThis.MTS_PREVIEW?.translations?.[message]?.[0] ?? message);
     const articleKeys=['text-0','text-1','text-2','text-3','text-4','component-list','text-9','text-5','text-10','component-ordered-list','text-11','component-quote','component-preformatted','component-caption'];
     const native=tag=>/^(body|h[1-6])$/.test(tag||'');
-    const label=tag=>({body:'paragraphe',list:'liste à puces','ordered-list':'liste numérotée',quote:'citation',preformatted:'code',caption:'légende'}[tag]||(/^h[1-6]$/.test(tag||'')?tag.toUpperCase():'composant'));
+    const label=tag=>({body:__( 'paragraph', 'minimal-theme-studio' ),list:__( 'bulleted list', 'minimal-theme-studio' ),'ordered-list':__( 'numbered list', 'minimal-theme-studio' ),quote:__( 'quote', 'minimal-theme-studio' ),preformatted:'code',caption:__( 'caption', 'minimal-theme-studio' )}[tag]||(/^h[1-6]$/.test(tag||'')?tag.toUpperCase():__( 'component', 'minimal-theme-studio' )));
     const order=project=>{const a=project.design.articleOrder;return Array.isArray(a)&&a.length===articleKeys.length&&new Set(a).size===a.length&&a.every(k=>articleKeys.includes(k))?[...a]:[...articleKeys];};
     function move(project,id,direction){
         if(![-1,1].includes(direction))return project;

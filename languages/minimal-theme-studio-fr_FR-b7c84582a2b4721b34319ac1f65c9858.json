@@ -1,0 +1,123 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/image-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Before": [
+                "Avant"
+            ],
+            "After": [
+                "Apr\u00e8s"
+            ],
+            "Separator type": [
+                "Type de s\u00e9parateur"
+            ],
+            "Dotted": [
+                "Pointill\u00e9s"
+            ],
+            "Image too large. The limit is 8 MB, or 1 MB for SVG.": [
+                "Image trop lourde : 8 Mo maximum, ou 1 Mo pour un SVG."
+            ],
+            "Image": [
+                "Image"
+            ],
+            "Use this image": [
+                "Utiliser cette image"
+            ],
+            "Image #": [
+                "Image n\u00b0"
+            ],
+            "Replace image": [
+                "Remplacer l\u2019image"
+            ],
+            "Choose an image": [
+                "Choisir une image"
+            ],
+            "Remove image": [
+                "Retirer l\u2019image"
+            ],
+            "Preview only. This image is excluded from the exported theme.": [
+                "Aper\u00e7u uniquement. Cette image n\u2019est pas incluse dans le th\u00e8me export\u00e9."
+            ],
+            "WordPress Media Library image \u00b7 included in the exported theme.": [
+                "Image de la m\u00e9diath\u00e8que WordPress \u00b7 incluse dans le th\u00e8me export\u00e9."
+            ],
+            "Icon and image": [
+                "Ic\u00f4ne et image"
+            ],
+            "Custom bullet": [
+                "Puce personnalis\u00e9e"
+            ],
+            "Decorative image": [
+                "Image d\u00e9corative"
+            ],
+            "Icon position": [
+                "Position de l\u2019ic\u00f4ne"
+            ],
+            "Before text": [
+                "Avant le texte"
+            ],
+            "After text": [
+                "Apr\u00e8s le texte"
+            ],
+            "Image size (px)": [
+                "Taille de l\u2019image (px)"
+            ],
+            "Distance from text (\u00d7 unit)": [
+                "Distance au texte (\u00d7 unit\u00e9)"
+            ],
+            "Vertical offset (px)": [
+                "D\u00e9calage vertical (px)"
+            ],
+            "Grid-linked distance \u00b7 ": [
+                "Distance li\u00e9e \u00e0 la grille \u00b7 "
+            ],
+            "Separator appearance": [
+                "Apparence du s\u00e9parateur"
+            ],
+            "Line": [
+                "Ligne"
+            ],
+            "Width (%)": [
+                "Largeur (%)"
+            ],
+            "Thickness (px)": [
+                "\u00c9paisseur (px)"
+            ],
+            "Separator image": [
+                "Image du s\u00e9parateur"
+            ],
+            "Height (\u00d7 unit)": [
+                "Hauteur (\u00d7 unit\u00e9)"
+            ],
+            "Image display": [
+                "Affichage de l\u2019image"
+            ],
+            "Contain \u00b7 centered": [
+                "Contenir \u00b7 centr\u00e9e"
+            ],
+            "Repeat horizontally": [
+                "R\u00e9p\u00e9ter horizontalement"
+            ],
+            "Stretch to full width": [
+                "\u00c9tirer sur toute la largeur"
+            ],
+            "Surrounding spacing": [
+                "Espaces autour"
+            ],
+            " (\u00d7 unit)": [
+                " (\u00d7 unit\u00e9)"
+            ],
+            "One unit = ": [
+                "Une unit\u00e9 = "
+            ]
+        }
+    }
+}

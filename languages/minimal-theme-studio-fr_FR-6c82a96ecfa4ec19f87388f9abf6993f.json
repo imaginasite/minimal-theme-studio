@@ -1,0 +1,60 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/inspector-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Default": [
+                "Par d\u00e9faut"
+            ],
+            "Custom": [
+                "Personnalis\u00e9"
+            ],
+            "Default theme font": [
+                "Police par d\u00e9faut du th\u00e8me"
+            ],
+            "Reference: ": [
+                "R\u00e9f\u00e9rence : "
+            ],
+            "Reset ": [
+                "R\u00e9initialiser "
+            ],
+            "Normal state \/ style reference": [
+                "\u00c9tat Normal \/ r\u00e9f\u00e9rence du style"
+            ],
+            "Style reference": [
+                "R\u00e9f\u00e9rence du style"
+            ],
+            "Element reference": [
+                "R\u00e9f\u00e9rence de l\u2019\u00e9l\u00e9ment"
+            ],
+            "Theme reference": [
+                "R\u00e9f\u00e9rence du th\u00e8me"
+            ],
+            "Local": [
+                "Local"
+            ],
+            "Inherited": [
+                "H\u00e9rit\u00e9"
+            ],
+            "Custom value": [
+                "Valeur personnalis\u00e9e"
+            ],
+            "Inherited value": [
+                "Valeur h\u00e9rit\u00e9e"
+            ],
+            "Preview: ": [
+                "Aper\u00e7u : "
+            ],
+            " \u00b7 Preview: ": [
+                " \u00b7 Aper\u00e7u : "
+            ]
+        }
+    }
+}

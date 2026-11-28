@@ -1,6 +1,7 @@
 /* Trusted editor-only controller running inside an opaque, sandboxed iframe. */
 (function () {
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => globalThis.MTS_PREVIEW?.translations?.[message]?.[0] ?? message);
     const config = window.MTS_PREVIEW;
     const rhythm = window.MTS_Rhythm;
     const adaptation=window.MTS_Adaptation;
@@ -36,7 +37,7 @@
             hoverTarget.classList.add('mts-state-hover'); hoverTarget.dataset.mtsState='hover';
             const focusSource=source.cloneNode(true),focusTarget=item.type==='button'?focusSource.querySelector('.wp-element-button'):focusSource;focusTarget.classList.remove('mts-state-hover');focusTarget.classList.add('mts-state-focus');focusTarget.dataset.mtsState='focus';
             const row = document.createElement('div'); row.className='mts-state-row';
-            for (const [label,node] of [['Normal',source],['Survol',duplicate],['Focus',focusSource]]) {
+            for (const [label,node] of [[__( 'Normal', 'minimal-theme-studio' ),source],[__( 'Hover', 'minimal-theme-studio' ),duplicate],[__( 'Focus', 'minimal-theme-studio' ),focusSource]]) {
                 const box=document.createElement('div'); box.className='mts-state-box';
                 const text=document.createElement('span'); text.className='mts-state-label'; text.textContent=label;
                 box.append(text,node); row.appendChild(box);
@@ -44,24 +45,24 @@
             wrapper.replaceChildren(row);
         }
         if(config.mode==='workshop'){
-            const names={link:'Lien',button:'Bouton',list:'Liste à puces','ordered-list':'Liste numérotée',tabs:'Onglets',accordion:'Accordéon',separator:'Séparateur',quote:'Citation',preformatted:'Code préformaté',caption:'Légende',form:'Formulaire',image:'Image et figure',table:'Tableau',navigation:'Navigation',pagination:'Pagination'};
-            const variants=config.project.design[item.type+'Styles']||config.project.design.extraStyles?.[item.type]||[];
-            const variant=item.style?variants.find(v=>v.slug===item.style)?.name||item.style:'Par défaut';
+            const names={link:__( 'Link', 'minimal-theme-studio' ),button:__( 'Button', 'minimal-theme-studio' ),list:__( 'Bulleted list', 'minimal-theme-studio' ),'ordered-list':__( 'Numbered list', 'minimal-theme-studio' ),tabs:__( 'Tabs', 'minimal-theme-studio' ),accordion:__( 'Accordion', 'minimal-theme-studio' ),separator:__( 'Separator', 'minimal-theme-studio' ),quote:__( 'Quote', 'minimal-theme-studio' ),preformatted:__( 'Preformatted code', 'minimal-theme-studio' ),caption:__( 'Caption', 'minimal-theme-studio' ),form:__( 'Form', 'minimal-theme-studio' ),image:__( 'Image and figure', 'minimal-theme-studio' ),table:__( 'Table', 'minimal-theme-studio' ),navigation:__( 'Navigation', 'minimal-theme-studio' ),pagination:__( 'Pagination', 'minimal-theme-studio' )};
+            const variants=config.project.design[item.type+__( 'Styles', 'minimal-theme-studio' )]||config.project.design.extraStyles?.[item.type]||[];
+            const variant=item.style?variants.find(v=>v.slug===item.style)?.name||item.style:__( 'Default', 'minimal-theme-studio' );
             const section=document.createElement('section');section.className='mts-preview-section mts-preview-component';section.setAttribute('aria-label',(names[item.type]||item.type)+' · '+variant);
             const label=document.createElement('div');label.className='mts-preview-label';
             const title=document.createElement('span');title.textContent=names[item.type]||item.type;
             const detail=document.createElement('span');detail.className='mts-preview-label-detail';detail.textContent=variant;
             label.append(title,detail);
             if(config.project.design.canvas.some(example=>example.id===item.id)){
-                const remove=document.createElement('button');remove.type='button';remove.className='mts-remove-component-example';remove.textContent='× Retirer l’exemple';remove.setAttribute('aria-label','Retirer cet exemple de la grille');
+                const remove=document.createElement('button');remove.type='button';remove.className='mts-remove-component-example';remove.textContent=__( '× Remove example', 'minimal-theme-studio' );remove.setAttribute('aria-label',__( 'Remove this example from the grid', 'minimal-theme-studio' ));
                 remove.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();send('remove-component-example',{id:item.id});});label.appendChild(remove);
             }
             wrapper.before(section);section.append(label,wrapper);
         }
         if(item.type==='form'){
             (wrapper.matches('form')?wrapper:wrapper.querySelector('form')).addEventListener('submit',e=>e.preventDefault());
-            const error=document.createElement('small');error.className='form-error mts-form-preview-error';error.textContent='Vérifiez la valeur de ce champ.';error.hidden=true;wrapper.querySelector('.mts-form-field').append(error);
-            const submit=wrapper.querySelector('input[type=submit]'),hover=submit.cloneNode(true);hover.classList.add('mts-state-hover');hover.dataset.mtsState='hover';hover.value='Envoyer · survol';if(!item.id.startsWith('demo-'))submit.parentElement.appendChild(hover);
+            const error=document.createElement('small');error.className='form-error mts-form-preview-error';error.textContent=__( 'Check the value of this field.', 'minimal-theme-studio' );error.hidden=true;wrapper.querySelector('.mts-form-field').append(error);
+            const submit=wrapper.querySelector('input[type=submit]'),hover=submit.cloneNode(true);hover.classList.add('mts-state-hover');hover.dataset.mtsState='hover';hover.value=__( 'Submit · hover', 'minimal-theme-studio' );if(!item.id.startsWith('demo-'))submit.parentElement.appendChild(hover);
         }
         if(item.type==='navigation'){
             for(const [selector,part]of [['.wp-block-navigation-submenu__toggle','submenu'],['.wp-block-navigation__responsive-container-open','overlay'],['.wp-block-navigation__responsive-container-close','label']])wrapper.querySelectorAll(selector).forEach(button=>button.addEventListener('click',event=>{
@@ -90,7 +91,7 @@
         if(item.type==='tabs'){
             showTab(0);
             wrapper.querySelectorAll('[role="tab"]').forEach((button,index)=>{
-                button.title='Premier clic : style normal. Deuxième clic : activer l’onglet.';
+                button.title=__( 'Click once to select the normal style. Click again to activate the tab.', 'minimal-theme-studio' );
                 button.addEventListener('click',event=>{
                     const same=view.designSelected===item.id&&view.designPart==='label'&&view.designIndex===index;
                     event.mtsInspectorState=same?'active':'normal';
@@ -107,7 +108,7 @@
         if(item.type==='accordion'){
             openItems([]);
             wrapper.querySelectorAll('.wp-block-accordion-heading__toggle').forEach((button,index)=>{
-                button.title='Premier clic : style normal. Deuxième clic : ouvrir l’accordéon.';
+                button.title=__( 'Click once to select the normal style. Click again to open the accordion.', 'minimal-theme-studio' );
                 button.addEventListener('click',event=>{
                     const same=view.designSelected===item.id&&view.designPart==='label'&&view.designIndex===index;
                     if(!same){event.mtsInspectorState='normal';schedule();return;}
@@ -119,7 +120,7 @@
         }
         entry.applyView=()=>{
             if(item.id.startsWith('demo-')){
-                const collection=config.project.design[item.type+'Styles']||config.project.design.extraStyles?.[item.type]||[];
+                const collection=config.project.design[item.type+__( 'Styles', 'minimal-theme-studio' )]||config.project.design.extraStyles?.[item.type]||[];
                 const candidate=Object.hasOwn(view.demoStyles||{},item.id)?view.demoStyles[item.id]:item.style;
                 const slug=candidate&&collection.some(s=>s.slug===candidate)?candidate:'';
                 const styleNode=item.type==='button'?wrapper.querySelector('.wp-block-button'):target;
@@ -197,8 +198,8 @@
     document.body.appendChild(tools);
     const layer = tools.querySelector('.mts-grid-layer');
     document.body.insertBefore(layer, document.body.firstChild);
-    const gridReset=document.createElement('button');gridReset.type='button';gridReset.className='mts-grid-reset';gridReset.title='Revenir à la position automatique de la grille';gridReset.setAttribute('aria-label',gridReset.title);gridReset.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5"/></svg>';
-    const gridHandle=document.createElement('button');gridHandle.type='button';gridHandle.className='mts-grid-handle';gridHandle.title='Déplacer la grille verticalement · flèches haut et bas';gridHandle.setAttribute('aria-label','Décalage vertical de la grille');gridHandle.setAttribute('role','slider');gridHandle.setAttribute('aria-valuemin','-10000');gridHandle.setAttribute('aria-valuemax','10000');gridHandle.innerHTML='<svg viewBox="0 0 16 12" width="14" height="10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="2" r="1"/><circle cx="11" cy="2" r="1"/><circle cx="5" cy="6" r="1"/><circle cx="11" cy="6" r="1"/><circle cx="5" cy="10" r="1"/><circle cx="11" cy="10" r="1"/></svg>';
+    const gridReset=document.createElement('button');gridReset.type='button';gridReset.className='mts-grid-reset';gridReset.title=__( 'Restore the automatic grid position', 'minimal-theme-studio' );gridReset.setAttribute('aria-label',gridReset.title);gridReset.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5"/></svg>';
+    const gridHandle=document.createElement('button');gridHandle.type='button';gridHandle.className='mts-grid-handle';gridHandle.title=__( 'Move the grid vertically · Up and Down arrows', 'minimal-theme-studio' );gridHandle.setAttribute('aria-label',__( 'Vertical grid offset', 'minimal-theme-studio' ));gridHandle.setAttribute('role','slider');gridHandle.setAttribute('aria-valuemin','-10000');gridHandle.setAttribute('aria-valuemax','10000');gridHandle.innerHTML='<svg viewBox="0 0 16 12" width="14" height="10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="2" r="1"/><circle cx="11" cy="2" r="1"/><circle cx="5" cy="6" r="1"/><circle cx="11" cy="6" r="1"/><circle cx="5" cy="10" r="1"/><circle cx="11" cy="10" r="1"/></svg>';
     tools.append(gridReset,gridHandle);
     let gridDrag=null,gridViewport={top:0,bottom:innerHeight};
     function moveGrid(value){view.gridOffset=Math.max(-10000,Math.min(10000,Math.round(value*100)/100));schedule();}
@@ -214,8 +215,8 @@
     const structure=document.createElement('div');structure.className='mts-structure';tools.appendChild(structure);
     const gapArea=document.createElement('div');gapArea.className='mts-gap-area';gapArea.hidden=true;tools.appendChild(gapArea);
     let hoverGap=null;
-    const articleMove=document.createElement('div');articleMove.className='mts-article-move';articleMove.hidden=true;articleMove.setAttribute('role','group');articleMove.setAttribute('aria-label','Déplacer le bloc dans l’article');
-    for(const [direction,text,title]of [[-1,'↑','Monter ce bloc'],[1,'↓','Descendre ce bloc']]){
+    const articleMove=document.createElement('div');articleMove.className='mts-article-move';articleMove.hidden=true;articleMove.setAttribute('role','group');articleMove.setAttribute('aria-label',__( 'Move the block in the article', 'minimal-theme-studio' ));
+    for(const [direction,text,title]of [[-1,'↑',__( 'Move this block up', 'minimal-theme-studio' )],[1,'↓',__( 'Move this block down', 'minimal-theme-studio' )]]){
         const button=document.createElement('button');button.type='button';button.textContent=text;button.title=title;button.setAttribute('aria-label',title);button.dataset.direction=direction;
         button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();if(!view.readOnly&&articleMove.dataset.id)send('move-article-block',{id:articleMove.dataset.id,direction});});articleMove.appendChild(button);
     }tools.appendChild(articleMove);
@@ -243,7 +244,7 @@
     }
     document.querySelectorAll(config.mode==='colors'?'.mts-color-reference-grid button.mts-color-reference[data-mts-color]':'.mts-no-palette-target').forEach(node=>{
         const color=config.project.design.palette.find(c=>c.slug===node.dataset.mtsColor);if(!color)return;
-        node.title='Modifier '+color.name;node.setAttribute('aria-label','Modifier '+color.name);
+        node.title=__( 'Edit ', 'minimal-theme-studio' )+color.name;node.setAttribute('aria-label',__( 'Edit ', 'minimal-theme-studio' )+color.name);
     });
     document.addEventListener('click',selectPalette);
     document.querySelectorAll('[data-mts-remove-text]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();send('remove-text-example',{index:Number(button.dataset.mtsRemoveText)});}));
@@ -342,7 +343,7 @@
         if(canvasBackground!==lastBackground){lastBackground=canvasBackground;send('preview-background',{color:canvasBackground});}
         const textOnly=document.documentElement.dataset.mtsComparison==='on';
         document.documentElement.dataset.mtsColumns=view.columns&&!textOnly?'on':'off';
-        document.querySelectorAll('[data-mts-columns]').forEach(n=>n.title='Gouttière : '+number(config.project.layout.gutter*base)+' px');
+        document.querySelectorAll('[data-mts-columns]').forEach(n=>n.title=__( 'Gutter: ', 'minimal-theme-studio' )+number(config.project.layout.gutter*base)+' px');
         document.documentElement.dataset.mtsGrid = view.grid ? 'on' : 'off';
         document.documentElement.dataset.mtsRhythm=view.grid&&view.rhythm?'on':'off';
         layer.hidden = !view.grid||!view.rhythm;gridReset.hidden=gridHandle.hidden=layer.hidden;
@@ -361,7 +362,7 @@
         if (view.layoutPreview) {
             layoutDemo.querySelector('.mts-layout-demo-label span').textContent = Math.round(layoutDemo.getBoundingClientRect().width) + ' px';
             layoutDemo.querySelector('.mts-layout-reading span').textContent = Math.round(layoutDemo.querySelector('.mts-layout-reading').getBoundingClientRect().width) + ' px';
-            layoutDemo.querySelector('.mts-layout-demo-gap').textContent = 'Gouttière : ' + Math.round(config.project.layout.gutter * base) + ' px';
+            layoutDemo.querySelector('.mts-layout-demo-gap').textContent = __( 'Gutter: ', 'minimal-theme-studio' ) + Math.round(config.project.layout.gutter * base) + ' px';
         }
         components.forEach(component=>component.applyView());
         const main = document.querySelector('main');
@@ -397,8 +398,8 @@
         if (chosen) {
             Object.assign(selection.style, { left: chosen.left + 'px', top: chosen.top + 'px', width: chosen.width + 'px', height: chosen.height + 'px' });
             const height = parseFloat(getComputedStyle(computedNode||nodes[active]).lineHeight);
-            selection.querySelector('.mts-selection-label').textContent = component ? {link:'LIEN',button:'BOUTON',list:'LISTE',tabs:'ONGLETS',accordion:'ACCORDÉON',separator:'SÉPARATEUR',quote:'CITATION',preformatted:'CODE',caption:'LÉGENDE',form:'FORMULAIRE',image:'IMAGE',table:'TABLEAU',navigation:'NAVIGATION',pagination:'PAGINATION'}[component.item.type] + ({signature:' · SIGNATURE',panel:' · PANNEAU',list:' · BARRE',panels:' · ZONE',container:' · ENSEMBLE',item:' · ÉLÉMENT',submit:' · ENVOI'}[view.designPart]||'') : view.selected === 'body' ? 'P' : view.selected.toUpperCase();
-            selection.querySelector('.mts-selection-label').title = 'Hauteur de ligne : ' + number(height) + ' px';
+            selection.querySelector('.mts-selection-label').textContent = component ? {link:__( 'LINK', 'minimal-theme-studio' ),button:__( 'BUTTON', 'minimal-theme-studio' ),list:__( 'LIST', 'minimal-theme-studio' ),tabs:__( 'TABS', 'minimal-theme-studio' ),accordion:__( 'ACCORDION', 'minimal-theme-studio' ),separator:__( 'SEPARATOR', 'minimal-theme-studio' ),quote:__( 'QUOTE', 'minimal-theme-studio' ),preformatted:__( 'CODE', 'minimal-theme-studio' ),caption:__( 'CAPTION', 'minimal-theme-studio' ),form:__( 'FORM', 'minimal-theme-studio' ),image:__( 'IMAGE', 'minimal-theme-studio' ),table:__( 'TABLE', 'minimal-theme-studio' ),navigation:__( 'NAVIGATION', 'minimal-theme-studio' ),pagination:__( 'PAGINATION', 'minimal-theme-studio' )}[component.item.type] + ({signature:' · SIGNATURE',panel:__( ' · PANEL', 'minimal-theme-studio' ),list:' · BARRE',panels:' · ZONE',container:' · ENSEMBLE',item:__( ' · ELEMENT', 'minimal-theme-studio' ),submit:' · ENVOI'}[view.designPart]||'') : view.selected === 'body' ? 'P' : view.selected.toUpperCase();
+            selection.querySelector('.mts-selection-label').title = __( 'Line height: ', 'minimal-theme-studio' ) + number(height) + ' px';
 
         }
         const articleBlock=(component?component.wrapper:nodes[active])?.closest('.mts-typography-article > [data-mts-article-block]');
@@ -416,10 +417,10 @@
             Object.assign(handles[index].style,{left:rect.right-42+'px',top:rect.bottom+actualGap/2+'px'});
             handles[index].dataset.selected=String(!component&&index===active);
             handles[index].setAttribute('aria-valuenow',String(number(info.reference)));
-            const scope=info.target.kind==='shared'?MTS_Flow.label(info.target.previous)+' → '+MTS_Flow.label(info.target.next)+' · rythme partagé':MTS_Flow.label(keyOf(nodes[index]))+' → '+MTS_Flow.label(info.flow.after?.tag)+' · '+(info.key.includes('--')?'ce style':'cet élément');
-            handles[index].setAttribute('aria-label','Espacement : '+scope);handles[index].setAttribute('aria-valuetext',number(info.reference)+' px de référence');
-            handles[index].textContent='↕ '+number(units).toLocaleString('fr-FR')+'×';
-            handles[index].title=scope+' · référence : '+number(info.reference)+' px · rendu : '+number(actualGap)+' px · glisser ou flèches ↑↓ · Alt : libre';
+            const scope=info.target.kind==='shared'?MTS_Flow.label(info.target.previous)+' → '+MTS_Flow.label(info.target.next)+__( ' · shared rhythm', 'minimal-theme-studio' ):MTS_Flow.label(keyOf(nodes[index]))+' → '+MTS_Flow.label(info.flow.after?.tag)+' · '+(info.key.includes('--')?__( 'this style', 'minimal-theme-studio' ):__( 'this element', 'minimal-theme-studio' ));
+            handles[index].setAttribute('aria-label',__( 'Spacing: ', 'minimal-theme-studio' )+scope);handles[index].setAttribute('aria-valuetext',number(info.reference)+__( ' reference px', 'minimal-theme-studio' ));
+            handles[index].textContent='↕ '+number(units).toLocaleString(document.documentElement.lang || undefined)+'×';
+            handles[index].title=scope+__( ' · reference: ', 'minimal-theme-studio' )+number(info.reference)+__( ' px · rendered: ', 'minimal-theme-studio' )+number(actualGap)+__( ' px · drag or press ↑↓ · Alt: free movement', 'minimal-theme-studio' );
         });
         const hovered=hoverGap!==null?hoverGap:dragging?handles.indexOf(dragging.button):null;gapArea.hidden=true;
         if(view.grid&&view.rhythm&&hovered!==null&&rects[hovered]&&!handles[hovered]?.hidden){const rect=rects[hovered],next=nodes[hovered].nextElementSibling,gap=next?Math.max(0,next.getBoundingClientRect().top-rect.bottom):0;if(gap>0){gapArea.hidden=false;Object.assign(gapArea.style,{left:rect.left+'px',top:rect.bottom+'px',width:rect.width+'px',height:gap+'px'});}}

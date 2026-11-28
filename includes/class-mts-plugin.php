@@ -14,13 +14,13 @@ class MTS_Plugin {
     }
 
     public static function limit_request($result,$server,$request){
-        if(null===$result&&(0===strpos($request->get_route(),'/minimal-theme-studio/v1/')||0===strpos($request->get_route(),'/wp-abilities/v1/abilities/minimal-theme-studio/'))&&strlen((string)$request->get_body())>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error('Requête trop volumineuse : limite de 1 Mo.');}
+        if(null===$result&&(0===strpos($request->get_route(),'/minimal-theme-studio/v1/')||0===strpos($request->get_route(),'/wp-abilities/v1/abilities/minimal-theme-studio/'))&&strlen((string)$request->get_body())>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error(__( 'Request too large. The limit is 1 MB.', 'minimal-theme-studio' ));}
         return $result;
     }
 
     public static function allowed($request=null) {
         if(!current_user_can('edit_theme_options')){return false;}
-        if($request instanceof WP_REST_Request&&strlen((string)$request->get_body())>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error('Requête trop volumineuse : limite de 1 Mo.');}
+        if($request instanceof WP_REST_Request&&strlen((string)$request->get_body())>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error(__( 'Request too large. The limit is 1 MB.', 'minimal-theme-studio' ));}
         return true;
     }
 
@@ -31,7 +31,7 @@ class MTS_Plugin {
 
     public static function page() {
         if ( ! self::allowed() ) { return; }
-        echo '<div id="mts-root" class="mts-root"><p>Chargement de Theme Studio…</p></div><noscript><p>JavaScript est nécessaire pour utiliser cet éditeur.</p></noscript>';
+        echo '<div id="mts-root" class="mts-root"><p>' . esc_html__( 'Loading Theme Studio…', 'minimal-theme-studio' ) . '</p></div><noscript><p>' . esc_html__( 'JavaScript is required to use this editor.', 'minimal-theme-studio' ) . '</p></noscript>';
     }
 
     public static function assets( $hook ) {
@@ -40,29 +40,29 @@ class MTS_Plugin {
         wp_enqueue_media();
         wp_enqueue_style( 'wp-components' );
         wp_enqueue_style( 'mts-admin', plugins_url( 'assets/admin.css', self::$file ), array( 'wp-components' ), MTS_VERSION );
-        wp_enqueue_script('mts-icons',plugins_url('assets/icons-ui.js',self::$file),array('wp-element'),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-rhythm', plugins_url( 'assets/rhythm.js', self::$file ), array(), MTS_VERSION, true );
-        wp_enqueue_script('mts-flow',plugins_url('assets/flow.js',self::$file),array('mts-rhythm'),MTS_VERSION,true);
-        wp_enqueue_script('mts-spacing-ui',plugins_url('assets/spacing-ui.js',self::$file),array('wp-element','wp-components','mts-inspector-ui','mts-flow'),MTS_VERSION,true);
-        wp_enqueue_script('mts-history',plugins_url('assets/history.js',self::$file),array(),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-panels', plugins_url( 'assets/panels.js', self::$file ), array( 'wp-element', 'wp-components' ), MTS_VERSION, true );
-        wp_enqueue_script('mts-adaptation',plugins_url('assets/adaptation.js',self::$file),array('wp-element','wp-components','mts-panels'),MTS_VERSION,true);
-        wp_enqueue_script('mts-inspector-ui',plugins_url('assets/inspector-ui.js',self::$file),array('wp-element','wp-components','mts-icons'),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-effects-ui', plugins_url( 'assets/effects-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels', 'mts-inspector-ui','mts-spacing-ui' ), MTS_VERSION, true );
-        wp_enqueue_script( 'mts-image-ui', plugins_url( 'assets/image-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels', 'mts-inspector-ui', 'media-views' ), MTS_VERSION, true );
-        wp_enqueue_script('mts-text-examples',plugins_url('assets/text-examples.js',self::$file),array('wp-element','wp-components','mts-icons'),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-styles-ui', plugins_url( 'assets/styles-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels','mts-text-examples' ), MTS_VERSION, true );
-        wp_enqueue_script('mts-global-styles',plugins_url('assets/global-styles.js',self::$file),array('wp-element','wp-components','mts-panels'),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-design-ui', plugins_url( 'assets/design-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-effects-ui', 'mts-image-ui', 'mts-styles-ui', 'mts-global-styles' ), MTS_VERSION, true );
-        wp_enqueue_script( 'mts-layout-ui', plugins_url( 'assets/layout-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels' ), MTS_VERSION, true );
-        wp_enqueue_script('mts-projects-ui',plugins_url('assets/projects-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch'),MTS_VERSION,true);
-        wp_enqueue_script('mts-charts',plugins_url('assets/charts-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','mts-rhythm'),MTS_VERSION,true);
-        wp_enqueue_script('mts-preview-assets',plugins_url('assets/preview-assets.js',self::$file),array(),MTS_VERSION,true);
-        wp_enqueue_script('mts-abilities-ui',plugins_url('assets/abilities-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','mts-panels'),MTS_VERSION,true);
-        wp_enqueue_script('mts-chat-ui',plugins_url('assets/chat-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','media-views'),MTS_VERSION,true);
-        wp_enqueue_script('mts-commands',plugins_url('assets/commands-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch'),MTS_VERSION,true);
-        wp_enqueue_script('mts-background-ui',plugins_url('assets/background-ui.js',self::$file),array('mts-design-ui','mts-image-ui'),MTS_VERSION,true);
-        wp_enqueue_script( 'mts-app', plugins_url( 'assets/app.js', self::$file ), array( 'wp-element', 'wp-components', 'wp-api-fetch', 'mts-background-ui', 'mts-rhythm', 'mts-history','mts-icons', 'mts-preview-assets','mts-abilities-ui','mts-chat-ui','mts-commands', 'mts-design-ui', 'mts-layout-ui', 'mts-projects-ui', 'mts-adaptation', 'mts-charts' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-icons',plugins_url('assets/icons-ui.js',self::$file),array('wp-element'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-rhythm', plugins_url( 'assets/rhythm.js', self::$file ), array(), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-flow',plugins_url('assets/flow.js',self::$file),array('mts-rhythm'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-spacing-ui',plugins_url('assets/spacing-ui.js',self::$file),array('wp-element','wp-components','mts-inspector-ui','mts-flow'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-history',plugins_url('assets/history.js',self::$file),array(),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-panels', plugins_url( 'assets/panels.js', self::$file ), array( 'wp-element', 'wp-components' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-adaptation',plugins_url('assets/adaptation.js',self::$file),array('wp-element','wp-components','mts-panels'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-inspector-ui',plugins_url('assets/inspector-ui.js',self::$file),array('wp-element','wp-components','mts-icons'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-effects-ui', plugins_url( 'assets/effects-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels', 'mts-inspector-ui','mts-spacing-ui' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script( 'mts-image-ui', plugins_url( 'assets/image-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels', 'mts-inspector-ui', 'media-views' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-text-examples',plugins_url('assets/text-examples.js',self::$file),array('wp-element','wp-components','mts-icons'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-styles-ui', plugins_url( 'assets/styles-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels','mts-text-examples' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-global-styles',plugins_url('assets/global-styles.js',self::$file),array('wp-element','wp-components','mts-panels'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-design-ui', plugins_url( 'assets/design-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-effects-ui', 'mts-image-ui', 'mts-styles-ui', 'mts-global-styles' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script( 'mts-layout-ui', plugins_url( 'assets/layout-ui.js', self::$file ), array( 'wp-element', 'wp-components', 'mts-panels' ), MTS_VERSION, true );
+        MTS_I18n::enqueue_script('mts-projects-ui',plugins_url('assets/projects-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-charts',plugins_url('assets/charts-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','mts-rhythm'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-preview-assets',plugins_url('assets/preview-assets.js',self::$file),array(),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-abilities-ui',plugins_url('assets/abilities-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','mts-panels'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-chat-ui',plugins_url('assets/chat-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch','media-views'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-commands',plugins_url('assets/commands-ui.js',self::$file),array('wp-element','wp-components','wp-api-fetch'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script('mts-background-ui',plugins_url('assets/background-ui.js',self::$file),array('mts-design-ui','mts-image-ui'),MTS_VERSION,true);
+        MTS_I18n::enqueue_script( 'mts-app', plugins_url( 'assets/app.js', self::$file ), array( 'wp-element', 'wp-components', 'wp-api-fetch', 'mts-background-ui', 'mts-rhythm', 'mts-history','mts-icons', 'mts-preview-assets','mts-abilities-ui','mts-chat-ui','mts-commands', 'mts-design-ui', 'mts-layout-ui', 'mts-projects-ui', 'mts-adaptation', 'mts-charts' ), MTS_VERSION, true );
         MTS_Fonts::enqueue_samples(self::$file);
         $projects=MTS_Projects::listing();
         $saved = MTS_Project::defaults();
@@ -74,6 +74,7 @@ class MTS_Plugin {
             'charts'=>MTS_Charts::catalogue(),'paletteRoles'=>MTS_Color_Demo::roles(),
             'hierarchies'=>MTS_Hierarchy::catalogue(),
             'editorOptions'=>MTS_Editor_Options::catalogue(),
+            'defaultShadowNames'=>MTS_Effects::default_shadow_names(),
             'cssFunctions'=>MTS_Effects::css_functions(),
             'limits'=>array('imageBytes'=>MTS_Limits::IMAGE_BYTES,'svgBytes'=>MTS_Limits::SVG_BYTES,'projectBytes'=>MTS_Limits::PROJECT_BYTES),
             'specimens'=>MTS_Specimens::options(),
@@ -113,10 +114,10 @@ class MTS_Plugin {
 
     public static function projects($request) {
         $data=$request->get_json_params();
-        return is_array($data)?MTS_Projects::action($data):new WP_Error('mts_projects','Requête invalide.',array('status'=>400));
+        return is_array($data)?MTS_Projects::action($data):new WP_Error('mts_projects',__( 'Invalid request.', 'minimal-theme-studio' ),array('status'=>400));
     }
     public static function chart($request) {
-        $data=$request->get_json_params();if(!is_array($data)){return new WP_Error('mts_chart','Requête invalide.',array('status'=>400));}
+        $data=$request->get_json_params();if(!is_array($data)){return new WP_Error('mts_chart',__( 'Invalid request.', 'minimal-theme-studio' ),array('status'=>400));}
         $project=MTS_Charts::apply($data['project']??null,$data['chart']??'');
         if (is_wp_error($project)) { return $project; }
         $installed = MTS_Fonts::install_for_project($project);
@@ -156,8 +157,8 @@ class MTS_Plugin {
         $workshop=$project;$workshop['design']['canvas']=array_values(array_filter($project['design']['canvas'],static function($item){return !in_array($item['type'],MTS_Demo::text_types(),true);}));
         $separator=$project;$separator['design']['canvas']=array(array('id'=>'demo-type-separator','type'=>'separator','style'=>''));
         $preview_content='colors'===$mode?MTS_Color_Demo::html($project,$images):MTS_Demo::comparison($project,$images).('page'===$mode?MTS_Demo::html($project,$images):'<div class="mts-workshop-preview is-layout-flow">'.MTS_Design::specimen($separator,$images).MTS_Design::specimen($workshop,$images).'</div>');
-        $preview_config = array( 'mode'=>$mode,'demoItems'=>$demo_items,'channel' => $channel, 'project' => $project, 'specimens' => MTS_Specimens::catalogue() );
-        $html = '<!doctype html><html lang="fr" data-mts-mode="' . $mode . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aperçu typographique</title>' .
+        $preview_config = array( 'mode'=>$mode,'demoItems'=>$demo_items,'channel' => $channel, 'project' => $project, 'specimens' => MTS_Specimens::catalogue(), 'translations' => MTS_I18n::preview_messages( self::$file ) );
+        $html = '<!doctype html><html lang="' . esc_attr( MTS_I18n::locale() ) . '" data-mts-mode="' . $mode . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html__( 'Typography preview', 'minimal-theme-studio' ) . '</title>' .
             self::preview_stylesheet() .
             MTS_Fonts::preview_styles( $fonts ) .
             '<style>' . $css . MTS_Project::rhythm_css( $project ) . MTS_Design::css( $project, true, $images ) . MTS_Forms::css($project,true) . MTS_Motion::css($project) . MTS_Background::css($project,$images) . '</style>' .
@@ -165,16 +166,16 @@ class MTS_Plugin {
             do_blocks( MTS_Project::wrap(  $preview_content, $project ) ) . '</div>' .
             '<script>window.MTS_PREVIEW=' . wp_json_encode( $preview_config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';</script><script>' .
             file_get_contents( dirname( __DIR__ ) . '/assets/rhythm.js' ) . file_get_contents( dirname( __DIR__ ) . '/assets/flow.js' ) . file_get_contents( dirname( __DIR__ ) . '/assets/adaptation.js' ) . file_get_contents( dirname( __DIR__ ) . '/assets/text-metrics.js' ) . file_get_contents( dirname( __DIR__ ) . '/assets/preview.js' ) . MTS_Motion::script($project) . '</script></body></html>';
-        if(strlen($html)>MTS_Limits::PREVIEW_HTML_BYTES){return MTS_Limits::error('Aperçu trop lourd : utilisez moins de médias ou de polices.');}
+        if(strlen($html)>MTS_Limits::PREVIEW_HTML_BYTES){return MTS_Limits::error(__( 'Preview is too large. Use fewer media files or fonts.', 'minimal-theme-studio' ));}
         return rest_ensure_response( MTS_Preview_Assets::response($html,$request->get_header('X-MTS-Assets')) + array( 'slug' => MTS_Project::slug( $project ), 'channel' => $channel, 'demoItems'=>$demo_items ) );
     }
 
     public static function download() {
-        if ( ! self::allowed() ) { wp_die( 'Accès refusé.', '', array( 'response' => 403 ) ); }
+        if ( ! self::allowed() ) { wp_die( esc_html__( 'Access denied.', 'minimal-theme-studio' ), '', array( 'response' => 403 ) ); }
         check_admin_referer( 'mts_export' );
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decode the JSON intact so the project validator can check each field.
         $raw = isset( $_POST['project'] ) && is_string( $_POST['project'] ) ? wp_unslash( $_POST['project'] ) : '';
-        if ( strlen( $raw ) > MTS_Limits::PROJECT_BYTES ) { wp_die( 'Projet trop volumineux.', '', array( 'response' => 400 ) ); }
+        if ( strlen( $raw ) > MTS_Limits::PROJECT_BYTES ) { wp_die( esc_html__( 'Project too large.', 'minimal-theme-studio' ), '', array( 'response' => 400 ) ); }
         $project = MTS_Project::validate( json_decode( $raw, true ) );
         if ( is_wp_error( $project ) ) { wp_die( esc_html( $project->get_error_message() ), '', array( 'response' => 400 ) ); }
         $path = MTS_Exporter::archive( $project );

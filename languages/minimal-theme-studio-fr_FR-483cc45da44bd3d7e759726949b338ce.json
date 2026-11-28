@@ -1,0 +1,201 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/projects-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Theme image": [
+                "Image du th\u00e8me"
+            ],
+            "Unable to save.": [
+                "Enregistrement impossible."
+            ],
+            "Theme name": [
+                "Nom du th\u00e8me"
+            ],
+            "Cancel": [
+                "Annuler"
+            ],
+            "Installation unavailable.": [
+                "Installation impossible."
+            ],
+            "Export failed.": [
+                "\u00c9chec de l\u2019export."
+            ],
+            "Save": [
+                "Enregistrer"
+            ],
+            "Replace the existing theme?": [
+                "Remplacer le th\u00e8me existant ?"
+            ],
+            "The theme \u201c": [
+                "Le th\u00e8me \u00ab "
+            ],
+            "\u201d already exists in the directory ": [
+                " \u00bb existe dans le dossier "
+            ],
+            "The site uses this theme. Replacing it will change the site's appearance immediately.": [
+                "Ce th\u00e8me est utilis\u00e9 par le site. Le remplacement modifiera imm\u00e9diatement son apparence."
+            ],
+            "Files in this directory will be replaced. Gutenberg keeps saved styles and templates, which may still take precedence.": [
+                "Les fichiers de ce dossier seront remplac\u00e9s. Les styles et mod\u00e8les enregistr\u00e9s dans Gutenberg sont conserv\u00e9s et peuvent rester prioritaires."
+            ],
+            "I confirm that I want to replace this theme's files.": [
+                "Je confirme le remplacement des fichiers de ce th\u00e8me."
+            ],
+            "Replace theme": [
+                "Remplacer le th\u00e8me"
+            ],
+            "Use this image": [
+                "Utiliser cette image"
+            ],
+            "Choose an image": [
+                "Choisir une image"
+            ],
+            "Unable to load.": [
+                "Chargement impossible."
+            ],
+            "Theme \u201c": [
+                "Th\u00e8me \u00ab "
+            ],
+            " \u201d installed. The active theme is unchanged.": [
+                " \u00bb install\u00e9. Le th\u00e8me actif reste inchang\u00e9."
+            ],
+            "Saved version of \u201c": [
+                "Version enregistr\u00e9e de \u00ab "
+            ],
+            " \u201d exported.": [
+                " \u00bb export\u00e9e."
+            ],
+            "Action unavailable.": [
+                "Action impossible."
+            ],
+            "Choose a PNG or JPG image.": [
+                "Choisissez une image PNG ou JPG."
+            ],
+            "My new theme": [
+                "Mon nouveau th\u00e8me"
+            ],
+            "Settings": [
+                "R\u00e9glages"
+            ],
+            "My projects": [
+                "Mes projets"
+            ],
+            "Add a project": [
+                "Ajouter un projet"
+            ],
+            "Limit of ": [
+                "Limite de "
+            ],
+            " projects reached. Existing projects can still be edited and exported. Delete a project to create another.": [
+                " projets atteinte. Les projets existants restent modifiables et exportables. Supprimez un projet pour en cr\u00e9er un autre."
+            ],
+            "No projects yet. Create your first theme.": [
+                "Aucun projet. Cr\u00e9ez votre premier th\u00e8me."
+            ],
+            "Open ": [
+                "Ouvrir "
+            ],
+            "Last saved": [
+                "Dernier enregistrement"
+            ],
+            "Rename ": [
+                "Renommer "
+            ],
+            "Rename": [
+                "Renommer"
+            ],
+            "Theme information": [
+                "Informations"
+            ],
+            "Export the last saved version": [
+                "Exporter la derni\u00e8re version enregistr\u00e9e"
+            ],
+            "Export ZIP": [
+                "Exporter ZIP"
+            ],
+            "Install the last saved version": [
+                "Installer la derni\u00e8re version enregistr\u00e9e"
+            ],
+            "Your account cannot install themes": [
+                "Votre compte ne peut pas installer de th\u00e8mes"
+            ],
+            "Install": [
+                "Installer"
+            ],
+            "Delete ": [
+                "Supprimer "
+            ],
+            "Delete": [
+                "Supprimer"
+            ],
+            "1,200 \u00d7 900 px recommended \u2014 PNG or JPG.": [
+                "1 200 \u00d7 900 px recommand\u00e9s \u2014 PNG ou JPG."
+            ],
+            "Theme image preview": [
+                "Aper\u00e7u de l\u2019image du th\u00e8me"
+            ],
+            "Replace": [
+                "Remplacer"
+            ],
+            "Remove": [
+                "Retirer"
+            ],
+            "Description": [
+                "Description"
+            ],
+            "Author": [
+                "Auteur"
+            ],
+            "Author website": [
+                "Site de l\u2019auteur"
+            ],
+            "Theme version": [
+                "Version du th\u00e8me"
+            ],
+            "Theme website": [
+                "Site du th\u00e8me"
+            ],
+            "License": [
+                "Licence"
+            ],
+            "License URL": [
+                "URL de la licence"
+            ],
+            "Delete the project?": [
+                "Supprimer le projet ?"
+            ],
+            "Duplicate project": [
+                "Dupliquer le projet"
+            ],
+            "Rename theme": [
+                "Renommer le th\u00e8me"
+            ],
+            "New project": [
+                "Nouveau projet"
+            ],
+            "The project \u201c": [
+                "Le projet \u00ab "
+            ],
+            " \u201d will be permanently deleted. Media and previously exported themes will be kept.": [
+                " \u00bb sera supprim\u00e9 d\u00e9finitivement. Les m\u00e9dias et les th\u00e8mes d\u00e9j\u00e0 export\u00e9s seront conserv\u00e9s."
+            ],
+            "Delete permanently": [
+                "Supprimer d\u00e9finitivement"
+            ],
+            "Duplicate and open": [
+                "Dupliquer et ouvrir"
+            ],
+            "Create and open": [
+                "Cr\u00e9er et ouvrir"
+            ]
+        }
+    }
+}

@@ -30,6 +30,12 @@ class MTS_Demo {
     public static function html($p,$assets){
         $html=file_get_contents(__DIR__.'/landing-page.html');
         $copy=MTS_Context::data($p);
+        $copy['form'] = array(
+            'name' => __( 'Name', 'minimal-theme-studio' ),
+            'email' => __( 'Email', 'minimal-theme-studio' ),
+            'chooseSubject' => __( 'Choose a topic', 'minimal-theme-studio' ),
+            'consent' => __( 'I understand that this form is a demonstration.', 'minimal-theme-studio' ),
+        );
         $resolve=static function($key)use($copy){$value=$copy;foreach(explode('.',$key)as $part){$value=is_array($value)&&array_key_exists($part,$value)?$value[$part]:'';}return is_string($value)?$value:'';};
         // Navigation labels live in block JSON; escape them for JSON before HTML text.
         $html=preg_replace_callback('/<!-- wp:[^>]*-->/s',static function($comment)use($resolve){return preg_replace_callback('/\{\{copy:([a-zA-Z0-9.]+)\}\}/',static function($m)use($resolve){return substr(wp_json_encode($resolve($m[1]),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT),1,-1);},$comment[0]);},$html);
@@ -66,7 +72,7 @@ class MTS_Demo {
         );
         $order=$p['design']['articleOrder']??array();if(!$order)$order=MTS_Styles::article_keys();$html='';
         foreach($order as $key){if(!isset($blocks[$key]))continue;$tags=new WP_HTML_Tag_Processor($blocks[$key]);if($tags->next_tag())$tags->set_attribute('data-mts-article-block',$key);$html.=$tags->get_updated_html();}
-        return '<section class="mts-preview-section mts-preview-article" aria-label="Article typographique">'.self::preview_label('Article','Lecture et rythme').'<article class="is-layout-flow mts-preview-rhythm mts-typography-article">'.$html.'</article></section>';
+        return '<section class="mts-preview-section mts-preview-article" aria-label="' . esc_attr__( 'Typography article', 'minimal-theme-studio' ) . '">'.self::preview_label('Article',__( 'Reading and rhythm', 'minimal-theme-studio' )).'<article class="is-layout-flow mts-preview-rhythm mts-typography-article">'.$html.'</article></section>';
     }
     public static function comparison($p,$assets=null){
         $sample=$p;$sample['design']['canvas']=array();$blocks=parse_blocks(MTS_Project::specimen($sample));$headings=array();$paragraph='';
@@ -75,14 +81,14 @@ class MTS_Demo {
             if('core/paragraph'===$block['blockName']&&!$paragraph)$paragraph=wp_strip_all_tags($block['innerHTML']);
         }
         $reference='';foreach($headings as $index=>$text){$tag='h'.($index+1);$reference.='<div class="mts-preview-isolated" data-mts-isolated>'.self::preview_label(strtoupper($tag)).'<div class="mts-preview-isolated-body">'.self::text($tag,esc_html($text),$p,27+$index).'</div></div>';}
-        $reference='<section class="mts-preview-section mts-preview-headings" aria-label="Hiérarchie des titres">'.self::preview_label('Hiérarchie des titres','Référence des tailles').$reference.'</section>';
-        $ordered=array();foreach($p['design']['textExamples']??array()as $item){$tag=$item['type'];$slug=$p['design']['textSelections'][$item['index']]??'';$family='body'===$tag?'body':'heading';$name='Par défaut';foreach($p['design']['extraStyles'][$family]as $style)if($style['slug']===$slug)$name=$style['name'];$text='body'===$tag?$paragraph:($headings[(int)substr($tag,1)-1]??'Un titre pour comparer');
-            $one='<div class="mts-preview-isolated mts-extra-text-example" data-mts-isolated><div class="mts-preview-label"><span>'.esc_html(('body'===$tag?'Paragraphe':strtoupper($tag)).' · '.$name).'</span><button type="button" class="mts-remove-text-example" data-mts-remove-text="'.(int)$item['index'].'" aria-label="Retirer cet exemple de la grille">× Retirer l’exemple</button></div><div class="mts-preview-isolated-body">'.self::text('body'===$tag?'p':$tag,esc_html($text),$p,$item['index']).'</div></div>';
+        $reference='<section class="mts-preview-section mts-preview-headings" aria-label="' . esc_attr__( 'Heading hierarchy', 'minimal-theme-studio' ) . '">'.self::preview_label(__( 'Heading hierarchy', 'minimal-theme-studio' ),__( 'Size reference', 'minimal-theme-studio' )).$reference.'</section>';
+        $ordered=array();foreach($p['design']['textExamples']??array()as $item){$tag=$item['type'];$slug=$p['design']['textSelections'][$item['index']]??'';$family='body'===$tag?'body':'heading';$name=__( 'Default', 'minimal-theme-studio' );foreach($p['design']['extraStyles'][$family]as $style)if($style['slug']===$slug)$name=$style['name'];$text='body'===$tag?$paragraph:($headings[(int)substr($tag,1)-1]??__( 'A heading for comparison', 'minimal-theme-studio' ));
+            $one='<div class="mts-preview-isolated mts-extra-text-example" data-mts-isolated><div class="mts-preview-label"><span>'.esc_html(('body'===$tag?__( 'Paragraph', 'minimal-theme-studio' ):strtoupper($tag)).' · '.$name).'</span><button type="button" class="mts-remove-text-example" data-mts-remove-text="'.(int)$item['index'].'" aria-label="' . esc_attr__( 'Remove this example from the grid', 'minimal-theme-studio' ) . '">' . esc_html__( '× Remove example', 'minimal-theme-studio' ) . '</button></div><div class="mts-preview-isolated-body">'.self::text('body'===$tag?'p':$tag,esc_html($text),$p,$item['index']).'</div></div>';
             $ordered[]=array('order'=>$item['order']??count($ordered),'html'=>$one);
         }
         foreach($p['design']['canvas']as $item)if(in_array($item['type'],self::text_types(),true))$ordered[]=array('order'=>$item['order']??count($ordered),'html'=>self::text_sample($p,$item,$assets));
         usort($ordered,static function($a,$b){return $a['order']<=>$b['order'];});
-        $extra=implode('',array_column($ordered,'html'));$extras='<section class="mts-preview-section mts-extra-text-examples is-layout-flow" aria-label="Exemples supplémentaires">'.($extra?self::preview_label('Exemples supplémentaires').$extra:'').'</section>';
+        $extra=implode('',array_column($ordered,'html'));$extras='<section class="mts-preview-section mts-extra-text-examples is-layout-flow" aria-label="' . esc_attr__( 'Additional examples', 'minimal-theme-studio' ) . '">'.($extra?self::preview_label(__( 'Additional examples', 'minimal-theme-studio' )).$extra:'').'</section>';
         return '<div class="mts-hierarchy-comparison">'.self::article($p,$assets,$headings).$reference.$extras.'</div>';
     }
 }

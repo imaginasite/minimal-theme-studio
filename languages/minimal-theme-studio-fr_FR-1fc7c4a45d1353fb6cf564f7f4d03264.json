@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/spacing-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            " \u00b7 shared rhythm": [
+                " \u00b7 rythme partag\u00e9"
+            ],
+            "Component part": [
+                "Partie du composant"
+            ],
+            "This style": [
+                "Ce style"
+            ],
+            "This element": [
+                "Cet \u00e9l\u00e9ment"
+            ],
+            "Before": [
+                "Avant"
+            ],
+            "After": [
+                "Apr\u00e8s"
+            ],
+            "\u00d7 unit": [
+                "\u00d7 unit\u00e9"
+            ],
+            "The next block\u2019s before spacing takes precedence.": [
+                "L\u2019espace avant du bloc suivant est prioritaire."
+            ],
+            "Container start": [
+                "D\u00e9but du contenant"
+            ],
+            "Container end": [
+                "Fin du contenant"
+            ],
+            "Spacing before": [
+                "Espacement avant"
+            ],
+            "Spacing after": [
+                "Espacement apr\u00e8s"
+            ],
+            "Use block relationships": [
+                "Utiliser les relations entre blocs"
+            ]
+        }
+    }
+}

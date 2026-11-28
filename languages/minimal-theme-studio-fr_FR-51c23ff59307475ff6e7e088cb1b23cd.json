@@ -1,0 +1,480 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/design-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Text": [
+                "Texte"
+            ],
+            "Error": [
+                "Erreur"
+            ],
+            "Link": [
+                "Lien"
+            ],
+            "Table": [
+                "Tableau"
+            ],
+            "Tabs": [
+                "Onglets"
+            ],
+            "Accordion": [
+                "Accord\u00e9on"
+            ],
+            "Reference size": [
+                "Taille de r\u00e9f\u00e9rence"
+            ],
+            "Italic": [
+                "Italique"
+            ],
+            "Scale rank": [
+                "Rang dans l\u2019\u00e9chelle"
+            ],
+            "Bullets": [
+                "Puces"
+            ],
+            "Numbering": [
+                "Num\u00e9rotation"
+            ],
+            "Indent": [
+                "Retrait"
+            ],
+            "Between tabs": [
+                "Entre les onglets"
+            ],
+            "Bar \u2192 panels": [
+                "Barre \u2192 panneaux"
+            ],
+            "Between items": [
+                "Entre les \u00e9l\u00e9ments"
+            ],
+            "Heading \u2192 panel": [
+                "Titre \u2192 panneau"
+            ],
+            "Between fields": [
+                "Entre les champs"
+            ],
+            "Wrap": [
+                "Retour \u00e0 la ligne"
+            ],
+            "Indicator color": [
+                "Couleur de l\u2019indicateur"
+            ],
+            "Table layout": [
+                "Disposition du tableau"
+            ],
+            "Fields": [
+                "Champs"
+            ],
+            "Labels": [
+                "Libell\u00e9s"
+            ],
+            "Checkboxes and radio buttons": [
+                "Cases et radios"
+            ],
+            "Submit button": [
+                "Bouton d\u2019envoi"
+            ],
+            "Tab": [
+                "Onglet"
+            ],
+            "Tab bar": [
+                "Barre d\u2019onglets"
+            ],
+            "Container": [
+                "Conteneur"
+            ],
+            "Heading": [
+                "Titre"
+            ],
+            "Cells": [
+                "Cellules"
+            ],
+            "Header": [
+                "En-t\u00eate"
+            ],
+            "Alternating rows": [
+                "Lignes altern\u00e9es"
+            ],
+            "Caption": [
+                "L\u00e9gende"
+            ],
+            "Figure": [
+                "Figure"
+            ],
+            "Quote": [
+                "Citation"
+            ],
+            "Submenu": [
+                "Sous-menu"
+            ],
+            "Mobile menu": [
+                "Menu mobile"
+            ],
+            "Current page": [
+                "Page courante"
+            ],
+            "Button": [
+                "Bouton"
+            ],
+            "List": [
+                "Liste"
+            ],
+            "Numbered list": [
+                "Liste num\u00e9rot\u00e9e"
+            ],
+            "Separator": [
+                "S\u00e9parateur"
+            ],
+            "Default": [
+                "Par d\u00e9faut"
+            ],
+            "Remove this example from the grid": [
+                "Retirer cet exemple de la grille"
+            ],
+            "\u00d7 Remove example": [
+                "\u00d7 Retirer l\u2019exemple"
+            ],
+            "Dotted": [
+                "Pointill\u00e9s"
+            ],
+            "Outline": [
+                "Contour"
+            ],
+            "Demo image": [
+                "Image de d\u00e9monstration"
+            ],
+            "Typography": [
+                "Typographie"
+            ],
+            "Confirm": [
+                "Valider"
+            ],
+            "Cancel": [
+                "Annuler"
+            ],
+            "Colors": [
+                "Couleurs"
+            ],
+            "Theme colors": [
+                "Couleurs du th\u00e8me"
+            ],
+            "+ Add to grid": [
+                "+ Ajouter \u00e0 la grille"
+            ],
+            "Theme font \u00b7 ": [
+                "Police du th\u00e8me \u00b7 "
+            ],
+            "Reference size (px)": [
+                "Taille de r\u00e9f\u00e9rence (px)"
+            ],
+            "Edit ": [
+                "Modifier "
+            ],
+            "Transparent": [
+                "Transparent"
+            ],
+            "Preformatted code": [
+                "Code pr\u00e9format\u00e9"
+            ],
+            "Form": [
+                "Formulaire"
+            ],
+            "Image and figure": [
+                "Image et figure"
+            ],
+            "Navigation": [
+                "Navigation"
+            ],
+            "Pagination": [
+                "Pagination"
+            ],
+            "Round bullets": [
+                "Puces rondes"
+            ],
+            "Circles": [
+                "Cercles"
+            ],
+            "Squares": [
+                "Carr\u00e9s"
+            ],
+            "Numbers": [
+                "Num\u00e9ros"
+            ],
+            "Arrows \u2192": [
+                "Fl\u00e8ches \u2192"
+            ],
+            "Checklist \u2713": [
+                "Cases coch\u00e9es \u2713"
+            ],
+            "Dashes": [
+                "Tirets"
+            ],
+            "No bullets": [
+                "Sans puces"
+            ],
+            "Custom image": [
+                "Image personnalis\u00e9e"
+            ],
+            "Menu links": [
+                "Liens du menu"
+            ],
+            "Links and numbers": [
+                "Liens et num\u00e9ros"
+            ],
+            "Signature": [
+                "Signature"
+            ],
+            "Image": [
+                "Image"
+            ],
+            "Help text": [
+                "Aides"
+            ],
+            "Placeholder": [
+                "Texte indicatif"
+            ],
+            "Groups": [
+                "Groupes"
+            ],
+            "Error messages": [
+                "Messages d\u2019erreur"
+            ],
+            "Content panel": [
+                "Panneau de contenu"
+            ],
+            "Panel area": [
+                "Zone des panneaux"
+            ],
+            "Outer container": [
+                "Conteneur g\u00e9n\u00e9ral"
+            ],
+            "Item: heading and panel": [
+                "\u00c9l\u00e9ment : titre + panneau"
+            ],
+            "Color in use: ": [
+                "Couleur utilis\u00e9e : "
+            ],
+            "Theme": [
+                "Th\u00e8me"
+            ],
+            "Transparent background": [
+                "Fond transparent"
+            ],
+            "+ Add": [
+                "+ Ajouter"
+            ],
+            "Remove the color assignment from this element": [
+                "Retirer l\u2019application de la couleur \u00e0 cet \u00e9l\u00e9ment"
+            ],
+            "Clear": [
+                "Effacer"
+            ],
+            "Manage palette": [
+                "G\u00e9rer la palette"
+            ],
+            "Color name": [
+                "Nom de la couleur"
+            ],
+            "New color": [
+                "Nouvelle couleur"
+            ],
+            "Add a color to the top of the grid": [
+                "Ajouter une couleur \u00e0 la grille en haut"
+            ],
+            "Add a color to the bottom of the grid": [
+                "Ajouter une couleur \u00e0 la grille en bas"
+            ],
+            "Add a color to the theme palette": [
+                "Ajouter une couleur \u00e0 la palette du th\u00e8me"
+            ],
+            "Main palette": [
+                "Palette principale"
+            ],
+            "Additional colors": [
+                "Couleurs suppl\u00e9mentaires"
+            ],
+            "Delete color": [
+                "Supprimer la couleur"
+            ],
+            "Base and Contrast are the theme background and text references.": [
+                "Base et Contrast sont les r\u00e9f\u00e9rences du fond et du texte du th\u00e8me."
+            ],
+            "Elements that use this color keep its current value.": [
+                "Les \u00e9l\u00e9ments qui utilisent cette couleur conservent sa valeur actuelle."
+            ],
+            "+ Add a color": [
+                "+ Ajouter une couleur"
+            ],
+            "Add to the top of the grid": [
+                "Ajouter \u00e0 la grille en haut"
+            ],
+            "Add to the bottom of the grid": [
+                "Ajouter \u00e0 la grille en bas"
+            ],
+            "Add a component to the board": [
+                "Ajouter un composant \u00e0 la planche"
+            ],
+            "Arrows": [
+                "Fl\u00e8ches"
+            ],
+            "No number": [
+                "Sans num\u00e9ro"
+            ],
+            "Multiples of the unit \u00b7 ": [
+                "Multiples de l\u2019unit\u00e9 \u00b7 "
+            ],
+            "\u00d7 unit": [
+                "\u00d7 unit\u00e9"
+            ],
+            "List type": [
+                "Type de liste"
+            ],
+            "Bulleted list": [
+                "Liste \u00e0 puces"
+            ],
+            "New separator": [
+                "Nouveau s\u00e9parateur"
+            ],
+            "New style": [
+                "Nouveau style"
+            ],
+            "Part to edit": [
+                "Partie \u00e0 modifier"
+            ],
+            "State": [
+                "\u00c9tat"
+            ],
+            "Normal": [
+                "Normal"
+            ],
+            "Hover": [
+                "Survol"
+            ],
+            "Focus": [
+                "Focus"
+            ],
+            "Read only": [
+                "Lecture seule"
+            ],
+            "Disabled": [
+                "D\u00e9sactiv\u00e9"
+            ],
+            "State to edit": [
+                "\u00c9tat \u00e0 modifier"
+            ],
+            "Open": [
+                "Ouvert"
+            ],
+            "Active": [
+                "Actif"
+            ],
+            "Tab bar layout": [
+                "Disposition de la barre"
+            ],
+            "Alignment": [
+                "Alignement"
+            ],
+            "On the left": [
+                "\u00c0 gauche"
+            ],
+            "Centered": [
+                "Centr\u00e9"
+            ],
+            "On the right": [
+                "\u00c0 droite"
+            ],
+            "Space between": [
+                "R\u00e9parti"
+            ],
+            "Active indicator": [
+                "Indicateur actif"
+            ],
+            "Show indicator": [
+                "Afficher l\u2019indicateur"
+            ],
+            "Thickness": [
+                "\u00c9paisseur"
+            ],
+            "Alt text (example)": [
+                "Alt (exemple)"
+            ],
+            "Focus outline": [
+                "Contour de focus"
+            ],
+            "Add a list style": [
+                "Ajouter un style de liste"
+            ],
+            "Style name": [
+                "Nom du style"
+            ],
+            "Create style": [
+                "Cr\u00e9er le style"
+            ],
+            "Add a button style": [
+                "Ajouter un style de bouton"
+            ],
+            "Copies the selected style and its hover state. Edits apply to the new style.": [
+                "Copie le style s\u00e9lectionn\u00e9 et son survol. Les modifications seront propres au nouveau style."
+            ],
+            "Add a separator style": [
+                "Ajouter un style de s\u00e9parateur"
+            ],
+            "Uppercase": [
+                "Majuscules"
+            ],
+            "Lowercase": [
+                "Minuscules"
+            ],
+            "Capitalize": [
+                "Capitalisation"
+            ],
+            "Underline": [
+                "Soulign\u00e9"
+            ],
+            "Strikethrough": [
+                "Barr\u00e9"
+            ],
+            "Text style": [
+                "Style du texte"
+            ],
+            "Rank ": [
+                "Rang "
+            ],
+            "Custom size": [
+                "Taille personnalis\u00e9e"
+            ],
+            "Heading font \u00b7 ": [
+                "Police des titres \u00b7 "
+            ],
+            "Font unavailable": [
+                "Police indisponible"
+            ],
+            "Base size \u00b7 rank 0": [
+                "R\u00e9f\u00e9rence \u00b7 rang 0"
+            ],
+            "Linked to the scale \u00b7 rank ": [
+                "Li\u00e9 \u00e0 l\u2019\u00e9chelle \u00b7 rang "
+            ],
+            "Editing this size detaches it from the scale and keeps its fluid behavior.": [
+                "Modifier cette taille la d\u00e9tache de l\u2019\u00e9chelle, sans changer son adaptation fluide."
+            ],
+            "Reference line height: ": [
+                "Interligne de r\u00e9f\u00e9rence : "
+            ],
+            " \u00b7 snapped to the grid": [
+                " \u00b7 cal\u00e9 sur la grille"
+            ],
+            " \u00b7 size: ": [
+                " \u00b7 taille : "
+            ]
+        }
+    }
+}

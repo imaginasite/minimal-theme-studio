@@ -16,10 +16,10 @@ class MTS_Limits {
     public static function error($message){return new WP_Error('mts_resource_limit',$message,array('status'=>413));}
     public static function read($path,$max,$label){
         $size=@filesize($path);
-        if(false===$size||$size>$max){return self::error($label.' dépasse la limite de '.round($max/1048576,1).' Mo.');}
+        if(false===$size||$size>$max){return self::error($label.__( ' exceeds the limit of ', 'minimal-theme-studio' ).round($max/1048576,1).__( ' MB.', 'minimal-theme-studio' ));}
         $bytes=@file_get_contents($path,false,null,0,$max+1);
-        if(false===$bytes){return new WP_Error('mts_asset_read','Impossible de lire '.$label.'.',array('status'=>400));}
-        return strlen($bytes)>$max?self::error($label.' dépasse la limite autorisée.'):$bytes;
+        if(false===$bytes){return new WP_Error('mts_asset_read',__( 'Unable to read ', 'minimal-theme-studio' ).$label.'.',array('status'=>400));}
+        return strlen($bytes)>$max?self::error($label.__( ' exceeds the allowed limit.', 'minimal-theme-studio' )):$bytes;
     }
-    public static function total($files,$max,$label){$total=0;foreach($files as $bytes){$total+=strlen($bytes);if($total>$max){return self::error($label.' : limite totale de '.round($max/1048576).' Mo dépassée.');}}return true;}
+    public static function total($files,$max,$label){$total=0;foreach($files as $bytes){$total+=strlen($bytes);if($total>$max){return self::error($label.' : limite totale de '.round($max/1048576).__( ' MB limit exceeded.', 'minimal-theme-studio' ));}}return true;}
 }

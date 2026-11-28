@@ -203,7 +203,7 @@ foreach ( array( 4, 8, 10, 32 ) as $unit ) {
     $spaced = MTS_Project::validate( $spaced );
     $exported_spacing = MTS_Project::theme_json( $spaced )['settings']['spacing'];
     mts_assert( 5 === count( $exported_spacing['spacingSizes'] ), 'Exactly five spacing presets for grid ' . $unit );
-    mts_assert( array( 'Très petit', 'Petit', 'Moyen', 'Grand', 'Très grand' ) === array_column( $exported_spacing['spacingSizes'], 'name' ), 'Five ordered native spacing labels' );
+    mts_assert( array( __( 'Extra small', 'minimal-theme-studio' ), __( 'Small', 'minimal-theme-studio' ), __( 'Medium', 'minimal-theme-studio' ), __( 'Large', 'minimal-theme-studio' ), __( 'Extra large', 'minimal-theme-studio' ) ) === array_column( $exported_spacing['spacingSizes'], 'name' ), 'Five ordered native spacing labels' );
     $px = array_map( static function ( $preset ) { return (float) $preset['size'] * 16; }, $exported_spacing['spacingSizes'] );
     mts_assert( array_map( static function ( $factor ) use ( $unit ) { return (float) ( $unit * $factor ); }, array( 1, 2, 3, 4, 8 ) ) === $px, 'Spacing sizes use selected unit times 1, 2, 3, 4 and 8' );
     mts_assert( false === $exported_spacing['defaultSpacingSizes'] && ! isset( $exported_spacing['spacingScale'] ), 'Core choices disabled and no additional theme scale generated' );

@@ -19,24 +19,24 @@ class MTS_Theme_Patch {
             $family=preg_match('/^h[1-6]$/D',$type)?'heading':$type;
             $collection=in_array($type,array('list','ordered-list'),true)?'listStyles':($type==='button'?'buttonStyles':($type==='separator'?'separatorStyles':null));
             $current=$collection?$p['design'][$collection]:$p['design']['extraStyles'][$family];
-            if(in_array($slug,array_column($current,'slug'),true))return self::error($path.'.slug','ce style existe déjà ; modifier studio.elements.'.($family==='heading'?'heading':$type).'--'.$slug.' sans le recréer');
+            if(in_array($slug,array_column($current,'slug'),true))return self::error($path.'.slug',__( 'this style already exists; edit studio.elements.', 'minimal-theme-studio' ).($family==='heading'?'heading':$type).'--'.$slug.__( ' without recreating it', 'minimal-theme-studio' ));
             $entry=array('slug'=>$slug,'name'=>sanitize_text_field($item['name']));
             if(in_array($type,array('list','ordered-list'),true)){$entry['marker']=$type==='list'?'disc':'decimal';if($type==='ordered-list')$entry['ordered']=true;}
             if($family==='heading')$entry['level']=$type;
             if($collection){$p['design'][$collection][]=$entry;$changes['design'][$collection]=$p['design'][$collection];}
             else{$p['design']['extraStyles'][$family][]=$entry;$changes['design']['extraStyles'][$family]=$p['design']['extraStyles'][$family];}
             if(in_array($family,array('heading','body'),true)){
-                if(count($p['design']['textExamples'])>=40)return self::error($path,'la grille contient déjà 40 exemples de texte');
+                if(count($p['design']['textExamples'])>=40)return self::error($path,__( 'the grid already has 40 text examples', 'minimal-theme-studio' ));
                 $used=array_column($p['design']['textExamples'],'index');$slot=0;while(in_array(MTS_Styles::example_index($type,$slot),$used,true))$slot++;
                 $index=MTS_Styles::example_index($type,$slot);$p['design']['textExamples'][]=array('index'=>$index,'type'=>$type,'order'=>$order++);$p['design']['textSelections'][$index]=$slug;
                 $changes['design']['textExamples']=$p['design']['textExamples'];$changes['design']['textSelections']=$p['design']['textSelections'];
             }else{
-                if(count($p['design']['canvas'])>=40)return self::error($path,'la grille contient déjà 40 composants');
+                if(count($p['design']['canvas'])>=40)return self::error($path,__( 'the grid already has 40 components', 'minimal-theme-studio' ));
                 $id='ai-'.substr(hash('sha256',$type.'--'.$slug),0,20);$ids=array_column($p['design']['canvas'],'id');while(in_array($id,$ids,true))$id.='x';
                 $p['design']['canvas'][]=array('id'=>$id,'type'=>$type,'style'=>$slug,'order'=>$order++);$changes['design']['canvas']=$p['design']['canvas'];
             }
         }
-        $design=MTS_Design::validate($p['design']);if(is_wp_error($design))return self::error('studio.createStyles','limites de styles atteintes ou définition invalide');
+        $design=MTS_Design::validate($p['design']);if(is_wp_error($design))return self::error('studio.createStyles',__( 'style limit reached or invalid definition', 'minimal-theme-studio' ));
         $p['design']=$design;return true;
     }
     /** The Studio accepts editable values, not WordPress feature/support switches. */
@@ -70,30 +70,30 @@ class MTS_Theme_Patch {
     }
     private static function reference($v,$kind,$p,$path){
         if(null===$v)return null;
-        if(!is_string($v))return self::error($path,'une référence WordPress ou une valeur CSS prise en charge',$v);
+        if(!is_string($v))return self::error($path,__( 'a WordPress reference or a supported CSS value', 'minimal-theme-studio' ),$v);
         if(preg_match('/^var:preset\|([a-z-]+)\|([a-z0-9-]+)$/D',$v,$m)||preg_match('/^var\(--wp--preset--([a-z-]+)--([a-z0-9-]+)\)$/D',$v,$m)){
-            if($m[1]!==$kind)return self::error($path,'référence de type '.$kind,$v);
+            if($m[1]!==$kind)return self::error($path,__( 'reference of type ', 'minimal-theme-studio' ).$kind,$v);
             $slug=$m[2];
             if('color'===$kind&&in_array($slug,array_column($p['design']['palette'],'slug'),true))return 'palette:'.$slug;
             if('font-family'===$kind&&isset(MTS_Project::fonts()[$slug]))return $slug;
             if('shadow'===$kind&&in_array($slug,array_column($p['design']['shadows'],'slug'),true))return 'shadow:'.$slug;
             if('spacing'===$kind&&isset(array('30'=>1,'40'=>2,'50'=>3,'60'=>4,'70'=>8)[$slug]))return array('30'=>1,'40'=>2,'50'=>3,'60'=>4,'70'=>8)[$slug];
-            return self::error($path,'référence existante dans le projet',$v);
+            return self::error($path,__( 'existing project reference', 'minimal-theme-studio' ),$v);
         }
         if('color'===$kind){if(preg_match('/^#([a-f0-9]{3})$/iD',$v,$m))$v='#'.$m[1][0].$m[1][0].$m[1][1].$m[1][1].$m[1][2].$m[1][2];return preg_match('/^#[a-f0-9]{6}(?:[0-9a-fA-F]{2})?$/iD',$v)?strtolower($v):self::error($path,'#RRGGBB ou var:preset|color|slug',$v);}
         if('font-family'===$kind){
             foreach(MTS_Project::fonts()as $id=>$font)if($v===$id||strcasecmp(trim($v),$font['label'])===0||strtolower(trim(explode(',',$v)[0]," \"'"))===strtolower(trim(explode(',',$font['family'])[0]," \"'")))return $id;
-            return self::error($path,'famille disponible, de préférence var:preset|font-family|slug',$v);
+            return self::error($path,__( 'an available family, preferably var:preset|font-family|slug', 'minimal-theme-studio' ),$v);
         }
         if('shadow'===$kind&&'none'===$v)return 'none';
-        return self::error($path,'référence de préréglage WordPress prise en charge',$v);
+        return self::error($path,__( 'supported WordPress preset reference', 'minimal-theme-studio' ),$v);
     }
     private static function number($v,$unit,$p,$path){
         if(null===$v)return null;
         if('grid'===$unit&&is_string($v)&&0===strpos($v,'var'))return self::reference($v,'spacing',$p,$path);
-        if('number'===$unit){return is_numeric($v)&&is_finite((float)$v)?(float)$v:self::error($path,'nombre sans unité (multiplicateur pour lineHeight)',$v);}
+        if('number'===$unit){return is_numeric($v)&&is_finite((float)$v)?(float)$v:self::error($path,__( 'unitless number (multiplier for lineHeight)', 'minimal-theme-studio' ),$v);}
         if((0===$v||0.0===$v||'0'===$v))return 0.0;
-        if(!is_string($v)||!preg_match('/^(-?(?:\d+(?:\.\d+)?|\.\d+))(px|rem)$/D',$v,$m))return self::error($path,'longueur en px ou rem'.('grid'===$unit?', ou préréglage spacing':''),$v);
+        if(!is_string($v)||!preg_match('/^(-?(?:\d+(?:\.\d+)?|\.\d+))(px|rem)$/D',$v,$m))return self::error($path,'longueur en px ou rem'.('grid'===$unit?__( ', or spacing preset', 'minimal-theme-studio' ):''),$v);
         $px=(float)$m[1]*('rem'===$m[2]?16:1);
         return round($px/('rem'===$unit?16:('grid'===$unit?$p['grid']['base']:1)),6);
     }
@@ -117,58 +117,58 @@ class MTS_Theme_Patch {
         if('normal'!==$state){$over=MTS_Design::native_style(MTS_Design::effective($p,$target,$state),$p['grid']['base']);$current=array_replace($current,$over['spacing'][$box]??array());}
         $sides=array();foreach(MTS_Effects::sides()as $side){
             if('margin'===$box&&'auto'===(array_key_exists($side,$values)?$values[$side]:($current[$side]??null))){$sides[$side]='auto';continue;}
-            $n=self::number(array_key_exists($side,$values)?$values[$side]:($current[$side]??'0px'),'grid',$p,$path.'.'.$side);if(is_wp_error($n))return $n;if(null!==$n&&(!is_finite($n)||$n<('margin'===$box?-256:0)||$n>256))return self::error($path.'.'.$side,'valeur dans les limites des côtés en unités de grille',$values[$side]??null);$sides[$side]=$n;
+            $n=self::number(array_key_exists($side,$values)?$values[$side]:($current[$side]??'0px'),'grid',$p,$path.'.'.$side);if(is_wp_error($n))return $n;if(null!==$n&&(!is_finite($n)||$n<('margin'===$box?-256:0)||$n>256))return self::error($path.'.'.$side,__( 'a value within the side limits, in grid units', 'minimal-theme-studio' ),$values[$side]??null);$sides[$side]=$n;
         }
         return array($box.'Sides'=>$sides,$box.'Unit'=>'grid',$box.'Linked'=>count(array_unique($sides,SORT_REGULAR))===1);
     }
     public static function translate($project,$theme=array(),$studio=array()){
-        if(!is_array($theme)||!is_array($studio))return self::error('proposal','theme et studio doivent être des objets');
-        if(array_diff(array_keys($theme),array('styles','settings','version','$schema')))return self::error('theme','fragment limité à settings, styles et version');
-        if(isset($theme['$schema'])&&(!is_string($theme['$schema'])||!preg_match('~^https://schemas\.wp\.org/(?:trunk|wp/[0-9.]+)/theme\.json$~D',$theme['$schema'])))return self::error('theme.$schema','référence schemas.wp.org uniquement, sans téléchargement');
+        if(!is_array($theme)||!is_array($studio))return self::error('proposal',__( 'theme and studio must be objects', 'minimal-theme-studio' ));
+        if(array_diff(array_keys($theme),array('styles','settings','version','$schema')))return self::error('theme',__( 'fragment limited to settings, styles, and version', 'minimal-theme-studio' ));
+        if(isset($theme['$schema'])&&(!is_string($theme['$schema'])||!preg_match('~^https://schemas\.wp\.org/(?:trunk|wp/[0-9.]+)/theme\.json$~D',$theme['$schema'])))return self::error('theme.$schema',__( 'schemas.wp.org reference only, without downloading', 'minimal-theme-studio' ));
         if(isset($theme['version'])&&3!==$theme['version'])return self::error('theme.version','3',$theme['version']);
         $allowed=array('grid','scale','hierarchy','layout','adaptation','rhythmMode','relations','headingGaps','defaultFont','headingFont','ranks','elements','motion','siteBackground','globalStyles','createStyles');
-        if(array_diff(array_keys($studio),$allowed))return self::error('studio','réglages de grille/rythme ou elements uniquement');
+        if(array_diff(array_keys($studio),$allowed))return self::error('studio',__( 'grid/rhythm settings or elements only', 'minimal-theme-studio' ));
         // Native font references and known family names are canonicalized before Studio validation.
         foreach(array('defaultFont','headingFont')as $field)if(array_key_exists($field,$studio)){
             if('headingFont'===$field&&'inherit'===$studio[$field])continue;
             $font=self::reference($studio[$field],'font-family',$project,'studio.'.$field);
             if(is_wp_error($font))return $font;
-            if(null===$font)return self::error('studio.'.$field,'identifiant d’une police disponible ; inherit est autorisé uniquement pour headingFont');
+            if(null===$font)return self::error('studio.'.$field,__( 'an available font ID; inherit is allowed only for headingFont', 'minimal-theme-studio' ));
             $studio[$field]=$font;
         }
         $controls=$studio;unset($controls['elements'],$controls['createStyles']);$changes=$controls;unset($changes['ranks']);
         // Studio calculations first; native properties in the same proposal take precedence.
-        if(array_key_exists('rhythmMode',$controls)&&!in_array($controls['rhythmMode'],array('recommended','custom'),true))return self::error('studio.rhythmMode','recommended ou custom uniquement ; le comportement fluide se règle dans studio.adaptation',$controls['rhythmMode']);
+        if(array_key_exists('rhythmMode',$controls)&&!in_array($controls['rhythmMode'],array('recommended','custom'),true))return self::error('studio.rhythmMode',__( 'recommended or custom; use studio.adaptation for fluid behavior', 'minimal-theme-studio' ),$controls['rhythmMode']);
         $valid=rest_validate_value_from_schema($controls,MTS_Abilities::studio_schema(),'studio');if(is_wp_error($valid))return self::error('studio',$valid->get_error_message());
         foreach($studio['ranks']??array()as $tag=>$rank)$changes['typography'][$tag]=array('rank'=>$rank,'scaleLinked'=>true);
         $p=$project;
         if(array_key_exists('createStyles',$studio)){$created=self::create_styles($studio['createStyles'],$p,$changes);if(is_wp_error($created))return $created;}
         if(isset($changes['grid']['base'])){$base=$changes['grid']['base'];if(!is_numeric($base)||!is_finite((float)$base)||$base<4||$base>32)return self::error('studio.grid.base','nombre entre 4 et 32 px',$base);$p['grid']['base']=(float)$base;}
         if(isset($changes['grid']['linked']))$p['grid']['linked']=$changes['grid']['linked'];
-        if(array_key_exists('settings',$theme)&&!is_array($theme['settings']))return self::error('theme.settings','objet de réglages');
+        if(array_key_exists('settings',$theme)&&!is_array($theme['settings']))return self::error('theme.settings',__( 'settings object', 'minimal-theme-studio' ));
         if(!empty($theme['settings'])){
-            $settings=$theme['settings'];if(!is_array($settings))return self::error('theme.settings','objet de réglages');foreach(array_diff(array_keys($settings),array('color','layout'))as $unknown)return self::error('theme.settings.'.$unknown,'réglage non pris en charge ; seules color.palette et layout.contentSize/wideSize sont modifiables ici. Pour les polices, utiliser studio.defaultFont/headingFont ou styles.typography.fontFamily');
+            $settings=$theme['settings'];if(!is_array($settings))return self::error('theme.settings',__( 'settings object', 'minimal-theme-studio' ));foreach(array_diff(array_keys($settings),array('color','layout'))as $unknown)return self::error('theme.settings.'.$unknown,__( 'unsupported setting; only color.palette and layout.contentSize/wideSize can be edited here. For fonts, use studio.defaultFont/headingFont or styles.typography.fontFamily', 'minimal-theme-studio' ));
             if(array_key_exists('layout',$settings)){
-                if(!is_array($settings['layout']))return self::error('theme.settings.layout','objet de dimensions');foreach(array_diff(array_keys($settings['layout']),array('contentSize','wideSize'))as $unknown)return self::error('theme.settings.layout.'.$unknown,'contentSize et wideSize uniquement ; autres dimensions dans studio.layout');
-                foreach($settings['layout']as $field=>$v){$n=self::number($v,'grid',$p,'theme.settings.layout.'.$field);if(is_wp_error($n))return $n;if(null===$n||$n!==floor($n))return self::error('theme.settings.layout.'.$field,'longueur correspondant à un multiple entier de la grille',$v);$changes['layout']['contentSize'===$field?'content':'wideMax']=(int)$n;}
+                if(!is_array($settings['layout']))return self::error('theme.settings.layout',__( 'dimensions object', 'minimal-theme-studio' ));foreach(array_diff(array_keys($settings['layout']),array('contentSize','wideSize'))as $unknown)return self::error('theme.settings.layout.'.$unknown,__( 'contentSize and wideSize only; other dimensions belong in studio.layout', 'minimal-theme-studio' ));
+                foreach($settings['layout']as $field=>$v){$n=self::number($v,'grid',$p,'theme.settings.layout.'.$field);if(is_wp_error($n))return $n;if(null===$n||$n!==floor($n))return self::error('theme.settings.layout.'.$field,__( 'a length that is a whole multiple of the grid unit', 'minimal-theme-studio' ),$v);$changes['layout']['contentSize'===$field?'content':'wideMax']=(int)$n;}
             }
             if(!array_key_exists('color',$settings))$settings['color']=array();
-            if(!is_array($settings['color']??null))return self::error('theme.settings.color','objet de palette');foreach(array_diff(array_keys($settings['color']),array('palette'))as $unknown)return self::error('theme.settings.color.'.$unknown,'palette uniquement ; les options natives WordPress ne sont pas des valeurs de couleur');
+            if(!is_array($settings['color']??null))return self::error('theme.settings.color',__( 'palette object', 'minimal-theme-studio' ));foreach(array_diff(array_keys($settings['color']),array('palette'))as $unknown)return self::error('theme.settings.color.'.$unknown,__( 'palette only; native WordPress options are not color values', 'minimal-theme-studio' ));
             $palette=array_key_exists('palette',$settings['color'])?$settings['color']['palette']:array();if(!is_array($palette)||count($palette)>24)return self::error('theme.settings.color.palette','liste de 24 couleurs maximum');
             $merged=$p['design']['palette'];$seen=array();foreach($palette as $i=>$item){
-                if(!is_array($item)||array_diff(array_keys($item),array('slug','name','color'))||!is_string($item['slug']??null)||!preg_match('/^[a-z][a-z0-9-]{0,47}$/D',$item['slug'])||isset($seen[$item['slug']]))return self::error('theme.settings.color.palette.'.$i,'slug unique, name et color');
+                if(!is_array($item)||array_diff(array_keys($item),array('slug','name','color'))||!is_string($item['slug']??null)||!preg_match('/^[a-z][a-z0-9-]{0,47}$/D',$item['slug'])||isset($seen[$item['slug']]))return self::error('theme.settings.color.palette.'.$i,__( 'unique slug, name, and color', 'minimal-theme-studio' ));
                 $seen[$item['slug']]=true;$at=array_search($item['slug'],array_column($merged,'slug'),true);$color=self::reference($item['color']??null,'color',$p,'theme.settings.color.palette.'.$i.'.color');if(is_wp_error($color)||!is_string($color)||0!==strpos($color,'#'))return self::error('theme.settings.color.palette.'.$i.'.color','#RRGGBB');
-                $item['color']=$color;if(false===$at){if(!isset($item['name']))return self::error('theme.settings.color.palette.'.$i.'.name','nom obligatoire pour une nouvelle couleur');$merged[]=$item;}else{$merged[$at]=array_replace($merged[$at],$item);}
+                $item['color']=$color;if(false===$at){if(!isset($item['name']))return self::error('theme.settings.color.palette.'.$i.'.name',__( 'a new color requires a name', 'minimal-theme-studio' ));$merged[]=$item;}else{$merged[$at]=array_replace($merged[$at],$item);}
             }$changes['design']['palette']=$merged;$p['design']['palette']=$merged;
         }
-        $styles=array_key_exists('styles',$theme)?$theme['styles']:array();if(!is_array($styles))return self::error('theme.styles','objet de styles');
+        $styles=array_key_exists('styles',$theme)?$theme['styles']:array();if(!is_array($styles))return self::error('theme.styles',__( 'styles object', 'minimal-theme-studio' ));
         if(array_diff(array_keys($styles),array('typography','color','background','elements','blocks')))return self::error('theme.styles','typography, elements ou blocks uniquement');
         $elements=array_key_exists('elements',$styles)?$styles['elements']:array();$blocks=array_key_exists('blocks',$styles)?$styles['blocks']:array();$root=$styles;unset($root['elements'],$root['blocks']);
         if(isset($root['typography'])&&(!is_array($root['typography'])||array_diff(array_keys($root['typography']),array('fontFamily','fontSize','lineHeight'))))return self::error('theme.styles.typography','racine : fontFamily, fontSize ou lineHeight uniquement');
         foreach(array('color'=>array('text','background','gradient'),'background'=>array('gradient','backgroundSize','backgroundPosition','backgroundRepeat','backgroundAttachment'))as $group=>$allowed_props)if(isset($root[$group])){
-            if(!is_array($root[$group]))return self::error('theme.styles.'.$group,'objet de propriétés');
+            if(!is_array($root[$group]))return self::error('theme.styles.'.$group,__( 'property object', 'minimal-theme-studio' ));
             foreach($root[$group]as $property=>$v){
-                if(!in_array($property,$allowed_props,true))return self::error('theme.styles.'.$group.'.'.$property,'arrière-plan pris en charge ; images uniquement via studio.siteBackground.imageId existant');
+                if(!in_array($property,$allowed_props,true))return self::error('theme.styles.'.$group.'.'.$property,__( 'background supported; use an existing studio.siteBackground.imageId for images', 'minimal-theme-studio' ));
                 $field=array('text'=>'text','background'=>'color','gradient'=>'gradient','backgroundSize'=>'size','backgroundPosition'=>'position','backgroundRepeat'=>'repeat','backgroundAttachment'=>'attachment')[$property];
                 if($field==='text'){$v=self::value($v,'color',$p,'theme.styles.color.text');if(is_wp_error($v))return $v;$changes['globalStyles']['text']=$v;continue;}
                 if($field==='color'){$v=self::value($v,'background',$p,'theme.styles.color.background');if(is_wp_error($v))return $v;}
@@ -177,17 +177,17 @@ class MTS_Theme_Patch {
         }
         foreach(self::flatten($root)as $path=>$v){
             if(!in_array($path,array('typography.fontFamily','typography.fontSize','typography.lineHeight','color.background','color.gradient','background.gradient','background.backgroundSize','background.backgroundPosition','background.backgroundRepeat','background.backgroundAttachment'),true))return self::error('theme.styles.'.$path,'racine : fontFamily, fontSize ou lineHeight uniquement');
-            if(null===$v)return self::error('theme.styles.'.$path,'valeur explicite pour un réglage global');
+            if(null===$v)return self::error('theme.styles.'.$path,__( 'explicit value for a global setting', 'minimal-theme-studio' ));
             $n=self::value($v,array('typography.fontFamily'=>'font','typography.fontSize'=>'rem','typography.lineHeight'=>'number')[$path],$p,'theme.styles.'.$path);if(is_wp_error($n))return $n;
             if('typography.fontFamily'===$path)$changes['defaultFont']=$n;elseif('typography.fontSize'===$path){$changes['scale']['base']=$n;$changes['typography']['body']['scaleLinked']=true;}else $changes['typography']['body']['lineHeight']=$n;
         }
-        $todo=array();if(!is_array($elements)||!is_array($blocks))return self::error('theme.styles','elements et blocks doivent être des objets');
+        $todo=array();if(!is_array($elements)||!is_array($blocks))return self::error('theme.styles',__( 'elements and blocks must be objects', 'minimal-theme-studio' ));
         foreach($elements as $key=>$style){if(!in_array($key,array('h1','h2','h3','h4','h5','h6','button','link'),true))return self::error('theme.styles.elements.'.$key,'h1…h6, button ou link');$todo[]=array($key,$style,'theme.styles.elements.'.$key);}
         foreach($blocks as $block=>$style){if(!isset(self::blocks()[$block]))return self::error('theme.styles.blocks.'.$block,'bloc pris en charge : '.implode(', ',array_keys(self::blocks())));$todo[]=array(self::blocks()[$block],$style,'theme.styles.blocks.'.$block);}
-        if(array_key_exists('elements',$studio)&&!is_array($studio['elements']))return self::error('studio.elements','objet de cibles');
+        if(array_key_exists('elements',$studio)&&!is_array($studio['elements']))return self::error('studio.elements',__( 'targets object', 'minimal-theme-studio' ));
         foreach($studio['elements']??array()as $key=>$states){
-            if(!in_array($key,self::targets($p),true)||!is_array($states))return self::error('studio.elements.'.$key,'style existant ou déclaré dans studio.createStyles, avec états nommés ; créer le style avant de le modifier');
-            foreach($states as $state=>$style){if(!in_array($state,self::states($key),true))return self::error('studio.elements.'.$key.'.'.$state,'états : '.implode(', ',self::states($key)));$todo[]=array($key,array($state==='normal'?'normal':':'.array('hover'=>'hover','focus'=>'focus-visible','active'=>'active','disabled'=>'disabled','readonly'=>'read-only','invalid'=>'invalid')[$state]=>$style),'studio.elements.'.$key);}
+            if(!in_array($key,self::targets($p),true)||!is_array($states))return self::error('studio.elements.'.$key,__( 'existing style or style declared in studio.createStyles, with named states; create the style before editing it', 'minimal-theme-studio' ));
+            foreach($states as $state=>$style){if(!in_array($state,self::states($key),true))return self::error('studio.elements.'.$key.'.'.$state,__( 'states: ', 'minimal-theme-studio' ).implode(', ',self::states($key)));$todo[]=array($key,array($state==='normal'?'normal':':'.array('hover'=>'hover','focus'=>'focus-visible','active'=>'active','disabled'=>'disabled','readonly'=>'read-only','invalid'=>'invalid')[$state]=>$style),'studio.elements.'.$key);}
         }
         foreach($todo as $item){$r=self::style($item[0],$item[1],$p,$item[2],$changes);if(is_wp_error($r))return $r;}
         // A new button's requested normal appearance remains the hover foundation.
@@ -199,18 +199,18 @@ class MTS_Theme_Patch {
         return $changes;
     }
     private static function style($key,$style,$p,$path,&$changes,$state='normal'){
-        if(!is_array($style))return self::error($path,'objet de style');
+        if(!is_array($style))return self::error($path,__( 'style object', 'minimal-theme-studio' ));
         $pseudo=array(':hover'=>'hover',':focus-visible'=>'focus',':active'=>'active',':disabled'=>'disabled',':read-only'=>'readonly',':invalid'=>'invalid','normal'=>'normal');
         foreach($pseudo as $name=>$next)if(array_key_exists($name,$style)){
-            if($state!=='normal'||!in_array($next,self::states($key),true))return self::error($path.'.'.$name,'état compatible, sans imbrication');
+            if($state!=='normal'||!in_array($next,self::states($key),true))return self::error($path.'.'.$name,__( 'compatible state, without nesting', 'minimal-theme-studio' ));
             $r=self::style($key,$style[$name],$p,$path.'.'.$name,$changes,$next);if(is_wp_error($r))return $r;unset($style[$name]);
         }
         $allowed_groups=array('typography'=>array('fontFamily','fontSize','lineHeight','fontWeight','letterSpacing','textDecoration','fontStyle','textTransform'),'color'=>array('text','background'),'border'=>array('color','width','style','radius'),'spacing'=>array('blockGap','padding','margin'));
         foreach($style as $group=>$values){
             if('shadow'===$group)continue;
-            if(!isset($allowed_groups[$group]))return self::error($path.'.'.$group,'groupe de propriétés pris en charge');
-            if(!is_array($values))return self::error($path.'.'.$group,'objet de propriétés');
-            foreach(array_keys($values)as $property)if(!in_array($property,$allowed_groups[$group],true))return self::error($path.'.'.$group.'.'.$property,'propriétés : '.implode(', ',$allowed_groups[$group]));
+            if(!isset($allowed_groups[$group]))return self::error($path.'.'.$group,__( 'supported property group', 'minimal-theme-studio' ));
+            if(!is_array($values))return self::error($path.'.'.$group,__( 'property object', 'minimal-theme-studio' ));
+            foreach(array_keys($values)as $property)if(!in_array($property,$allowed_groups[$group],true))return self::error($path.'.'.$group.'.'.$property,__( 'properties: ', 'minimal-theme-studio' ).implode(', ',$allowed_groups[$group]));
         }
         $schema=self::schema($key,$p)['styleSchema'];$valid=rest_validate_value_from_schema($style,$schema,$path);if(is_wp_error($valid))return self::error($path,$valid->get_error_message());
         $props=array();
@@ -229,12 +229,12 @@ class MTS_Theme_Patch {
             unset($style['border']['radius']);
         }
         foreach(self::flatten($style)as $field=>$v){
-            if(!isset(self::fields()[$field]))return self::error($path.'.'.$field,'propriété prise en charge : '.implode(', ',array_keys(self::fields())),$v);
+            if(!isset(self::fields()[$field]))return self::error($path.'.'.$field,__( 'supported property: ', 'minimal-theme-studio' ).implode(', ',array_keys(self::fields())),$v);
             list($prop,$kind)=self::fields()[$field];$n=self::value($v,$kind,$p,$path.'.'.$field);if(is_wp_error($n))return $n;
-            if(null!==$n&&isset(MTS_Design::ranges()[$prop])){$range=MTS_Design::ranges()[$prop];if('size'===$prop&&isset($p['typography'][$key]))$range[1]=12;if($n<$range[0]||$n>$range[1])return self::error($path.'.'.$field,'valeur entre '.$range[0].' et '.$range[1].' après conversion en '.$kind,$v);}
+            if(null!==$n&&isset(MTS_Design::ranges()[$prop])){$range=MTS_Design::ranges()[$prop];if('size'===$prop&&isset($p['typography'][$key]))$range[1]=12;if($n<$range[0]||$n>$range[1])return self::error($path.'.'.$field,'valeur entre '.$range[0].' et '.$range[1].__( ' after converting to ', 'minimal-theme-studio' ).$kind,$v);}
             if(in_array($key,array('body','h1','h2','h3','h4','h5','h6'),true)&&'normal'===$state&&in_array($prop,array('size','line','font'),true)){
                 if('size'===$prop){$changes['typography'][$key]['scaleLinked']=null===$n;if(null!==$n)$changes['typography'][$key]['size']=$n;}
-                elseif('line'===$prop){if(null===$n)return self::error($path.'.'.$field,'multiplicateur explicite pour le texte de base');$changes['typography'][$key]['lineHeight']=$n;}
+                elseif('line'===$prop){if(null===$n)return self::error($path.'.'.$field,__( 'explicit multiplier for body text', 'minimal-theme-studio' ));$changes['typography'][$key]['lineHeight']=$n;}
                 else $changes['typography'][$key]['font']=$n??'inherit';
                 if(array_key_exists($prop,$p['design']['styles'][$key]['normal']??array()))$props[$prop]=null;
             }else{$props[$prop]=$n;if('size'===$prop&&'normal'===$state&&preg_match('/^(heading|body)--/',$key))$props['sizeRank']=null;}
@@ -314,6 +314,6 @@ class MTS_Theme_Patch {
         $raw=MTS_Abilities::changes_schema();unset($raw['properties']['design']['properties']['styles']);
         $raw['properties']['design']['description'].=' For styles use design.styles.<target>.<state> with rawStyleSchema, not native CSS units.';
         $current=array_intersect_key($p,$raw['properties']);unset($current['design']['styles']);
-        return array('rawCurrentProject'=>$current,'rawChangesSchema'=>$raw,'rawStyleSchema'=>MTS_Parameter_Schema::style(),'rawCurrentStyles'=>array_intersect_key($p['design']['styles'],array_flip($targets)),'knownMediaIds'=>array_values(array_unique(array_merge(array(0,$p['themeInfo']['screenshotId']??0),MTS_Images::ids($p)))),'overview'=>$overview,'scope'=>$all?'all':$scope,'sharedStyleSchema'=>$common,'elements'=>$schemas,'outputExample'=>array('summary'=>'Description de la proposition','theme'=>array('styles'=>array('elements'=>array('button'=>array('typography'=>array('fontSize'=>'1rem')))))));
+        return array('rawCurrentProject'=>$current,'rawChangesSchema'=>$raw,'rawStyleSchema'=>MTS_Parameter_Schema::style(),'rawCurrentStyles'=>array_intersect_key($p['design']['styles'],array_flip($targets)),'knownMediaIds'=>array_values(array_unique(array_merge(array(0,$p['themeInfo']['screenshotId']??0),MTS_Images::ids($p)))),'overview'=>$overview,'scope'=>$all?'all':$scope,'sharedStyleSchema'=>$common,'elements'=>$schemas,'outputExample'=>array('summary'=>__( 'Proposal description', 'minimal-theme-studio' ),'theme'=>array('styles'=>array('elements'=>array('button'=>array('typography'=>array('fontSize'=>'1rem')))))));
     }
 }

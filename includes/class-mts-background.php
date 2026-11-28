@@ -11,7 +11,7 @@ class MTS_Background {
         foreach(array('size'=>array('cover','contain','auto'),'repeat'=>array('no-repeat','repeat','repeat-x','repeat-y'),'attachment'=>array('scroll','fixed'),'position'=>array('left top','center top','right top','left center','center center','right center','left bottom','center bottom','right bottom'))as $key=>$values)$properties[$key]['enum']=$values;
         return array('type'=>'object','additionalProperties'=>false,'properties'=>$properties);
     }
-    private static function error($field){return new WP_Error('mts_background','Arrière-plan du site invalide : '.$field.'.',array('status'=>400));}
+    private static function error($field){return new WP_Error('mts_background',__( 'Invalid site background: ', 'minimal-theme-studio' ).$field.'.',array('status'=>400));}
     public static function gradient($v,$palette){
         if(''===$v)return true;
         if(!is_string($v)||strlen($v)>4096||!preg_match('/^(?:linear|radial)-gradient\(.+\)$/isD',$v)||preg_match('/[;{}<>@\\\\]/',$v)||!MTS_Effects::valid_css('background-image:'.$v.';'))return false;
@@ -20,11 +20,11 @@ class MTS_Background {
     }
     public static function validate($value,$palette){
         if(null===$value){$out=self::defaults();if(!in_array('base',array_column($palette,'slug'),true))$out['color']=null;return $out;}
-        if(!is_array($value)||array_diff(array_keys($value),array_keys(self::defaults())))return self::error('paramètres');
+        if(!is_array($value)||array_diff(array_keys($value),array_keys(self::defaults())))return self::error(__( 'settings', 'minimal-theme-studio' ));
         $out=array_replace(self::defaults(),$value);if(!array_key_exists('color',$value)&&!in_array('base',array_column($palette,'slug'),true))$out['color']=null;$color=$out['color'];
         if(null!==$color&&(!is_string($color)||!('transparent'===$color||preg_match('/^#[a-f0-9]{6}(?:[a-f0-9]{2})?$/iD',$color)||(strpos($color,'palette:')===0&&in_array(substr($color,8),array_column($palette,'slug'),true)))))return self::error('couleur');
         if(!is_int($out['imageId'])||$out['imageId']<0)return self::error('image');
-        if(!self::gradient($out['gradient'],$palette))return self::error('dégradé');
+        if(!self::gradient($out['gradient'],$palette))return self::error(__( 'gradient', 'minimal-theme-studio' ));
         foreach(array('size'=>array('cover','contain','auto'),'repeat'=>array('no-repeat','repeat','repeat-x','repeat-y'),'attachment'=>array('scroll','fixed'),'position'=>array('left top','center top','right top','left center','center center','right center','left bottom','center bottom','right bottom'))as $field=>$choices)if(!in_array($out[$field],$choices,true))return self::error($field);
         return $out;
     }

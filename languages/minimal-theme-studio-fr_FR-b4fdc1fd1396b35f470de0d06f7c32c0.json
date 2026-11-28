@@ -1,0 +1,189 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/chat-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Reference image": [
+                "Image de r\u00e9f\u00e9rence"
+            ],
+            "Your request": [
+                "Votre demande"
+            ],
+            "Use as reference": [
+                "Utiliser comme r\u00e9f\u00e9rence"
+            ],
+            "The project changed during generation. Request a new proposal to include the changes.": [
+                "Le projet a chang\u00e9 pendant la g\u00e9n\u00e9ration. Demandez une nouvelle proposition pour prendre en compte ces modifications."
+            ],
+            "Proposal unavailable.": [
+                "Proposition indisponible."
+            ],
+            "No text model is available for this provider. Check its configuration and try again.": [
+                "Aucun mod\u00e8le texte disponible pour ce fournisseur. V\u00e9rifiez sa configuration puis r\u00e9essayez."
+            ],
+            "Test successful \u00b7 ": [
+                "Test r\u00e9ussi \u00b7 "
+            ],
+            ". A full proposal may use more of your quota.": [
+                ". Une proposition compl\u00e8te peut n\u00e9cessiter davantage de quota."
+            ],
+            "Test unavailable.": [
+                "Test indisponible."
+            ],
+            "Settings saved. Reload any open Studio tabs to use them.": [
+                "R\u00e9glages enregistr\u00e9s. Rechargez les onglets Studio d\u00e9j\u00e0 ouverts pour les utiliser."
+            ],
+            "The WordPress AI Client is unavailable or disabled.": [
+                "Le client IA de WordPress est indisponible ou d\u00e9sactiv\u00e9."
+            ],
+            "Configure an AI provider in WordPress, then reload Studio.": [
+                "Configurez un fournisseur IA dans WordPress, puis rechargez le Studio."
+            ],
+            "Provider": [
+                "Fournisseur"
+            ],
+            "Automatic \u00b7 WordPress": [
+                "Automatique \u00b7 WordPress"
+            ],
+            "Model": [
+                "Mod\u00e8le"
+            ],
+            "Choose a model": [
+                "Choisir un mod\u00e8le"
+            ],
+            "Load models": [
+                "Charger les mod\u00e8les"
+            ],
+            "Refresh templates": [
+                "Actualiser les mod\u00e8les"
+            ],
+            "Test connection": [
+                "Tester la connexion"
+            ],
+            "The test sends a short prompt and uses your API quota. It omits the design and image. Models in the list may incur charges.": [
+                "Le test envoie une courte consigne sans le design ni l\u2019image. Il utilise le quota API. La liste des mod\u00e8les ne garantit pas leur gratuit\u00e9."
+            ],
+            "Diagnostic: ": [
+                "Diagnostic : "
+            ],
+            "Maximum response": [
+                "R\u00e9ponse maximale"
+            ],
+            "2,048 tokens \u00b7 default": [
+                "2 048 tokens \u00b7 d\u00e9faut"
+            ],
+            "4,096 tokens": [
+                "4 096 tokens"
+            ],
+            "8,192 tokens": [
+                "8 192 tokens"
+            ],
+            "Timeout": [
+                "D\u00e9lai d\u2019attente"
+            ],
+            "WordPress default": [
+                "D\u00e9faut WordPress"
+            ],
+            "60 seconds": [
+                "60 secondes"
+            ],
+            "90 seconds": [
+                "90 secondes"
+            ],
+            "A higher budget may increase API usage. PHP and server timeout limits still apply. Failed requests are not retried automatically.": [
+                "Un budget plus \u00e9lev\u00e9 peut augmenter la consommation API. Le d\u00e9lai reste soumis aux limites de PHP et du serveur. Aucun nouvel appel automatique apr\u00e8s un \u00e9chec."
+            ],
+            "Configure providers ": [
+                "Configurer les fournisseurs "
+            ],
+            "Save AI settings": [
+                "Enregistrer les r\u00e9glages IA"
+            ],
+            "Design assistant": [
+                "Assistant de design"
+            ],
+            "New": [
+                "Nouveau"
+            ],
+            "WordPress \u00b7 Automatic": [
+                "WordPress \u00b7 Automatique"
+            ],
+            "Change the provider and model in the plugin settings": [
+                "Modifier le fournisseur et le mod\u00e8le dans les r\u00e9glages du plugin"
+            ],
+            "Edit \u2197": [
+                "Modifier \u2197"
+            ],
+            "You": [
+                "Vous"
+            ],
+            "Assistant": [
+                "Assistant"
+            ],
+            "Proposal \u00b7 ": [
+                "Proposition \u00b7 "
+            ],
+            "No changes proposed": [
+                "Aucune modification propos\u00e9e"
+            ],
+            "The project changed. Request a new proposal.": [
+                "Le projet a chang\u00e9. Demandez une nouvelle proposition."
+            ],
+            "See changes": [
+                "Voir les changements"
+            ],
+            "default": [
+                "d\u00e9faut"
+            ],
+            "Preview limited to the first 30 changes.": [
+                "Aper\u00e7u limit\u00e9 aux 30 premiers changements."
+            ],
+            "Close preview": [
+                "Fermer l\u2019aper\u00e7u"
+            ],
+            "Preview changes": [
+                "Pr\u00e9visualiser"
+            ],
+            "Apply": [
+                "Appliquer"
+            ],
+            "Refine the proposal with another message or apply it and save the project. You can still undo the change.": [
+                "Affinez la proposition par un autre message, ou appliquez-la puis enregistrez le projet. Annuler reste disponible."
+            ],
+            "Reference: ": [
+                "R\u00e9f\u00e9rence : "
+            ],
+            "Remove reference image": [
+                "Retirer l\u2019image de r\u00e9f\u00e9rence"
+            ],
+            "Describe the mood or attach a screenshot. For example, \u201cA warm editorial style with simple headings and burgundy buttons.\u201d": [
+                "D\u00e9cris l\u2019ambiance souhait\u00e9e ou joins une capture : \u00ab Un style \u00e9ditorial chaleureux, titres sobres et boutons bordeaux. \u00bb"
+            ],
+            "Suggestions for your request": [
+                "Suggestions pour votre demande"
+            ],
+            "Describe the design or changes\u2026": [
+                "D\u00e9cris le design ou les ajustements\u2026"
+            ],
+            "Change image": [
+                "Changer l\u2019image"
+            ],
+            "Attach an image": [
+                "Joindre une image"
+            ],
+            "Propose changes": [
+                "Proposer"
+            ],
+            "The selected provider receives the project settings, recent messages, and the attached image. In automatic mode WordPress selects the provider. Usage depends on your API agreement. This version does not visit URLs.": [
+                "Les r\u00e9glages du projet, les \u00e9changes r\u00e9cents et l\u2019image jointe sont transmis au fournisseur choisi, ou s\u00e9lectionn\u00e9 par WordPress en mode automatique. La consommation d\u00e9pend de votre contrat API. Les URL ne sont pas consult\u00e9es dans cette version."
+            ]
+        }
+    }
+}

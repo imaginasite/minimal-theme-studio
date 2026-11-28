@@ -1,0 +1,144 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/adaptation.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Custom": [
+                "Personnalis\u00e9"
+            ],
+            "Typography": [
+                "Typographie"
+            ],
+            "Composition": [
+                "Composition"
+            ],
+            "Wide width accommodates columns and media. Text, line heights, grid, and spacing stay fixed in rem. Arrange columns in Gutenberg.": [
+                "La grande largeur peut accueillir des colonnes et des m\u00e9dias. Textes, interlignes, grille et espacements restent stables en rem. La composition des colonnes se fait ensuite dans Gutenberg."
+            ],
+            "Fluid reading": [
+                "Lecture fluide"
+            ],
+            "Reading width, text, line heights, grid, and spacing scale together. The five Gutenberg spacing presets also follow the curve. Sizes stay within their bounds.": [
+                "La largeur de lecture et les textes grandissent progressivement, avec leurs interlignes, la grille et les espacements. Les cinq espacements Gutenberg suivent aussi cette variation. Les tailles et limites restent born\u00e9es."
+            ],
+            "Mixed": [
+                "Mixte"
+            ],
+            "Headings scale with their line height and surrounding spacing. Paragraphs, components, the main grid, and the five Gutenberg spacing presets remain fixed. Headings have local guides.": [
+                "Les titres grandissent avec leurs interlignes et les espaces qui les entourent. Paragraphes, composants, grille principale et cinq espacements Gutenberg restent stables. Des rep\u00e8res locaux accompagnent les titres."
+            ],
+            "Link content and typography scaling": [
+                "Lier les tailles du contenu et de la typographie"
+            ],
+            "Responsive scaling": [
+                "Adaptation responsive"
+            ],
+            "Fixed sizes in rem": [
+                "Tailles constantes en rem"
+            ],
+            "Fluid headings": [
+                "Titres fluides"
+            ],
+            "All text fluid": [
+                "Tous les textes fluides"
+            ],
+            "Spacing and rhythm": [
+                "Espacements et rythme"
+            ],
+            "Fixed to the grid": [
+                "Stables selon la grille"
+            ],
+            "Follow typography": [
+                "Suivent la typographie"
+            ],
+            "Advanced settings": [
+                "R\u00e9glages avanc\u00e9s"
+            ],
+            "Starting viewport (px)": [
+                "\u00c9cran de d\u00e9part (px)"
+            ],
+            "Ending viewport (px)": [
+                "\u00c9cran d\u2019arriv\u00e9e (px)"
+            ],
+            "Fluid text and widths share these limits. Values stay at their bounds beyond them.": [
+                "Ces bornes sont communes aux textes et aux largeurs fluides. Au-del\u00e0, les valeurs restent \u00e0 leurs limites."
+            ],
+            "Starting text and content scale (%)": [
+                "Textes et contenu au d\u00e9part (%)"
+            ],
+            "Starting text scale (%)": [
+                "Textes au d\u00e9part (%)"
+            ],
+            "Ending text and content scale (%)": [
+                "Textes et contenu \u00e0 l\u2019arriv\u00e9e (%)"
+            ],
+            "Ending text scale (%)": [
+                "Textes \u00e0 l\u2019arriv\u00e9e (%)"
+            ],
+            "Starting content scale (%)": [
+                "Contenu au d\u00e9part (%)"
+            ],
+            "Ending content scale (%)": [
+                "Contenu \u00e0 l\u2019arriv\u00e9e (%)"
+            ],
+            "100% represents the reference sizes. Fluid text, including custom sizes, follows this curve.": [
+                "100 % correspond aux tailles de r\u00e9f\u00e9rence. Les textes fluides, y compris les tailles personnalis\u00e9es, suivent cette progression."
+            ],
+            "Force fluid typography in WordPress": [
+                "Forcer les typos fluides dans WordPress"
+            ],
+            "Sizes entered in px or rem in Gutenberg follow this curve. Fixed sizes are unaffected.": [
+                "Les tailles en px\/rem saisies dans Gutenberg suivent cette progression. Sans effet lorsque les tailles sont constantes."
+            ],
+            "Composition \u00b7 fixed sizes": [
+                "Composition \u00b7 tailles constantes"
+            ],
+            "Fluid reading \u00b7 all text": [
+                "Lecture fluide \u00b7 tous les textes"
+            ],
+            "Mixed \u00b7 fluid headings": [
+                "Mixte \u00b7 titres fluides"
+            ],
+            "Layout": [
+                "Mise en page"
+            ],
+            "Theme responsive profile": [
+                "Profil responsive du th\u00e8me"
+            ],
+            "Controls widths, fluid text, and spacing together.": [
+                "R\u00e8gle ensemble les largeurs, la fluidit\u00e9 des textes et les espacements."
+            ],
+            "Custom \u00b7 base ": [
+                "Personnalis\u00e9 \u00b7 base "
+            ],
+            "Restore profile ": [
+                "R\u00e9tablir le profil "
+            ],
+            "General responsiveness: ": [
+                "Adaptation g\u00e9n\u00e9rale : "
+            ],
+            "fluid size and line height": [
+                "taille et interligne fluides"
+            ],
+            "fixed size in rem": [
+                "taille stable en rem"
+            ],
+            ". The edited values are the reference values (100%).": [
+                ". Les valeurs \u00e9dit\u00e9es sont celles de r\u00e9f\u00e9rence (100 %)."
+            ],
+            "Custom width (px)": [
+                "Largeur personnalis\u00e9e (px)"
+            ],
+            "Auto": [
+                "Auto"
+            ]
+        }
+    }
+}

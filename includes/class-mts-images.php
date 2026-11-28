@@ -3,7 +3,7 @@
 if(!defined('ABSPATH')){exit;}
 class MTS_Images {
     public static function properties(){return array('imageId','imageSize','imageGap','imageOffset','imagePosition','imageFit','separatorMode','separatorWidth','separatorHeight');}
-    private static function error($message='Image ou dimensions invalides.'){return new WP_Error('mts_invalid_image',$message,array('status'=>400));}
+    private static function error($message = null){return new WP_Error('mts_invalid_image',$message ?? __( 'Invalid image or dimensions.', 'minimal-theme-studio' ),array('status'=>400));}
     public static function validate_property($key,$prop,$value){
         if('image'===$key&&'imageId'!==$prop){return self::error();}
         if(!preg_match('/^(image|button|list|separator|body|heading|h[1-6]|link|tabs|accordion)(--[a-z][a-z0-9-]*)?$/D',$key)){return self::error();}
@@ -36,23 +36,23 @@ class MTS_Images {
     }
     public static function file($id){
         $root=realpath(wp_upload_dir(null,false)['basedir']);$path=get_attached_file($id,true);$file=$path?realpath($path):false;
-        if('attachment'!==get_post_type($id)||!$root||!$file||0!==strpos($file,$root.DIRECTORY_SEPARATOR)||!is_file($file)||!is_readable($file)){return self::error('Une image utilisée est indisponible localement. Remplacez-la dans son style.');}
+        if('attachment'!==get_post_type($id)||!$root||!$file||0!==strpos($file,$root.DIRECTORY_SEPARATOR)||!is_file($file)||!is_readable($file)){return self::error(__( 'An image in use is unavailable locally. Replace it in its style.', 'minimal-theme-studio' ));}
         // The media library and its upload plugins own image acceptance/sanitization.
         $mime=sanitize_mime_type(get_post_mime_type($id));
-        if(!wp_attachment_is_image($id)||0!==strpos($mime,'image/')){return self::error('Choisissez une image dans la médiathèque WordPress.');}
+        if(!wp_attachment_is_image($id)||0!==strpos($mime,'image/')){return self::error(__( 'Choose an image from the WordPress Media Library.', 'minimal-theme-studio' ));}
         $ext=sanitize_key(strtolower(pathinfo($file,PATHINFO_EXTENSION)));
         // An attachment MIME label alone must never make executable bytes installable.
-        if(!in_array($ext,array('jpg','jpeg','jpe','png','gif','webp','avif','svg','ico','bmp','tif','tiff','heic','heif','jxl'),true)){return self::error('Extension de fichier image non autorisée à l’export.');}
+        if(!in_array($ext,array('jpg','jpeg','jpe','png','gif','webp','avif','svg','ico','bmp','tif','tiff','heic','heif','jxl'),true)){return self::error(__( 'Image file extension not allowed in exports.', 'minimal-theme-studio' ));}
         $max='svg'===$ext?MTS_Limits::SVG_BYTES:MTS_Limits::IMAGE_BYTES;
-        if(filesize($file)>$max){return MTS_Limits::error('Image trop lourde : 8 Mo maximum, ou 1 Mo pour un SVG.');}
+        if(filesize($file)>$max){return MTS_Limits::error(__( 'Image too large. The limit is 8 MB, or 1 MB for SVG.', 'minimal-theme-studio' ));}
         return array('file'=>$file,'mime'=>$mime,'ext'=>$ext);
     }
     public static function screenshot($id){
         if(!$id)return array();
-        $asset=self::file($id);if(is_wp_error($asset))return new WP_Error('mts_screenshot','Image du thème indisponible. Remplacez-la ou retirez-la dans Informations.',array('status'=>400));
+        $asset=self::file($id);if(is_wp_error($asset))return new WP_Error('mts_screenshot',__( 'The theme image is unavailable. Replace or remove it under Theme information.', 'minimal-theme-studio' ),array('status'=>400));
         $size=wp_getimagesize($asset['file']);
-        if(!$size||!in_array($size[2],array(IMAGETYPE_PNG,IMAGETYPE_JPEG),true)||!in_array($asset['ext'],array('png','jpg','jpeg','jpe'),true))return self::error('Choisissez une image PNG ou JPG pour le thème.');
-        $bytes=MTS_Limits::read($asset['file'],MTS_Limits::IMAGE_BYTES,'Image du thème');if(is_wp_error($bytes))return $bytes;
+        if(!$size||!in_array($size[2],array(IMAGETYPE_PNG,IMAGETYPE_JPEG),true)||!in_array($asset['ext'],array('png','jpg','jpeg','jpe'),true))return self::error(__( 'Choose a PNG or JPG image for the theme.', 'minimal-theme-studio' ));
+        $bytes=MTS_Limits::read($asset['file'],MTS_Limits::IMAGE_BYTES,__( 'Theme image', 'minimal-theme-studio' ));if(is_wp_error($bytes))return $bytes;
         return array('screenshot.'.(IMAGETYPE_PNG===$size[2]?'png':'jpg')=>$bytes);
     }
     public static function screenshot_url($id){return $id?(wp_get_attachment_image_url($id,'medium')?:''):'';}
@@ -70,26 +70,26 @@ class MTS_Images {
             $dimensions=wp_getimagesize($path);if(!$dimensions||$dimensions[0]*$dimensions[1]>4194304){continue;}
             return array('file'=>$path,'ext'=>$ext,'mime'=>$dimensions['mime']??$asset['mime']);
         }
-        return MTS_Limits::error('Aperçu image trop lourd : choisissez une version de 3 Mo et 4 mégapixels maximum, ou générez ses miniatures WordPress.');
+        return MTS_Limits::error(__( 'Image preview is too large. Choose an image up to 3 MB and 4 megapixels, or generate its WordPress thumbnails.', 'minimal-theme-studio' ));
     }
     public static function prepare($p,$mode='preview'){
         $out=array('mode'=>$mode,'files'=>array(),'urls'=>array(),'metadata'=>array(),'htmlUrls'=>array());
-        $ids=self::ids($p,$mode);if(count($ids)>32){return MTS_Limits::error('Limitez le projet à 32 images distinctes.');}
+        $ids=self::ids($p,$mode);if(count($ids)>32){return MTS_Limits::error(__( 'Use no more than 32 distinct images per project.', 'minimal-theme-studio' ));}
         foreach($ids as $id){
             $asset=self::file($id);if(is_wp_error($asset)){return $asset;}
             if('preview'===$mode){$asset=self::preview_file($id,$asset);if(is_wp_error($asset)){return $asset;}}
-            $bytes=MTS_Limits::read($asset['file'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGE_BYTES:MTS_Limits::IMAGE_BYTES,'Une image');if(is_wp_error($bytes)){return $bytes;}
+            $bytes=MTS_Limits::read($asset['file'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGE_BYTES:MTS_Limits::IMAGE_BYTES,__( 'An image', 'minimal-theme-studio' ));if(is_wp_error($bytes)){return $bytes;}
             $name='assets/images/image-'.substr(hash('sha256',$bytes),0,20).'.'.$asset['ext'];
             if(!isset($out['files'][$name])){$out['files'][$name]=$bytes;}
-            $budget=MTS_Limits::total($out['files'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGES_BYTES:MTS_Limits::EXPORT_IMAGES_BYTES,'Images du projet');if(is_wp_error($budget)){return $budget;}
+            $budget=MTS_Limits::total($out['files'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGES_BYTES:MTS_Limits::EXPORT_IMAGES_BYTES,__( 'Project images', 'minimal-theme-studio' ));if(is_wp_error($budget)){return $budget;}
             if('preview'===$mode)$out['htmlUrls'][$id]='data:'.$asset['mime'].';base64,'.base64_encode($bytes);
             $out['urls'][$id]='preview'===$mode?$out['htmlUrls'][$id]:'images/'.basename($name);
             $out['metadata'][$id]=array('id'=>$id,'url'=>wp_get_attachment_url($id),'name'=>basename($asset['file']));
         }
         // Bundled chart illustrations belong exclusively to the Studio, not exported themes.
         $chart='preview'===$mode?MTS_Context::image($p):null;
-        if($chart){$bytes=MTS_Limits::read($chart['file'],MTS_Limits::IMAGE_BYTES,'Image de charte');if(is_wp_error($bytes))return $bytes;$out['files'][$chart['path']]=$bytes;
-            $budget=MTS_Limits::total($out['files'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGES_BYTES:MTS_Limits::EXPORT_IMAGES_BYTES,'Images du projet');if(is_wp_error($budget))return $budget;
+        if($chart){$bytes=MTS_Limits::read($chart['file'],MTS_Limits::IMAGE_BYTES,__( 'Preset image', 'minimal-theme-studio' ));if(is_wp_error($bytes))return $bytes;$out['files'][$chart['path']]=$bytes;
+            $budget=MTS_Limits::total($out['files'],'preview'===$mode?MTS_Limits::PREVIEW_IMAGES_BYTES:MTS_Limits::EXPORT_IMAGES_BYTES,__( 'Project images', 'minimal-theme-studio' ));if(is_wp_error($budget))return $budget;
             $out['chartImage']='data:image/webp;base64,'.base64_encode($bytes);$out['chartImagePath']=$chart['path'];
         }return $out;
     }

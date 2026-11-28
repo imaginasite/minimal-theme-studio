@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 class MTS_Charts {
     public static function metadata( $input ) {
         if(null===$input){return array('id'=>'','signature'=>'');}
-        if(!is_array($input)||array_diff(array_keys($input),array('id','signature'))||!isset($input['id'],$input['signature'])||!in_array($input['id'],array('','standard','classic-premium','atelier','editorial'),true)||!is_string($input['signature'])||(''!==$input['signature']&&!preg_match('/^[a-f0-9]{8}$/D',$input['signature']))){return new WP_Error('mts_invalid_chart','Charte invalide.',array('status'=>400));}
+        if(!is_array($input)||array_diff(array_keys($input),array('id','signature'))||!isset($input['id'],$input['signature'])||!in_array($input['id'],array('','standard','classic-premium','atelier','editorial'),true)||!is_string($input['signature'])||(''!==$input['signature']&&!preg_match('/^[a-f0-9]{8}$/D',$input['signature']))){return new WP_Error('mts_invalid_chart',__( 'Invalid design preset.', 'minimal-theme-studio' ),array('status'=>400));}
         return $input;
     }
     /** Stable WordPress preset slugs across every chart; extra accents stay optional. */
@@ -69,13 +69,13 @@ class MTS_Charts {
         $styles['form-choice']=array('normal'=>array('text'=>$blue,'size'=>1.125),'focus'=>$focus,'disabled'=>array('text'=>$gray));
         $styles['form-group']=array('normal'=>array('gap'=>2,'borderWidth'=>0,'padding'=>0,'before'=>0,'after'=>2));
         $styles['form-error']=array('normal'=>array('text'=>'#dc3545','size'=>.875,'line'=>1.5,'before'=>.5));
-        return self::complete_palette(array('name'=>'Standard','description'=>'Arial, fonds blancs, gris neutres, liens bleus et composants sobres. Une base inspirée des conventions de Bootstrap, sans charger ce framework.','defaultFont'=>'arial','scale'=>array('base'=>1,'ratio'=>1.2),
+        return self::complete_palette(array('name'=>'Standard','description'=>__( 'Arial, white backgrounds, neutral grays, blue links, and understated components. Inspired by Bootstrap conventions without loading the framework.', 'minimal-theme-studio' ),'defaultFont'=>'arial','scale'=>array('base'=>1,'ratio'=>1.2),
             'palette'=>array(array('slug'=>'base','name'=>'Base','color'=>'#ffffff'),array('slug'=>'contrast','name'=>'Contrast','color'=>'#212529'),array('slug'=>'accent','name'=>'Accent','color'=>'#0d6efd'),array('slug'=>'accent-2','name'=>'Accent 2','color'=>'#f8f9fa'),array('slug'=>'accent-3','name'=>'Accent 3','color'=>'#6c757d'),array('slug'=>'accent-4','name'=>'Accent 4','color'=>'#dee2e6')),
             'styles'=>$styles),'standard');
     }
     public static function premium() {
-        $s=self::standard();$s['name']='Classique premium';
-        $s['description']='Titres Libre Baskerville, texte Source Sans 3, papier ivoire, encre brune et bordeaux. Des proportions éditoriales, des espaces généreux et des bordures bronze discrètes, sans ombres décoratives.';
+        $s=self::standard();$s['name']=__( 'Classic Premium', 'minimal-theme-studio' );
+        $s['description']=__( 'Libre Baskerville headings, Source Sans 3 body text, ivory paper, brown ink, and burgundy. Editorial proportions, generous spacing, and subdued bronze borders without decorative shadows.', 'minimal-theme-studio' );
         $s['scale']=array('base'=>1.0625,'ratio'=>1.25);$s['defaultFont']='source-sans-3';$s['headingFont']='libre-baskerville';$s['bodyLine']=1.6;$s['headingLine']=1.15;
         $s['palette']=array(array('slug'=>'base','name'=>'Base','color'=>'#faf7f0'),array('slug'=>'contrast','name'=>'Contrast','color'=>'#28221f'),array('slug'=>'accent','name'=>'Accent','color'=>'#702e3b'),array('slug'=>'accent-2','name'=>'Accent 2','color'=>'#f1e9dd'),array('slug'=>'accent-3','name'=>'Accent 3','color'=>'#6f6258'),array('slug'=>'accent-4','name'=>'Accent 4','color'=>'#c8b89f'));
         foreach(array('h1','h2','h3','h4','h5','h6')as $tag){$s['styles'][$tag]['normal']['weight']='400';$s['styles'][$tag]['normal']['letterSpacing']=-.3;}
@@ -97,7 +97,7 @@ class MTS_Charts {
     }
     public static function atelier() {
         $s=self::standard();$s['name']='Interface';$s['hierarchy']='airy';
-        $s['description']='DM Sans, blanc minéral et vert pétrole. Texte à 18 px, titres denses, paragraphes aérés et grandes respirations entre les groupes. Dix couleurs partagées, boutons arrondis et panneaux doux. Le rythme recommandé suit la grille et reste personnalisable.';
+        $s['description']=__( 'DM Sans, chalk white, and deep teal. Body text at 18 px, dense headings, airy paragraphs, and generous spacing between groups. Ten shared colors, rounded buttons, and soft panels. The recommended rhythm follows the grid and can be customized.', 'minimal-theme-studio' );
         $s['defaultFont']='dm-sans';$s['scale']=array('base'=>1.125,'ratio'=>1.25);$s['bodyLine']=1.6;$s['headingLine']=1.1;
         $s['palette']=array(array('slug'=>'base','name'=>'Base','color'=>'#fcfcfa'),array('slug'=>'contrast','name'=>'Contrast','color'=>'#182c30'),array('slug'=>'accent','name'=>'Accent','color'=>'#17665e'),array('slug'=>'accent-2','name'=>'Accent 2','color'=>'#edf3f0'),array('slug'=>'accent-3','name'=>'Accent 3','color'=>'#53676b'),array('slug'=>'accent-4','name'=>'Accent 4','color'=>'#cddbd6'));
         foreach(array('h1','h2','h3','h4','h5','h6')as $tag){$s['styles'][$tag]['normal']['weight']=in_array($tag,array('h1','h2'),true)?'800':'700';$s['styles'][$tag]['normal']['letterSpacing']=0;}
@@ -115,8 +115,8 @@ class MTS_Charts {
         return self::complete_palette($s,'atelier');
     }
     public static function editorial() {
-        $s=self::premium();$s['name']='Éditorial contemporain';$s['hierarchy']='editorial';
-        $s['description']='EB Garamond Regular pour les titres, Inter pour le texte (Light, Regular, Semi Bold et Bold). Blanc papier, encre froide et bleu franc, titres fins et expressifs, texte de référence à 16 px et boutons nets. Une identité éditoriale contemporaine, avec polices libres locales.';
+        $s=self::premium();$s['name']=__( 'Contemporary Editorial', 'minimal-theme-studio' );$s['hierarchy']='editorial';
+        $s['description']=__( 'EB Garamond Regular for headings and Inter for body text (Light, Regular, Semi Bold, and Bold). Paper white, cool ink, clean blue, fine expressive headings, a 16 px base size, and crisp buttons. A contemporary editorial look with open licensed fonts.', 'minimal-theme-studio' );
         $s['defaultFont']='inter';$s['headingFont']='eb-garamond';
         $s['scale']=array('base'=>1,'ratio'=>1.25);$s['bodyLine']=1.5;$s['headingLine']=1.12;
         $s['palette']=array(array('slug'=>'base','name'=>'Base','color'=>'#fffefa'),array('slug'=>'contrast','name'=>'Contrast','color'=>'#20282f'),array('slug'=>'accent','name'=>'Accent','color'=>'#244dcc'),array('slug'=>'accent-2','name'=>'Accent 2','color'=>'#f0f2f5'),array('slug'=>'accent-3','name'=>'Accent 3','color'=>'#626c76'),array('slug'=>'accent-4','name'=>'Accent 4','color'=>'#d1d7de'));
@@ -146,7 +146,7 @@ class MTS_Charts {
         }return $out;
     }
     public static function apply( $project, $id ) {
-        $s=is_string($id)?self::definition($id):null;if(!$s){return new WP_Error('mts_unknown_chart','Charte inconnue.',array('status'=>400));}
+        $s=is_string($id)?self::definition($id):null;if(!$s){return new WP_Error('mts_unknown_chart',__( 'Unknown design preset.', 'minimal-theme-studio' ),array('status'=>400));}
         $s['styles']=array_replace(MTS_Navigation::chart_styles($s),$s['styles']);
         $p=MTS_Project::validate($project);if(is_wp_error($p)){return $p;}
         $p['chart']=array('id'=>$id,'signature'=>'');
@@ -171,7 +171,7 @@ class MTS_Charts {
         $keys=array('hierarchy','defaultFont','headingFont','globalStyles','scale','typography','grid','rhythmMode','relations','headingGaps','spacing');$out=array_intersect_key($p,array_flip($keys));if(($out['hierarchy']??'regular')==='regular'){unset($out['hierarchy']);}
         if(($out['headingFont']??'inherit')==='inherit'){unset($out['headingFont']);}
         $out['design']=array_intersect_key($p['design'],array_flip(array('palette','styles','buttonStyles','listStyles','separatorStyles','extraStyles')));
-        if(($p['design']['shadows']??MTS_Effects::defaults())!=MTS_Effects::defaults())$out['design']['shadows']=$p['design']['shadows'];
+        if(isset($p['design']['shadows'])&&!MTS_Effects::matches_default_shadows($p['design']['shadows']))$out['design']['shadows']=$p['design']['shadows'];
         if(!empty($p['design']['textSelections']))$out['design']['textSelections']=$p['design']['textSelections'];
         return $out;
     }

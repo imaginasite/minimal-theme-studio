@@ -1,0 +1,6567 @@
+# Copyright (C) 2026 Minimal Theme Studio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Minimal Theme Studio 0.80.56\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/minimal-theme-studio\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T16:35:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: minimal-theme-studio\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: minimal-theme-studio.php
+msgid "Minimal Theme Studio"
+msgstr ""
+
+#. Description of the plugin
+#: minimal-theme-studio.php
+msgid "Design typography, grids, colors, and components visually and export a standalone block theme."
+msgstr ""
+
+#: includes/class-mts-abilities.php:16
+#: includes/class-mts-chat.php:66
+#: includes/class-mts-commands.php:65
+#: includes/class-mts-settings.php:8
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/class-mts-abilities.php:18
+msgid "Invalid connection setting."
+msgstr ""
+
+#: includes/class-mts-abilities.php:24
+msgid "Design and validate block theme projects."
+msgstr ""
+
+#: includes/class-mts-abilities.php:43
+msgid "ID returned by list-projects. Only projects for the current account and site."
+msgstr ""
+
+#: includes/class-mts-abilities.php:44
+msgid "Exact revision returned by get-project. Read again after a conflict."
+msgstr ""
+
+#: includes/class-mts-abilities.php:45
+msgid "Theme name (up to 160 bytes)."
+msgstr ""
+
+#: includes/class-mts-abilities.php:46
+msgid "Optional: apply this preset before the changes. Resets styles as in Studio."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "base in rem (1 = 16 px), unitless ratio. Recalculates linked sizes."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "body, h1…h6: size in rem, lineHeight multiplier, integer rank 0–8, scaleLinked boolean, font ID. A size on its own becomes custom."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "base in px (4–32), linked is a boolean."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Dimensions use grid units. See get-capabilities and get-project."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Palette and styles. Arrays are replaced in full and objects are merged. Use keys and units from get-project."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Bounds in px, numeric factors (1.25 = 125%). Linking synchronizes the text and content factors."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Spacing in grid units."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Before and after spacing in grid units. null restores the global rhythm."
+msgstr ""
+
+#: includes/class-mts-abilities.php:48
+msgid "Relational spacing in grid units."
+msgstr ""
+
+#: includes/class-mts-abilities.php:50
+msgid "Project value. See get-project and get-capabilities."
+msgstr ""
+
+#: includes/class-mts-abilities.php:59
+msgid "Apply the profile as in Studio, then apply the other explicit fields. Resets the bounds to the profile values."
+msgstr ""
+
+#: includes/class-mts-abilities.php:64
+msgid "Partial update. Objects merge recursively, arrays are replaced, and null is kept where supported. Missing fields are preserved. Arbitrary PHP and CSS selectors are unsupported."
+msgstr ""
+
+#: includes/class-mts-abilities.php:68
+msgid "Read inspector controls"
+msgstr ""
+
+#: includes/class-mts-abilities.php:68
+msgid "To edit an element, read its control labels, values, units, and limits, then use command in preview-changes or update-project. Use the control IDs directly."
+msgstr ""
+
+#: includes/class-mts-abilities.php:69
+msgid "Explore the design"
+msgstr ""
+
+#: includes/class-mts-abilities.php:69
+msgid "Read a compact summary and the WordPress project protocol before requesting an element schema."
+msgstr ""
+
+#: includes/class-mts-abilities.php:70
+msgid "Describe a parameter"
+msgstr ""
+
+#: includes/class-mts-abilities.php:70
+msgid "Targeted schema and current value for any design setting, including effects, variants, and media."
+msgstr ""
+
+#: includes/class-mts-abilities.php:71
+msgid "Describe an element"
+msgstr ""
+
+#: includes/class-mts-abilities.php:71
+msgid "Supported properties, units, states, current values, and an example for a Studio target. See get-design-overview for targets."
+msgstr ""
+
+#: includes/class-mts-abilities.php:72
+msgid "Read Studio capabilities"
+msgstr ""
+
+#: includes/class-mts-abilities.php:72
+msgid "Read the presets, fonts, units, and limits before preparing a project."
+msgstr ""
+
+#: includes/class-mts-abilities.php:73
+msgid "List projects"
+msgstr ""
+
+#: includes/class-mts-abilities.php:73
+msgid "List projects available to the connected account on this site."
+msgstr ""
+
+#: includes/class-mts-abilities.php:74
+msgid "Read a project"
+msgstr ""
+
+#: includes/class-mts-abilities.php:74
+msgid "Read its full settings and revision before suggesting changes."
+msgstr ""
+
+#: includes/class-mts-abilities.php:75
+msgid "Create a project"
+msgstr ""
+
+#: includes/class-mts-abilities.php:75
+msgid "Create an independent project. The active theme is unchanged."
+msgstr ""
+
+#: includes/class-mts-abilities.php:76
+msgid "Duplicate a project"
+msgstr ""
+
+#: includes/class-mts-abilities.php:76
+msgid "Create an independent copy of the project at the requested revision."
+msgstr ""
+
+#: includes/class-mts-abilities.php:77
+msgid "Prepare changes"
+msgstr ""
+
+#: includes/class-mts-abilities.php:77
+msgid "Validate a proposal and summarize the differences without saving. The result contains settings only."
+msgstr ""
+
+#: includes/class-mts-abilities.php:78
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-mts-abilities.php:78
+msgid "Validate and save all project changes in one operation. Only use this when the user requests changes. Read the revision again after each save."
+msgstr ""
+
+#: includes/class-mts-abilities.php:92
+msgid "AI connection disabled or insufficient permissions."
+msgstr ""
+
+#: includes/class-mts-abilities.php:93
+#: includes/class-mts-plugin.php:17
+#: includes/class-mts-plugin.php:23
+msgid "Request too large. The limit is 1 MB."
+msgstr ""
+
+#: includes/class-mts-abilities.php:98
+#: includes/class-mts-projects.php:123
+msgid "Unknown action."
+msgstr ""
+
+#: includes/class-mts-abilities.php:112
+msgid "This project has changed. Read it again before continuing."
+msgstr ""
+
+#: includes/class-mts-abilities.php:154
+msgid "Changes are nested too deeply."
+msgstr ""
+
+#: includes/class-mts-abilities.php:156
+msgid "Change key is not allowed."
+msgstr ""
+
+#: includes/class-mts-abilities.php:165
+msgid "Keep command separate from other proposal formats."
+msgstr ""
+
+#: includes/class-mts-abilities.php:169
+msgid "Keep changes separate from theme/studio."
+msgstr ""
+
+#: includes/class-mts-adaptation.php:30
+msgid "Invalid responsive settings. Viewport bounds must be at least 160 px apart. Minimum scale: 75–100%. Maximum scale: 100–150%."
+msgstr ""
+
+#: includes/class-mts-background.php:14
+msgid "Invalid site background: "
+msgstr ""
+
+#: includes/class-mts-background.php:23
+msgid "settings"
+msgstr ""
+
+#: includes/class-mts-background.php:27
+msgid "gradient"
+msgstr ""
+
+#: includes/class-mts-charts.php:7
+msgid "Invalid design preset."
+msgstr ""
+
+#: includes/class-mts-charts.php:72
+msgid "Arial, white backgrounds, neutral grays, blue links, and understated components. Inspired by Bootstrap conventions without loading the framework."
+msgstr ""
+
+#: includes/class-mts-charts.php:77
+msgid "Classic Premium"
+msgstr ""
+
+#: includes/class-mts-charts.php:78
+msgid "Libre Baskerville headings, Source Sans 3 body text, ivory paper, brown ink, and burgundy. Editorial proportions, generous spacing, and subdued bronze borders without decorative shadows."
+msgstr ""
+
+#: includes/class-mts-charts.php:100
+msgid "DM Sans, chalk white, and deep teal. Body text at 18 px, dense headings, airy paragraphs, and generous spacing between groups. Ten shared colors, rounded buttons, and soft panels. The recommended rhythm follows the grid and can be customized."
+msgstr ""
+
+#: includes/class-mts-charts.php:118
+msgid "Contemporary Editorial"
+msgstr ""
+
+#: includes/class-mts-charts.php:119
+msgid "EB Garamond Regular for headings and Inter for body text (Light, Regular, Semi Bold, and Bold). Paper white, cool ink, clean blue, fine expressive headings, a 16 px base size, and crisp buttons. A contemporary editorial look with open licensed fonts."
+msgstr ""
+
+#: includes/class-mts-charts.php:149
+msgid "Unknown design preset."
+msgstr ""
+
+#: includes/class-mts-chat.php:20
+msgid "The provider failed for an unknown reason. Check its model and configuration in WordPress."
+msgstr ""
+
+#: includes/class-mts-chat.php:21
+msgid "The provider reports insufficient API quota or credit. Check billing and API project limits."
+msgstr ""
+
+#: includes/class-mts-chat.php:22
+msgid "The provider rejected authentication. Check the connector's API key in WordPress."
+msgstr ""
+
+#: includes/class-mts-chat.php:23
+msgid "The provider returned HTTP 429 for a request, token, or model quota limit. Test the connection and check the selected model’s quota."
+msgstr ""
+
+#: includes/class-mts-chat.php:24
+msgid "The request exceeds the model’s context limit. Start a new conversation, target one element, or choose a model with a larger context window."
+msgstr ""
+
+#: includes/class-mts-chat.php:25
+msgid "The model rejected a setting sent by the connector. Check for connector and WordPress AI Client updates or choose a compatible model."
+msgstr ""
+
+#: includes/class-mts-chat.php:26
+msgid "The model ran out of its response budget. Increase the maximum response in AI settings or request a smaller change. Some models use part of this budget for reasoning."
+msgstr ""
+
+#: includes/class-mts-chat.php:27
+msgid "The provider did not respond in time. You can increase the timeout in AI settings. PHP server limits still apply."
+msgstr ""
+
+#: includes/class-mts-chat.php:28
+msgid "The secure connection to the provider failed. Check the site’s CA certificates and PHP HTTPS configuration. Keep SSL verification enabled."
+msgstr ""
+
+#: includes/class-mts-chat.php:29
+msgid "The WordPress server cannot resolve the provider’s address. Check DNS and PHP network access."
+msgstr ""
+
+#: includes/class-mts-chat.php:30
+msgid "The provider denied access to this request. Check the permissions for the API project and model."
+msgstr ""
+
+#: includes/class-mts-chat.php:31
+msgid "The requested model could not be found or accessed. Check the models available in the WordPress connector."
+msgstr ""
+
+#: includes/class-mts-chat.php:33
+msgid "WordPress AI settings or a filter blocked generation."
+msgstr ""
+
+#: includes/class-mts-chat.php:34
+msgid "WordPress cannot reach the provider. Check outbound network access, the proxy, and the service address from PHP."
+msgstr ""
+
+#: includes/class-mts-chat.php:35
+msgid "The provider’s service encountered an error. Try again later."
+msgstr ""
+
+#: includes/class-mts-chat.php:59
+#: assets/chat-ui.js:28
+#: assets/chat-ui.js:29
+msgid "Reference image"
+msgstr ""
+
+#: includes/class-mts-chat.php:62
+msgid "Choose a JPEG, PNG, or WebP image with a thumbnail up to 3 MB and 4 megapixels."
+msgstr ""
+
+#: includes/class-mts-chat.php:67
+msgid "Invalid request or request too large."
+msgstr ""
+
+#: includes/class-mts-chat.php:68
+msgid "Enter a prompt of up to 6,000 bytes."
+msgstr ""
+
+#: includes/class-mts-chat.php:71
+msgid "Invalid AI mode or model."
+msgstr ""
+
+#: includes/class-mts-chat.php:73
+msgid "Invalid AI reply budget or timeout."
+msgstr ""
+
+#: includes/class-mts-chat.php:74
+msgid "Invalid chat settings."
+msgstr ""
+
+#: includes/class-mts-chat.php:75
+msgid "Invalid chat history."
+msgstr ""
+
+#: includes/class-mts-chat.php:76
+msgid "Chat history is too long. Start a new conversation."
+msgstr ""
+
+#: includes/class-mts-chat.php:78
+msgid "The Studio selection is invalid or out of date. Select an element again."
+msgstr ""
+
+#: includes/class-mts-chat.php:80
+msgid "Element commands only use the current selection."
+msgstr ""
+
+#: includes/class-mts-chat.php:81
+msgid "The WordPress AI Client is unavailable or disabled. Enable a compatible provider in WordPress settings."
+msgstr ""
+
+#: includes/class-mts-chat.php:82
+msgid "No AI provider is configured in WordPress."
+msgstr ""
+
+#: includes/class-mts-chat.php:83
+msgid "This provider is no longer configured. Choose an available provider."
+msgstr ""
+
+#: includes/class-mts-chat.php:85
+msgid "Choose a provider to see its models."
+msgstr ""
+
+#: includes/class-mts-chat.php:94
+msgid "A proposal is already in progress. Wait before trying again."
+msgstr ""
+
+#: includes/class-mts-chat.php:99
+msgid "The project is too detailed for this conversation. Reduce custom CSS and styles."
+msgstr ""
+
+#: includes/class-mts-chat.php:109
+msgid "This request is not allowed or no compatible model is available. Check that AI is enabled and review the provider settings. Image requests require a model that accepts image inputs."
+msgstr ""
+
+#: includes/class-mts-chat.php:115
+msgid "The model returned no usable text."
+msgstr ""
+
+#: includes/class-mts-chat.php:123
+msgid "AI response is too large or invalid. Request a smaller change."
+msgstr ""
+
+#: includes/class-mts-chat.php:125
+msgid "AI returned no usable proposal. Be more specific and try again."
+msgstr ""
+
+#: includes/class-mts-chat.php:127
+msgid "Choose the theme image in Studio before reusing it."
+msgstr ""
+
+#: includes/class-mts-chat.php:129
+msgid "The proposal tries to add media to the theme. Add media manually in Studio."
+msgstr ""
+
+#: includes/class-mts-chat.php:130
+msgid "The proposal tries to add media to the theme. Add the background image manually in Studio."
+msgstr ""
+
+#: includes/class-mts-chat.php:131
+msgid "Proposal rejected: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: includes/class-mts-color-demo.php:25
+#: includes/class-mts-command-controls.php:59
+#: assets/global-styles.js:24
+msgid "Background"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: includes/class-mts-color-demo.php:25
+#: assets/design-ui.js:19
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Text"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: includes/class-mts-color-demo.php:25
+#: assets/global-styles.js:24
+msgid "Border"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Success"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: includes/class-mts-commands.php:7
+#: assets/design-ui.js:186
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Error"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:5
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Warning"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Headings"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Links"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Link hover"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Button text"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: includes/class-mts-color-demo.php:37
+#: assets/global-styles.js:24
+msgid "Buttons"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+#: assets/global-styles.js:36
+msgid "Fields and panels"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:8
+#: assets/global-styles.js:24
+msgid "Free to use"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:14
+msgid "Fallback color"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:19
+msgid "Success: we received your request."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:19
+msgid "Warning: review this information."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:19
+msgid "Error: check the information you entered."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:25
+#: includes/class-mts-commands.php:13
+#: includes/class-mts-commands.php:14
+#: includes/class-mts-commands.php:31
+#: assets/charts-ui.js:26
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Link"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:28
+msgid "Example: enter a valid email address."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:28
+msgid " · Header: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:28
+msgid " · Alternating rows: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:28
+msgid " / Hover: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:33
+msgid "Palette · click to edit"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:34
+msgid "A shared identity"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:34
+msgid "One palette, many uses"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:34
+msgid "The main background and text make reading contrast. Links and actions provide color."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:34
+msgid "Text: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:35
+msgid "Text, background, and link"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid "Surface and border"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid "Background: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid " · Text: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid " · Border: "
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid "A card for your content"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:36
+msgid "Components share the same default colors."
+msgstr ""
+
+#: includes/class-mts-color-demo.php:38
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Table"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:39
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Tabs"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:40
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Accordion"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:41
+msgid "Information · color always accompanies text"
+msgstr ""
+
+#: includes/class-mts-color-demo.php:42
+msgid "Form · borders, help text, and errors"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:11
+msgid "Invalid spacing context. Select the element again."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:13
+msgid "Invalid spacing context."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:14
+msgid "Invalid neighboring block."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:14
+msgid "The neighboring block is out of date."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:15
+msgid "Invalid spacing measurement."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:16
+msgid "The text selection is out of date."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:31
+#: includes/class-mts-commands.php:31
+#: includes/class-mts-demo.php:86
+#: includes/class-mts-elements.php:71
+msgid "Paragraph"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:31
+#: assets/flow.js:7
+msgid "paragraph"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:31
+#: assets/preview.js:420
+#: assets/spacing-ui.js:11
+msgid " · shared rhythm"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:33
+#: assets/spacing-ui.js:11
+msgid "Component part"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:33
+#: assets/spacing-ui.js:11
+msgid "This style"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:33
+#: assets/spacing-ui.js:11
+msgid "This element"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:40
+msgid "Invalid length."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:41
+msgid "Expected a length in px, rem, em, %, or u for a grid unit."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:43
+msgid "This conversion needs an element visible in the preview."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:54
+#: assets/design-ui.js:257
+msgid "Reference size"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:55
+msgid "Line height"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:56
+#: assets/design-ui.js:232
+msgid "Italic"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:56
+msgid "Letter case"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:56
+msgid "Underline / strikethrough"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:57
+#: assets/design-ui.js:252
+#: assets/design-ui.js:283
+msgid "Scale rank"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:57
+msgid "This text; a numeric rank links the size to the scale"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:59
+msgid "Text color"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:61
+msgid "Border width"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:61
+msgid "Border style"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:61
+msgid "Border color"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:62
+msgid "px/rem; a number means px; null clears the local radius"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:63
+#: assets/effects-ui.js:98
+msgid "Detailed margins"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:63
+msgid "Per-side widths"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:63
+msgid "number in the current unit, length with a unit, or null"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:63
+#: assets/effects-ui.js:33
+msgid "Unit "
+msgstr ""
+
+#: includes/class-mts-command-controls.php:63
+msgid "Linked sides · "
+msgstr ""
+
+#: includes/class-mts-command-controls.php:64
+msgid "Linked radii"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:65
+#: assets/app.js:500
+#: assets/image-ui.js:51
+#: assets/spacing-ui.js:14
+msgid "Before"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:65
+#: assets/app.js:500
+#: assets/image-ui.js:51
+#: assets/spacing-ui.js:14
+msgid "After"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:65
+msgid " ; the next block's before spacing takes precedence"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:66
+msgid "Shadow preset"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:66
+#: assets/effects-ui.js:73
+msgid "Shadow type"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:66
+msgid "Custom shadow"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:66
+#: includes/class-mts-command-controls.php:67
+msgid "Advanced CSS · declarations only"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:68
+#: assets/design-ui.js:185
+#: assets/design-ui.js:209
+msgid "Bullets"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:68
+#: assets/design-ui.js:185
+#: assets/design-ui.js:209
+msgid "Numbering"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:68
+#: assets/design-ui.js:176
+msgid "Indent"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:68
+msgid "Between list items"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+#: assets/design-ui.js:170
+msgid "Between tabs"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+#: assets/design-ui.js:170
+msgid "Bar → panels"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+#: assets/design-ui.js:170
+msgid "Between items"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+#: assets/design-ui.js:170
+msgid "Heading → panel"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+#: assets/design-ui.js:170
+msgid "Between fields"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:69
+msgid "Between links"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:70
+msgid "Tab alignment"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:70
+#: assets/design-ui.js:189
+msgid "Wrap"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:71
+msgid "Show active indicator"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:71
+msgid "Indicator thickness"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:71
+#: assets/design-ui.js:193
+msgid "Indicator color"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:72
+msgid "Focus outline width"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:72
+msgid "Focus outline offset"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:72
+msgid "Focus outline style"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:72
+msgid "Focus outline color"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:73
+msgid "Demo image · preview only"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:73
+msgid "Alt text"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:74
+#: assets/design-ui.js:201
+msgid "Table layout"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:75
+msgid "Checkbox and radio button size"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Existing decorative image"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Image size"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Text → image gap"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Image offset"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Image position"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:77
+msgid "Image fit"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:78
+#: assets/image-ui.js:44
+msgid "Separator type"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:78
+msgid "Separator width"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:78
+msgid "Separator height"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:86
+msgid "Specify the settings for this element."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:87
+msgid "Setting “"
+msgstr ""
+
+#: includes/class-mts-command-controls.php:87
+msgid "” is unavailable for "
+msgstr ""
+
+#: includes/class-mts-command-controls.php:88
+msgid "Choose either a rank or a custom size in one command."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:100
+msgid "Expected rank 0–8, or custom for a custom size."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:108
+msgid "Shared spacing must be between 0 and 32 units."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:113
+msgid "Expected sides: top, right, bottom, left."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:120
+msgid "Specify the reference size in px or rem."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:122
+msgid "Size outside the allowed range."
+msgstr ""
+
+#: includes/class-mts-command-controls.php:135
+msgid "Choose an image already used in this project. An ID is required."
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+#: assets/design-ui.js:22
+msgid "Fields"
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+#: assets/design-ui.js:22
+msgid "Labels"
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+msgid "Help"
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+#: assets/design-ui.js:22
+#: assets/design-ui.js:200
+msgid "Checkboxes and radio buttons"
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+msgid "Group"
+msgstr ""
+
+#: includes/class-mts-commands.php:7
+#: assets/design-ui.js:22
+msgid "Submit button"
+msgstr ""
+
+#: includes/class-mts-commands.php:8
+#: assets/design-ui.js:23
+msgid "Tab"
+msgstr ""
+
+#: includes/class-mts-commands.php:8
+#: assets/design-ui.js:23
+msgid "Tab bar"
+msgstr ""
+
+#: includes/class-mts-commands.php:8
+#: includes/class-mts-commands.php:9
+msgid "Panel"
+msgstr ""
+
+#: includes/class-mts-commands.php:8
+msgid "Panels"
+msgstr ""
+
+#: includes/class-mts-commands.php:8
+#: includes/class-mts-commands.php:9
+#: includes/class-mts-commands.php:10
+#: includes/class-mts-commands.php:13
+#: includes/class-mts-commands.php:14
+#: assets/design-ui.js:17
+#: assets/design-ui.js:18
+#: assets/design-ui.js:21
+msgid "Container"
+msgstr ""
+
+#: includes/class-mts-commands.php:9
+#: includes/class-mts-elements.php:71
+#: assets/app.js:500
+#: assets/design-ui.js:24
+msgid "Heading"
+msgstr ""
+
+#: includes/class-mts-commands.php:9
+#: includes/class-mts-elements.php:71
+#: includes/contexts/editorial.php:49
+#: assets/app.js:463
+msgid "Element"
+msgstr ""
+
+#: includes/class-mts-commands.php:10
+#: assets/design-ui.js:21
+msgid "Cells"
+msgstr ""
+
+#: includes/class-mts-commands.php:10
+#: includes/class-mts-project.php:307
+#: assets/design-ui.js:21
+msgid "Header"
+msgstr ""
+
+#: includes/class-mts-commands.php:10
+#: assets/design-ui.js:21
+msgid "Alternating rows"
+msgstr ""
+
+#: includes/class-mts-commands.php:10
+#: includes/class-mts-commands.php:11
+#: includes/class-mts-commands.php:31
+#: includes/class-mts-elements.php:71
+#: assets/design-ui.js:13
+#: assets/design-ui.js:20
+#: assets/design-ui.js:21
+#: assets/preview.js:48
+msgid "Caption"
+msgstr ""
+
+#: includes/class-mts-commands.php:11
+#: assets/design-ui.js:20
+msgid "Figure"
+msgstr ""
+
+#: includes/class-mts-commands.php:12
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Quote"
+msgstr ""
+
+#: includes/class-mts-commands.php:13
+#: assets/design-ui.js:17
+msgid "Submenu"
+msgstr ""
+
+#: includes/class-mts-commands.php:13
+#: assets/design-ui.js:17
+msgid "Mobile menu"
+msgstr ""
+
+#: includes/class-mts-commands.php:14
+#: assets/design-ui.js:18
+msgid "Current page"
+msgstr ""
+
+#: includes/class-mts-commands.php:28
+#: includes/class-mts-commands.php:30
+msgid "Invalid selection."
+msgstr ""
+
+#: includes/class-mts-commands.php:31
+#: assets/charts-ui.js:26
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Button"
+msgstr ""
+
+#: includes/class-mts-commands.php:31
+#: assets/design-ui.js:13
+msgid "List"
+msgstr ""
+
+#: includes/class-mts-commands.php:31
+#: assets/design-ui.js:179
+#: assets/preview.js:48
+msgid "Numbered list"
+msgstr ""
+
+#: includes/class-mts-commands.php:31
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Separator"
+msgstr ""
+
+#: includes/class-mts-commands.php:31
+msgid "Preformatted text"
+msgstr ""
+
+#: includes/class-mts-commands.php:33
+msgid "Unknown part. Select the element again."
+msgstr ""
+
+#: includes/class-mts-commands.php:35
+msgid "Unknown style. Select the element again."
+msgstr ""
+
+#: includes/class-mts-commands.php:51
+msgid "rank 7"
+msgstr ""
+
+#: includes/class-mts-commands.php:51
+msgid "indent 24px"
+msgstr ""
+
+#: includes/class-mts-commands.php:51
+msgid "indicator 3px"
+msgstr ""
+
+#: includes/class-mts-commands.php:51
+msgid "after 24px"
+msgstr ""
+
+#: includes/class-mts-commands.php:52
+msgid "rank 0"
+msgstr ""
+
+#: includes/class-mts-commands.php:59
+#: assets/commands-ui.js:119
+msgid "Settings applied."
+msgstr ""
+
+#: includes/class-mts-commands.php:66
+msgid "Invalid command or command too large."
+msgstr ""
+
+#: includes/class-mts-commands.php:67
+msgid "Enter a command of up to 2,000 bytes."
+msgstr ""
+
+#: includes/class-mts-commands.php:76
+msgid "AI response is too large or invalid."
+msgstr ""
+
+#: includes/class-mts-commands.php:79
+msgid "AI returned no usable command."
+msgstr ""
+
+#: includes/class-mts-commands.php:80
+msgid "Expected an edits list with values and control IDs."
+msgstr ""
+
+#: includes/class-mts-commands.php:84
+#: includes/class-mts-commands.php:109
+msgid "Invalid change list."
+msgstr ""
+
+#: includes/class-mts-commands.php:85
+msgid "No changes applied. "
+msgstr ""
+
+#: includes/class-mts-commands.php:85
+#: includes/class-mts-commands.php:103
+#: includes/class-mts-commands.php:129
+msgid "No changes needed."
+msgstr ""
+
+#: includes/class-mts-commands.php:87
+msgid "Use one command format."
+msgstr ""
+
+#: includes/class-mts-commands.php:90
+msgid "Expected edit fields: part, state, values."
+msgstr ""
+
+#: includes/class-mts-commands.php:93
+#: includes/class-mts-commands.php:116
+msgid "Specify which part to edit."
+msgstr ""
+
+#: includes/class-mts-commands.php:97
+msgid "Part or state incompatible with the selection."
+msgstr ""
+
+#: includes/class-mts-commands.php:103
+#: includes/class-mts-commands.php:129
+msgid " : settings applied."
+msgstr ""
+
+#: includes/class-mts-commands.php:105
+msgid " The submit button uses the shared button style."
+msgstr ""
+
+#: includes/class-mts-commands.php:112
+msgid "Invalid edit."
+msgstr ""
+
+#: includes/class-mts-commands.php:120
+msgid "Part or state incompatible with the selected element."
+msgstr ""
+
+#: includes/class-mts-commands.php:123
+msgid "Unknown command property."
+msgstr ""
+
+#: includes/class-mts-content.php:60
+#: includes/class-mts-context.php:29
+msgid "Design gives form to ideas and meaning to details."
+msgstr ""
+
+#: includes/class-mts-content.php:60
+#: includes/class-mts-context.php:29
+msgid "A quote for inspiration"
+msgstr ""
+
+#: includes/class-mts-content.php:62
+msgid "My theme"
+msgstr ""
+
+#: includes/class-mts-content.php:65
+msgid "Media preview"
+msgstr ""
+
+#: includes/class-mts-content.php:65
+msgid "A caption describes and adds context to the media."
+msgstr ""
+
+#: includes/class-mts-context.php:25
+#: includes/class-mts-elements.php:70
+msgid "An image and its caption."
+msgstr ""
+
+#: includes/class-mts-context.php:26
+#: includes/class-mts-design.php:392
+#: includes/class-mts-navigation.php:79
+#: includes/class-mts-patterns.php:20
+#: includes/class-mts-patterns.php:32
+msgid "Explore"
+msgstr ""
+
+#: includes/class-mts-context.php:27
+#: includes/class-mts-design.php:391
+msgid "A link to explore"
+msgstr ""
+
+#: includes/class-mts-context.php:28
+#: includes/class-mts-design.php:393
+msgid "A first list item"
+msgstr ""
+
+#: includes/class-mts-context.php:28
+#: includes/class-mts-design.php:393
+msgid "A second item for comparison"
+msgstr ""
+
+#: includes/class-mts-context.php:28
+#: includes/class-mts-design.php:393
+msgid "A sequence of well-ordered ideas"
+msgstr ""
+
+#: includes/class-mts-context.php:30
+#: includes/class-mts-forms.php:82
+#: assets/chat-ui.js:85
+msgid "Your request"
+msgstr ""
+
+#: includes/class-mts-context.php:30
+#: includes/class-mts-forms.php:88
+msgid "Submit"
+msgstr ""
+
+#: includes/class-mts-demo.php:34
+#: includes/class-mts-forms.php:83
+msgid "Name"
+msgstr ""
+
+#: includes/class-mts-demo.php:35
+#: includes/class-mts-forms.php:84
+msgid "Email"
+msgstr ""
+
+#: includes/class-mts-demo.php:36
+msgid "Choose a topic"
+msgstr ""
+
+#: includes/class-mts-demo.php:37
+msgid "I understand that this form is a demonstration."
+msgstr ""
+
+#: includes/class-mts-demo.php:75
+msgid "Typography article"
+msgstr ""
+
+#: includes/class-mts-demo.php:75
+msgid "Reading and rhythm"
+msgstr ""
+
+#: includes/class-mts-demo.php:84
+#: assets/app.js:477
+msgid "Heading hierarchy"
+msgstr ""
+
+#: includes/class-mts-demo.php:84
+msgid "Size reference"
+msgstr ""
+
+#: includes/class-mts-demo.php:85
+#: assets/design-ui.js:182
+#: assets/design-ui.js:253
+#: assets/effects-ui.js:71
+#: assets/inspector-ui.js:154
+#: assets/preview.js:50
+#: assets/styles-ui.js:44
+msgid "Default"
+msgstr ""
+
+#: includes/class-mts-demo.php:85
+msgid "A heading for comparison"
+msgstr ""
+
+#: includes/class-mts-demo.php:86
+#: assets/design-ui.js:179
+#: assets/preview.js:57
+msgid "Remove this example from the grid"
+msgstr ""
+
+#: includes/class-mts-demo.php:86
+#: assets/design-ui.js:179
+#: assets/preview.js:57
+msgid "× Remove example"
+msgstr ""
+
+#: includes/class-mts-demo.php:91
+msgid "Additional examples"
+msgstr ""
+
+#: includes/class-mts-design.php:17
+#: assets/design-ui.js:15
+#: assets/image-ui.js:44
+msgid "Dotted"
+msgstr ""
+
+#: includes/class-mts-design.php:17
+#: includes/class-mts-design.php:70
+#: includes/class-mts-effects.php:10
+#: assets/charts-ui.js:26
+#: assets/design-ui.js:15
+#: assets/design-ui.js:214
+#: assets/effects-ui.js:13
+msgid "Outline"
+msgstr ""
+
+#: includes/class-mts-design.php:184
+msgid "Invalid palette or styles. Check colors, names, and values."
+msgstr ""
+
+#: includes/class-mts-design.php:394
+msgid "Overview"
+msgstr ""
+
+#: includes/class-mts-design.php:394
+msgid "Details"
+msgstr ""
+
+#: includes/class-mts-design.php:394
+msgid "The details complete the picture."
+msgstr ""
+
+#: includes/class-mts-design.php:394
+msgid "A first panel to introduce the content."
+msgstr ""
+
+#: includes/class-mts-design.php:395
+msgid "A first topic"
+msgstr ""
+
+#: includes/class-mts-design.php:395
+msgid "A second topic"
+msgstr ""
+
+#: includes/class-mts-design.php:395
+msgid "Click the heading to reveal the content."
+msgstr ""
+
+#: includes/class-mts-editor-options.php:7
+msgid "Show default WordPress colors"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:7
+#: includes/class-mts-editor-options.php:8
+#: includes/class-mts-editor-options.php:9
+#: assets/app.js:473
+msgid "WordPress palettes"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:8
+msgid "Show default WordPress gradients"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:9
+msgid "Show default WordPress duotones"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:10
+#: includes/class-mts-editor-options.php:11
+#: includes/class-mts-editor-options.php:12
+#: includes/class-mts-editor-options.php:13
+#: includes/class-mts-editor-options.php:14
+#: includes/class-mts-editor-options.php:15
+#: includes/class-mts-editor-options.php:16
+#: includes/class-mts-editor-options.php:17
+#: includes/class-mts-editor-options.php:18
+#: includes/class-mts-editor-options.php:19
+#: assets/app.js:473
+msgid "Editor tools"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:10
+msgid "Lets full-width blocks extend beyond the site’s side padding."
+msgstr ""
+
+#: includes/class-mts-editor-options.php:11
+msgid "Extended appearance tools"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:11
+msgid "Enables additional tools where supported by blocks. Explicitly enabled controls elsewhere remain available when this is off."
+msgstr ""
+
+#: includes/class-mts-editor-options.php:12
+msgid "Allow custom colors"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:13
+msgid "Allow custom gradients"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:13
+#: includes/class-mts-editor-options.php:14
+msgid "Enables creation in Gutenberg. Studio adds no presets."
+msgstr ""
+
+#: includes/class-mts-editor-options.php:14
+msgid "Allow custom duotones"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:15
+msgid "Custom text sizes"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:16
+msgid "Custom spacing"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:17
+msgid "Margin controls"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:18
+msgid "Padding controls"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:19
+msgid "Block gap control"
+msgstr ""
+
+#: includes/class-mts-editor-options.php:26
+msgid "Invalid WordPress options."
+msgstr ""
+
+#: includes/class-mts-editor-options.php:27
+msgid "A WordPress option must be enabled or disabled."
+msgstr ""
+
+#: includes/class-mts-effects.php:7
+#: assets/effects-ui.js:10
+msgid "Natural"
+msgstr ""
+
+#: includes/class-mts-effects.php:8
+#: assets/effects-ui.js:11
+msgid "Deep"
+msgstr ""
+
+#: includes/class-mts-effects.php:9
+#: assets/effects-ui.js:12
+msgid "Crisp"
+msgstr ""
+
+#: includes/class-mts-effects.php:12
+#: assets/effects-ui.js:14
+msgid "Bold contrast"
+msgstr ""
+
+#: includes/class-mts-effects.php:37
+msgid "Invalid CSS or effects. Check the CSS declarations, sides, and shadows."
+msgstr ""
+
+#: includes/class-mts-elements.php:23
+msgid "Invalid image, table, or focus property."
+msgstr ""
+
+#: includes/class-mts-elements.php:70
+#: assets/design-ui.js:197
+#: assets/design-ui.js:198
+msgid "Demo image"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+msgid "Use"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+#: assets/app.js:449
+msgid "Rhythm"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+msgid "Scale"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+msgid "Develop an idea"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+#: assets/app.js:447
+msgid "Grid"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+msgid "Describe the media"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+#: includes/class-mts-project.php:246
+#: includes/class-mts-project.php:321
+#: assets/layout-ui.js:16
+#: assets/rhythm.js:25
+msgid "Small"
+msgstr ""
+
+#: includes/class-mts-elements.php:71
+msgid "A table for comparing styles."
+msgstr ""
+
+#: includes/class-mts-exporter.php:19
+msgid "No posts to display."
+msgstr ""
+
+#: includes/class-mts-exporter.php:22
+#: includes/class-mts-images.php:84
+#: includes/class-mts-images.php:92
+msgid "Project images"
+msgstr ""
+
+#: includes/class-mts-exporter.php:23
+msgid "Theme assets"
+msgstr ""
+
+#: includes/class-mts-exporter.php:38
+msgid "Install this ZIP under Appearance > Themes > Add New."
+msgstr ""
+
+#: includes/class-mts-exporter.php:39
+msgid "Typography, the palette, and styles are defined in theme.json. Additional CSS is available in theme.json under styles.css and in the Site Editor under Styles > Additional CSS. The theme works independently."
+msgstr ""
+
+#: includes/class-mts-exporter.php:40
+msgid "Optical H1 alignment is a Studio grid feature. The exported theme uses native heading behavior."
+msgstr ""
+
+#: includes/class-mts-exporter.php:41
+msgid "The grid guides and handles belong to Studio. Editable patterns are included in patterns/ and appear in the block inserter. FAQ and tab patterns are hidden if their native blocks are unavailable. CSS transitions and smooth scrolling are included in Additional CSS. Optional JavaScript animations add assets/motion.js, loaded in the footer and respecting reduced motion preferences. No external service is required."
+msgstr ""
+
+#: includes/class-mts-exporter.php:42
+msgid "All exported templates share parts/header.html and parts/footer.html. Edit them under Appearance > Editor > Patterns > Template Parts. The header logo, title, and navigation, and the footer title and tagline use native blocks. Navigation initially shows the page list, which you can replace with a custom menu."
+msgstr ""
+
+#: includes/class-mts-exporter.php:43
+msgid "The Typography template contains the sample board and any examples you added. Gutenberg uses the list variants registered by the theme. Native tabs require WordPress 7.1 and accordions require WordPress 6.9."
+msgstr ""
+
+#: includes/class-mts-exporter.php:44
+msgid "System fonts remain local to the visitor’s device. Files for the fonts in use are included in assets/fonts and declared in theme.json. Studio’s bundled fonts keep their SIL OFL licenses under assets/fonts/<family>/OFL.txt."
+msgstr ""
+
+#: includes/class-mts-exporter.php:45
+msgid "Content width, wide width, site padding, and gutters are defined in theme.json. Wide width can scale fluidly within a maximum."
+msgstr ""
+
+#: includes/class-mts-exporter.php:46
+msgid "Only media used by project styles is included in assets/images, such as backgrounds, decorative images, bullets, and separators. The Image and Text pattern and Typography template include an empty Image block for you to fill in Gutenberg. The explicitly selected theme thumbnail is included as screenshot.png or screenshot.jpg. Style media paths remain relative to the theme. The theme registers custom block styles in Gutenberg."
+msgstr ""
+
+#: includes/class-mts-exporter.php:47
+msgid "If Force fluid typography in WordPress is enabled, inc/fluid-typography.php scales px and rem sizes in blocks and presets. assets/editor-fluid-typography.js provides the equivalent preview in Gutenberg. The entered value remains the reference. Percentages and bounds are stored under settings.custom.studioFluidTypography in theme.json. Existing CSS formulas are preserved. No additional visitor-side JavaScript is needed."
+msgstr ""
+
+#: includes/class-mts-exporter.php:48
+msgid "Site Editor customizations can override theme styles. If the site already has Additional CSS, save and merge it with the new defaults. WordPress gives user CSS precedence."
+msgstr ""
+
+#: includes/class-mts-exporter.php:56
+msgid "Vertical rhythm"
+msgstr ""
+
+#: includes/class-mts-exporter.php:57
+#: assets/app.js:97
+msgid "Components"
+msgstr ""
+
+#: includes/class-mts-exporter.php:58
+msgid "Fields, states, and native additions"
+msgstr ""
+
+#: includes/class-mts-exporter.php:136
+msgid "Enable the PHP zip extension on this host."
+msgstr ""
+
+#: includes/class-mts-exporter.php:141
+msgid "Unable to create a temporary file."
+msgstr ""
+
+#: includes/class-mts-exporter.php:145
+msgid "Unable to create the ZIP."
+msgstr ""
+
+#: includes/class-mts-exporter.php:152
+msgid "Unable to add files to the ZIP."
+msgstr ""
+
+#: includes/class-mts-exporter.php:155
+msgid "Unable to finalize the ZIP."
+msgstr ""
+
+#: includes/class-mts-fonts.php:77
+msgid "Unable to install the family in the WordPress Font Library."
+msgstr ""
+
+#: includes/class-mts-fonts.php:98
+msgid "Unable to install font files in WordPress."
+msgstr ""
+
+#: includes/class-mts-fonts.php:167
+msgid "Use no more than 12 distinct font families per project."
+msgstr ""
+
+#: includes/class-mts-fonts.php:172
+msgid "A font in use was deleted from WordPress. Reinstall it or choose another family."
+msgstr ""
+
+#: includes/class-mts-fonts.php:174
+msgid "A family can include up to 24 variants."
+msgstr ""
+
+#: includes/class-mts-fonts.php:179
+msgid "Font file unavailable: "
+msgstr ""
+
+#: includes/class-mts-fonts.php:179
+msgid ". Check that it is in the local WordPress Font Library."
+msgstr ""
+
+#: includes/class-mts-fonts.php:181
+msgid "Fonts are limited to 8 MB per project."
+msgstr ""
+
+#: includes/class-mts-fonts.php:182
+msgid "A font"
+msgstr ""
+
+#: includes/class-mts-fonts.php:184
+msgid "Unable to read the font: "
+msgstr ""
+
+#: includes/class-mts-forms.php:83
+msgid "Your name"
+msgstr ""
+
+#: includes/class-mts-forms.php:83
+msgid "The name we should use when we reply."
+msgstr ""
+
+#: includes/class-mts-forms.php:84
+msgid "you@example.com"
+msgstr ""
+
+#: includes/class-mts-forms.php:85
+msgid "Subject"
+msgstr ""
+
+#: includes/class-mts-forms.php:85
+msgid "A question"
+msgstr ""
+
+#: includes/class-mts-forms.php:85
+msgid "A project"
+msgstr ""
+
+#: includes/class-mts-forms.php:86
+#: includes/contexts/atelier.php:83
+msgid "Your message"
+msgstr ""
+
+#: includes/class-mts-forms.php:87
+msgid "Please contact me."
+msgstr ""
+
+#: includes/class-mts-forms.php:87
+msgid "By email"
+msgstr ""
+
+#: includes/class-mts-forms.php:87
+msgid "By phone"
+msgstr ""
+
+#: includes/class-mts-global-styles.php:8
+msgid "Invalid global styles."
+msgstr ""
+
+#: includes/class-mts-global-styles.php:10
+msgid "Invalid global color: "
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:7
+msgid "Regular"
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:7
+msgid "An even progression from H1 to H6. Each level occupies one step on the scale."
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:8
+msgid "Editorial"
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:8
+msgid "A large H1, with H2 and H3 close to the body size. H4 through H6 use the base size."
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:9
+msgid "High contrast"
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:9
+msgid "Large H1 and H2 headings, then subheadings closer to the body size. Suited to spacious interfaces."
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:10
+msgid "Compact"
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:10
+msgid "Subtle headings: H1, H2, and H3 occupy the first three steps. H4 through H6 use the base size."
+msgstr ""
+
+#: includes/class-mts-hierarchy.php:17
+#: includes/class-mts-project.php:75
+msgid "Invalid hierarchy."
+msgstr ""
+
+#: includes/class-mts-images.php:6
+msgid "Invalid image or dimensions."
+msgstr ""
+
+#: includes/class-mts-images.php:39
+msgid "An image in use is unavailable locally. Replace it in its style."
+msgstr ""
+
+#: includes/class-mts-images.php:42
+msgid "Choose an image from the WordPress Media Library."
+msgstr ""
+
+#: includes/class-mts-images.php:45
+msgid "Image file extension not allowed in exports."
+msgstr ""
+
+#: includes/class-mts-images.php:47
+#: assets/image-ui.js:19
+msgid "Image too large. The limit is 8 MB, or 1 MB for SVG."
+msgstr ""
+
+#: includes/class-mts-images.php:52
+msgid "The theme image is unavailable. Replace or remove it under Theme information."
+msgstr ""
+
+#: includes/class-mts-images.php:54
+msgid "Choose a PNG or JPG image for the theme."
+msgstr ""
+
+#: includes/class-mts-images.php:55
+#: assets/projects-ui.js:39
+#: assets/projects-ui.js:77
+msgid "Theme image"
+msgstr ""
+
+#: includes/class-mts-images.php:73
+msgid "Image preview is too large. Choose an image up to 3 MB and 4 megapixels, or generate its WordPress thumbnails."
+msgstr ""
+
+#: includes/class-mts-images.php:77
+msgid "Use no more than 32 distinct images per project."
+msgstr ""
+
+#: includes/class-mts-images.php:81
+msgid "An image"
+msgstr ""
+
+#: includes/class-mts-images.php:91
+msgid "Preset image"
+msgstr ""
+
+#: includes/class-mts-installer.php:8
+#: includes/class-mts-installer.php:9
+msgid "This request expired. Start the installation again."
+msgstr ""
+
+#: includes/class-mts-installer.php:12
+msgid "The theme directory is unavailable."
+msgstr ""
+
+#: includes/class-mts-installer.php:13
+msgid "Invalid theme identifier."
+msgstr ""
+
+#: includes/class-mts-installer.php:15
+msgid "Studio cannot replace a symlinked theme."
+msgstr ""
+
+#: includes/class-mts-installer.php:18
+msgid "The destination directory cannot be replaced."
+msgstr ""
+
+#: includes/class-mts-installer.php:19
+msgid "This folder does not contain a valid theme. Choose another theme name."
+msgstr ""
+
+#: includes/class-mts-installer.php:22
+msgid "This theme contains symbolic links. Use the WordPress theme manager."
+msgstr ""
+
+#: includes/class-mts-installer.php:22
+msgid "This theme is too large to replace from Studio."
+msgstr ""
+
+#: includes/class-mts-installer.php:23
+msgid "Some theme files could not be read."
+msgstr ""
+
+#: includes/class-mts-installer.php:23
+msgid "Unable to verify the theme files."
+msgstr ""
+
+#: includes/class-mts-installer.php:25
+msgid "Unable to verify the theme directory."
+msgstr ""
+
+#: includes/class-mts-installer.php:32
+msgid "This host requires FTP or SSH credentials. Export the ZIP and install it under Appearance → Themes."
+msgstr ""
+
+#: includes/class-mts-installer.php:33
+msgid "WordPress cannot write to the themes directory. Use ZIP export."
+msgstr ""
+
+#: includes/class-mts-installer.php:42
+msgid "Your account cannot install themes on this site."
+msgstr ""
+
+#: includes/class-mts-installer.php:43
+msgid "Invalid installation request."
+msgstr ""
+
+#: includes/class-mts-installer.php:45
+msgid "Invalid operation."
+msgstr ""
+
+#: includes/class-mts-installer.php:48
+msgid "Your account cannot replace an existing theme."
+msgstr ""
+
+#: includes/class-mts-installer.php:55
+msgid "The project or theme changed. Restart installation to verify the destination."
+msgstr ""
+
+#: includes/class-mts-installer.php:56
+msgid "Confirm that you want to replace this theme."
+msgstr ""
+
+#: includes/class-mts-installer.php:58
+msgid "This theme is already being installed. Try again in a moment."
+msgstr ""
+
+#: includes/class-mts-installer.php:62
+msgid "The theme changed. Restart installation."
+msgstr ""
+
+#: includes/class-mts-installer.php:70
+msgid "The WordPress installer was interrupted."
+msgstr ""
+
+#: includes/class-mts-installer.php:74
+msgid "Installation stopped. Automatic recovery failed. WordPress has kept a temporary backup for recovery."
+msgstr ""
+
+#: includes/class-mts-installer.php:77
+msgid "Installation failed. "
+msgstr ""
+
+#: includes/class-mts-installer.php:77
+msgid "Check WordPress write permissions."
+msgstr ""
+
+#: includes/class-mts-installer.php:91
+msgid "Your account cannot activate themes."
+msgstr ""
+
+#: includes/class-mts-installer.php:94
+msgid "The theme changed after installation. Check it under Appearance → Themes."
+msgstr ""
+
+#: includes/class-mts-installer.php:95
+msgid "Enable this theme in Network Admin before activating it."
+msgstr ""
+
+#: includes/class-mts-layout.php:32
+msgid "Invalid dimensions. Content width ≤ minimum wide width ≤ maximum wide width, in grid units."
+msgstr ""
+
+#: includes/class-mts-limits.php:19
+msgid " exceeds the limit of "
+msgstr ""
+
+#: includes/class-mts-limits.php:19
+msgid " MB."
+msgstr ""
+
+#: includes/class-mts-limits.php:21
+msgid "Unable to read "
+msgstr ""
+
+#: includes/class-mts-limits.php:22
+msgid " exceeds the allowed limit."
+msgstr ""
+
+#: includes/class-mts-limits.php:24
+msgid " MB limit exceeded."
+msgstr ""
+
+#: includes/class-mts-motion.php:8
+msgid "Invalid animation options."
+msgstr ""
+
+#: includes/class-mts-motion.php:9
+msgid "Animation settings must be enabled or disabled."
+msgstr ""
+
+#: includes/class-mts-navigation.php:79
+msgid "Home"
+msgstr ""
+
+#: includes/class-mts-navigation.php:79
+#: includes/class-mts-patterns.php:30
+#: includes/contexts/editorial.php:85
+#: includes/contexts/standard.php:85
+msgid "Our approach"
+msgstr ""
+
+#: includes/class-mts-navigation.php:79
+msgid "Our projects"
+msgstr ""
+
+#: includes/class-mts-navigation.php:81
+msgid "Sample pagination"
+msgstr ""
+
+#: includes/class-mts-navigation.php:81
+msgid "← Previous"
+msgstr ""
+
+#: includes/class-mts-navigation.php:81
+msgid "Next →"
+msgstr ""
+
+#: includes/class-mts-parameter-schema.php:49
+msgid "Unknown target: "
+msgstr ""
+
+#: includes/class-mts-parameter-schema.php:50
+msgid "Unknown setting: "
+msgstr ""
+
+#: includes/class-mts-patterns.php:14
+msgid "Editable block pattern using the theme styles."
+msgstr ""
+
+#: includes/class-mts-patterns.php:19
+msgid "Introduction with a call to action"
+msgstr ""
+
+#: includes/class-mts-patterns.php:19
+#: includes/contexts/standard.php:72
+msgid "Let’s talk about your project"
+msgstr ""
+
+#: includes/class-mts-patterns.php:20
+msgid "Design"
+msgstr ""
+
+#: includes/class-mts-patterns.php:20
+#: includes/class-mts-patterns.php:25
+msgid "Support"
+msgstr ""
+
+#: includes/class-mts-patterns.php:20
+msgid "Introduce your service, its benefits, and why it matters to your visitors."
+msgstr ""
+
+#: includes/class-mts-patterns.php:20
+msgid "Learn more"
+msgstr ""
+
+#: includes/class-mts-patterns.php:21
+msgid "Three services"
+msgstr ""
+
+#: includes/class-mts-patterns.php:21
+msgid "Tailored solutions"
+msgstr ""
+
+#: includes/class-mts-patterns.php:22
+msgid "Call to action"
+msgstr ""
+
+#: includes/class-mts-patterns.php:22
+msgid "Ready to work together?"
+msgstr ""
+
+#: includes/class-mts-patterns.php:22
+msgid "Explain the next step and invite visitors to get in touch."
+msgstr ""
+
+#: includes/class-mts-patterns.php:22
+#: includes/contexts/standard.php:86
+msgid "Contact us"
+msgstr ""
+
+#: includes/class-mts-patterns.php:23
+msgid "A clear approach, attentive support, and a result that reflects who we are."
+msgstr ""
+
+#: includes/class-mts-patterns.php:23
+msgid "First Last — Organization"
+msgstr ""
+
+#: includes/class-mts-patterns.php:24
+msgid "Testimonial"
+msgstr ""
+
+#: includes/class-mts-patterns.php:24
+msgid "Trusted by"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+#: includes/contexts/standard.php:55
+msgid "Plan"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "Content"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "Price"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "Essential"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "Core services"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "On request"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "Personalized support"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+#: assets/adaptation.js:69
+#: assets/app.js:495
+#: assets/effects-ui.js:71
+#: assets/inspector-ui.js:113
+msgid "Custom"
+msgstr ""
+
+#: includes/class-mts-patterns.php:25
+msgid "A solution tailored to your project"
+msgstr ""
+
+#: includes/class-mts-patterns.php:26
+msgid "Pricing table"
+msgstr ""
+
+#: includes/class-mts-patterns.php:26
+msgid "Choose your service"
+msgstr ""
+
+#: includes/class-mts-patterns.php:26
+msgid "Compare the plans, then adapt the services and prices to your business."
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Contact information"
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Let’s discuss your project"
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+#: includes/contexts/atelier.php:86
+msgid "Write to us"
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Replace these details with your own."
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Meet us"
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Your address, your city"
+msgstr ""
+
+#: includes/class-mts-patterns.php:27
+msgid "Monday to Friday, by appointment."
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "What does a project involve?"
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "We discuss your needs, then agree on the steps and schedule."
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "How long does it take?"
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "Timing depends on the project scope. We agree on a schedule before starting."
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "How do I request a quote?"
+msgstr ""
+
+#: includes/class-mts-patterns.php:28
+msgid "Tell us what you need and we will suggest a service that fits."
+msgstr ""
+
+#: includes/class-mts-patterns.php:29
+msgid "Frequently asked questions"
+msgstr ""
+
+#: includes/class-mts-patterns.php:30
+msgid "The steps"
+msgstr ""
+
+#: includes/class-mts-patterns.php:30
+msgid "We prefer simple communication and lasting choices."
+msgstr ""
+
+#: includes/class-mts-patterns.php:30
+msgid "We listen to your needs, design a solution, and support you as you put it in place."
+msgstr ""
+
+#: includes/class-mts-patterns.php:30
+msgid "Tabbed presentation"
+msgstr ""
+
+#: includes/class-mts-patterns.php:30
+msgid "Explore our services"
+msgstr ""
+
+#: includes/class-mts-patterns.php:32
+msgid "Image and text"
+msgstr ""
+
+#: includes/class-mts-plugin.php:34
+msgid "Loading Theme Studio…"
+msgstr ""
+
+#: includes/class-mts-plugin.php:34
+msgid "JavaScript is required to use this editor."
+msgstr ""
+
+#: includes/class-mts-plugin.php:117
+#: includes/class-mts-plugin.php:120
+msgid "Invalid request."
+msgstr ""
+
+#: includes/class-mts-plugin.php:161
+msgid "Typography preview"
+msgstr ""
+
+#: includes/class-mts-plugin.php:169
+msgid "Preview is too large. Use fewer media files or fonts."
+msgstr ""
+
+#: includes/class-mts-plugin.php:174
+msgid "Access denied."
+msgstr ""
+
+#: includes/class-mts-plugin.php:178
+msgid "Project too large."
+msgstr ""
+
+#: includes/class-mts-project.php:8
+msgid "Georgia / Classic serif"
+msgstr ""
+
+#: includes/class-mts-project.php:10
+msgid "System (system-ui)"
+msgstr ""
+
+#: includes/class-mts-project.php:11
+msgid "Sans serif"
+msgstr ""
+
+#: includes/class-mts-project.php:19
+msgid "Block theme created with Minimal Theme Studio."
+msgstr ""
+
+#: includes/class-mts-project.php:20
+msgid "Invalid theme information."
+msgstr ""
+
+#: includes/class-mts-project.php:22
+msgid "Invalid theme image."
+msgstr ""
+
+#: includes/class-mts-project.php:26
+msgid "Invalid or overly long value: "
+msgstr ""
+
+#: includes/class-mts-project.php:29
+msgid "Enter a complete URL starting with https:// or http://."
+msgstr ""
+
+#: includes/class-mts-project.php:38
+msgid "My minimal theme"
+msgstr ""
+
+#: includes/class-mts-project.php:59
+msgid "Incomplete project."
+msgstr ""
+
+#: includes/class-mts-project.php:61
+#: assets/app.js:175
+msgid "Project too large. The limit is 1 MB."
+msgstr ""
+
+#: includes/class-mts-project.php:63
+#: includes/class-mts-project.php:70
+msgid "Custom CSS is limited to 64 KB per project."
+msgstr ""
+
+#: includes/class-mts-project.php:66
+msgid "Enter a theme name of up to 160 bytes."
+msgstr ""
+
+#: includes/class-mts-project.php:69
+msgid "Style migration is too large."
+msgstr ""
+
+#: includes/class-mts-project.php:88
+msgid "Invalid rhythm mode."
+msgstr ""
+
+#: includes/class-mts-project.php:92
+msgid "Base size: 8 to 48 px. Ratio: 1.01 to 1.6."
+msgstr ""
+
+#: includes/class-mts-project.php:109
+msgid "Grid base must be between 4 and 32 px."
+msgstr ""
+
+#: includes/class-mts-project.php:114
+msgid "Invalid spacing."
+msgstr ""
+
+#: includes/class-mts-project.php:117
+msgid "Invalid spacing relationships."
+msgstr ""
+
+#: includes/class-mts-project.php:121
+msgid "Each relational gap must be between 0 and 32 units."
+msgstr ""
+
+#: includes/class-mts-project.php:127
+msgid "Invalid spacing by heading."
+msgstr ""
+
+#: includes/class-mts-project.php:129
+msgid "Missing heading level."
+msgstr ""
+
+#: includes/class-mts-project.php:131
+msgid "Incomplete heading spacing."
+msgstr ""
+
+#: includes/class-mts-project.php:133
+msgid "Heading spacing must be between 0 and 32 units."
+msgstr ""
+
+#: includes/class-mts-project.php:140
+msgid "Invalid suggestion reference."
+msgstr ""
+
+#: includes/class-mts-project.php:148
+msgid "Invalid default font."
+msgstr ""
+
+#: includes/class-mts-project.php:152
+msgid "Invalid heading font."
+msgstr ""
+
+#: includes/class-mts-project.php:159
+msgid "Invalid typography for "
+msgstr ""
+
+#: includes/class-mts-project.php:166
+msgid "Heading rank must be an integer from 0 to 8. Body text stays at rank 0."
+msgstr ""
+
+#: includes/class-mts-project.php:170
+#: assets/app.js:442
+msgid "Size out of range for "
+msgstr ""
+
+#: includes/class-mts-project.php:170
+msgid " : 8 to 192 px. Reduce the base size, ratio, or rank. Line height: 0.8 to 3."
+msgstr ""
+
+#: includes/class-mts-project.php:176
+msgid "Space after an element must be between 0 and 32 units."
+msgstr ""
+
+#: includes/class-mts-project.php:180
+msgid "Invalid spacing exception."
+msgstr ""
+
+#: includes/class-mts-project.php:248
+#: includes/class-mts-project.php:323
+#: assets/layout-ui.js:16
+#: assets/rhythm.js:25
+msgid "Large"
+msgstr ""
+
+#: includes/class-mts-project.php:249
+#: includes/class-mts-project.php:324
+#: assets/layout-ui.js:16
+#: assets/rhythm.js:25
+msgid "Extra large"
+msgstr ""
+
+#: includes/class-mts-project.php:250
+#: assets/rhythm.js:25
+msgid "Huge"
+msgstr ""
+
+#: includes/class-mts-project.php:307
+msgid "Footer"
+msgstr ""
+
+#: includes/class-mts-project.php:308
+#: assets/adaptation.js:44
+#: assets/app.js:97
+#: assets/app.js:463
+#: assets/design-ui.js:254
+msgid "Typography"
+msgstr ""
+
+#: includes/class-mts-project.php:320
+#: assets/layout-ui.js:16
+msgid "Extra small"
+msgstr ""
+
+#: includes/class-mts-project.php:322
+#: assets/layout-ui.js:16
+msgid "Medium"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "A garden of ideas"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "Simple, legible forms"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "A hierarchy with room to breathe"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "Care in the details"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "A natural rhythm"
+msgstr ""
+
+#: includes/class-mts-project.php:340
+msgid "Small details matter"
+msgstr ""
+
+#: includes/class-mts-project.php:345
+msgid "A page starts with words. Typography gives them a voice. Choose a family, adjust the proportions, and observe the reading rhythm."
+msgstr ""
+
+#: includes/class-mts-project.php:348
+msgid "Two paragraphs in the same group stay close. A new heading signals a change and needs more space."
+msgstr ""
+
+#: includes/class-mts-project.php:349
+msgid "The subheading and this paragraph form a group. Keeping them close makes the content structure easier to read."
+msgstr ""
+
+#: includes/class-mts-project.php:350
+msgid "Body text supports the headings and gives them room. Comfortable line spacing and a legible size make each page easier to read."
+msgstr ""
+
+#: includes/class-mts-projects.php:58
+#: includes/class-mts-projects.php:60
+msgid "Project not found."
+msgstr ""
+
+#: includes/class-mts-projects.php:72
+msgid "A change is already in progress. Try again in a moment."
+msgstr ""
+
+#: includes/class-mts-projects.php:78
+msgid "Enter a theme name."
+msgstr ""
+
+#: includes/class-mts-projects.php:80
+msgid "Limit of 50 projects per account and site. Delete a project before creating or duplicating another."
+msgstr ""
+
+#: includes/class-mts-projects.php:84
+#: assets/projects-ui.js:13
+msgid "Unable to save."
+msgstr ""
+
+#: includes/class-mts-projects.php:90
+msgid "This project changed in another window. Return to the list and reopen it before continuing."
+msgstr ""
+
+#: includes/class-mts-projects.php:94
+msgid "Unable to save. The project may have changed in another window."
+msgstr ""
+
+#: includes/class-mts-projects.php:109
+msgid "This project has changed. Refresh the list before editing it."
+msgstr ""
+
+#: includes/class-mts-projects.php:113
+msgid "Unable to save. The project may have changed."
+msgstr ""
+
+#: includes/class-mts-projects.php:117
+msgid "Confirm that you want to delete the project."
+msgstr ""
+
+#: includes/class-mts-projects.php:118
+msgid "This project has changed. Refresh the list before deleting it."
+msgstr ""
+
+#: includes/class-mts-projects.php:119
+msgid "The project changed while it was being deleted. Refresh the list."
+msgstr ""
+
+#: includes/class-mts-settings.php:10
+msgid "Invalid AI settings."
+msgstr ""
+
+#: includes/class-mts-settings.php:11
+msgid "Provider unavailable."
+msgstr ""
+
+#: includes/class-mts-settings.php:14
+msgid "Minimal Theme Studio — Settings"
+msgstr ""
+
+#: includes/class-mts-specimens.php:7
+msgid "Hierarchy"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "Reading"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "When words give meaning"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "Read easily on every screen"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "Ideas to share"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "A closer look at the details"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "Notes & references"
+msgstr ""
+
+#: includes/class-mts-specimens.php:8
+msgid "Explore further"
+msgstr ""
+
+#: includes/class-mts-specimens.php:9
+msgid "Typography often goes unnoticed at first. Yet it guides every sentence, sets the tone, marks out ideas, and helps readers move from line to line. Text needs to stay readable on a phone as well as on a wide screen."
+msgstr ""
+
+#: includes/class-mts-specimens.php:10
+msgid "A short sentence offers a pause. A second paragraph shows whether the space between blocks feels natural and keeps the reader moving."
+msgstr ""
+
+#: includes/class-mts-specimens.php:11
+msgid "Letterforms, size, and line height work together. At the same size, one family can look compact while another feels generous. Look at line breaks, accents, and descenders "
+msgstr ""
+
+#: includes/class-mts-specimens.php:14
+msgid "Characters & numbers"
+msgstr ""
+
+#: includes/class-mts-specimens.php:14
+msgid "Echoes & ideas"
+msgstr ""
+
+#: includes/class-mts-specimens.php:16
+msgid "À Â Ä Ç É È Ê Ë Î Ï Ô Ö Ù Û Ü Ÿ Œ Æ · à â ä ç é è ê ë î ï ô ö ù û ü ÿ œ æ. On a summer afternoon in the shade of the wisteria, a few ideas begin to take shape."
+msgstr ""
+
+#: includes/class-mts-specimens.php:18
+msgid "Punctuation: “Hello!” ‘Hello?’ (parentheses) [brackets] — dash… / @ # & * ; : · "
+msgstr ""
+
+#: includes/class-mts-specimens.php:18
+msgid "Bold text"
+msgstr ""
+
+#: includes/class-mts-specimens.php:18
+msgid "Italic text"
+msgstr ""
+
+#: includes/class-mts-specimens.php:18
+msgid " · ffi fl fi: affinity, flower, fluidity."
+msgstr ""
+
+#: includes/class-mts-styles.php:57
+msgid "Invalid block styles or text selection."
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:22
+msgid "this style already exists; edit studio.elements."
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:22
+msgid " without recreating it"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:29
+msgid "the grid already has 40 text examples"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:34
+msgid "the grid already has 40 components"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:39
+msgid "style limit reached or invalid definition"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:73
+msgid "a WordPress reference or a supported CSS value"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:75
+msgid "reference of type "
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:81
+msgid "existing project reference"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:86
+msgid "an available family, preferably var:preset|font-family|slug"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:89
+msgid "supported WordPress preset reference"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:94
+msgid "unitless number (multiplier for lineHeight)"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:96
+msgid ", or spacing preset"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:120
+msgid "a value within the side limits, in grid units"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:125
+msgid "theme and studio must be objects"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:126
+msgid "fragment limited to settings, styles, and version"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:127
+msgid "schemas.wp.org reference only, without downloading"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:130
+msgid "grid/rhythm settings or elements only"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:136
+msgid "an available font ID; inherit is allowed only for headingFont"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:141
+msgid "recommended or custom; use studio.adaptation for fluid behavior"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:148
+#: includes/class-mts-theme-patch.php:150
+msgid "settings object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:150
+msgid "unsupported setting; only color.palette and layout.contentSize/wideSize can be edited here. For fonts, use studio.defaultFont/headingFont or styles.typography.fontFamily"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:152
+msgid "dimensions object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:152
+msgid "contentSize and wideSize only; other dimensions belong in studio.layout"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:153
+msgid "a length that is a whole multiple of the grid unit"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:156
+msgid "palette object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:156
+msgid "palette only; native WordPress options are not color values"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:159
+msgid "unique slug, name, and color"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:161
+msgid "a new color requires a name"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:164
+msgid "styles object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:169
+#: includes/class-mts-theme-patch.php:212
+msgid "property object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:171
+msgid "background supported; use an existing studio.siteBackground.imageId for images"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:180
+msgid "explicit value for a global setting"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:184
+msgid "elements and blocks must be objects"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:187
+msgid "targets object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:189
+msgid "existing style or style declared in studio.createStyles, with named states; create the style before editing it"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:190
+msgid "states: "
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:202
+msgid "style object"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:205
+msgid "compatible state, without nesting"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:211
+msgid "supported property group"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:213
+msgid "properties: "
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:232
+msgid "supported property: "
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:234
+msgid " after converting to "
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:237
+msgid "explicit multiplier for body text"
+msgstr ""
+
+#: includes/class-mts-theme-patch.php:317
+msgid "Proposal description"
+msgstr ""
+
+#: includes/contexts/atelier.php:5
+msgid "Rivage Studio"
+msgstr ""
+
+#: includes/contexts/atelier.php:6
+#: includes/contexts/atelier.php:76
+msgid "Objects for ordinary days"
+msgstr ""
+
+#: includes/contexts/atelier.php:7
+msgid "At Rivage Studio, clay becomes bowls, vases, and pieces for everyday life. Each object is made by hand for the rituals of daily use."
+msgstr ""
+
+#: includes/contexts/atelier.php:8
+#: includes/contexts/atelier.php:77
+msgid "Starting with the material"
+msgstr ""
+
+#: includes/contexts/atelier.php:10
+msgid "Each piece begins with a simple form. Turning, drying, and firing gradually give it balance, texture, and color."
+msgstr ""
+
+#: includes/contexts/atelier.php:11
+msgid "We work in small batches. The subtle differences between pieces tell the story of how each one was made."
+msgstr ""
+
+#: includes/contexts/atelier.php:13
+#: includes/contexts/atelier.php:78
+msgid "Between hand and material"
+msgstr ""
+
+#: includes/contexts/atelier.php:15
+msgid "A deep glaze, a soft edge, a surface that catches the light. Ceramics are discovered as much by touch as by sight."
+msgstr ""
+
+#: includes/contexts/atelier.php:16
+msgid "Our collections bring together mineral tones and greens inspired by coastal landscapes."
+msgstr ""
+
+#: includes/contexts/atelier.php:18
+msgid "Light stoneware and deep teal glazes on the studio table."
+msgstr ""
+
+#: includes/contexts/atelier.php:19
+msgid "Ceramic bowls and a teal vase on a light wood workbench in a bright studio."
+msgstr ""
+
+#: includes/contexts/atelier.php:20
+msgid "Take a moment to "
+msgstr ""
+
+#: includes/contexts/atelier.php:21
+msgid "browse the collections"
+msgstr ""
+
+#: includes/contexts/atelier.php:22
+msgid " and discover this season’s forms and glazes."
+msgstr ""
+
+#: includes/contexts/atelier.php:23
+msgid "Enter the studio →"
+msgstr ""
+
+#: includes/contexts/atelier.php:25
+msgid "Pieces shaped and glazed by hand"
+msgstr ""
+
+#: includes/contexts/atelier.php:26
+msgid "Small batches and lasting forms"
+msgstr ""
+
+#: includes/contexts/atelier.php:27
+msgid "Workshops for discovering clay"
+msgstr ""
+
+#: includes/contexts/atelier.php:29
+msgid "We look for objects that draw us in and that we keep because we use them."
+msgstr ""
+
+#: includes/contexts/atelier.php:30
+msgid "From the Rivage Studio notebook"
+msgstr ""
+
+#: includes/contexts/atelier.php:33
+msgid "Everyday pieces"
+msgstr ""
+
+#: includes/contexts/atelier.php:34
+msgid "Bowls, cups, and small plates designed to be used every day."
+msgstr ""
+
+#: includes/contexts/atelier.php:35
+msgid "View collections"
+msgstr ""
+
+#: includes/contexts/atelier.php:38
+msgid "One-of-a-kind pieces"
+msgstr ""
+
+#: includes/contexts/atelier.php:39
+msgid "Vases and free forms that give glaze and clay room to speak."
+msgstr ""
+
+#: includes/contexts/atelier.php:40
+msgid "Explore the pieces"
+msgstr ""
+
+#: includes/contexts/atelier.php:43
+msgid "Hands in clay"
+msgstr ""
+
+#: includes/contexts/atelier.php:44
+msgid "A first encounter with shaping, turning, and the work of the studio."
+msgstr ""
+
+#: includes/contexts/atelier.php:45
+msgid "View workshops"
+msgstr ""
+
+#: includes/contexts/atelier.php:49
+#: includes/contexts/standard.php:49
+msgid "Stage"
+msgstr ""
+
+#: includes/contexts/atelier.php:50
+msgid "Technique"
+msgstr ""
+
+#: includes/contexts/atelier.php:51
+msgid "Intention"
+msgstr ""
+
+#: includes/contexts/atelier.php:55
+msgid "Shape"
+msgstr ""
+
+#: includes/contexts/atelier.php:56
+msgid "Turn or hand-build"
+msgstr ""
+
+#: includes/contexts/atelier.php:57
+msgid "Find the form"
+msgstr ""
+
+#: includes/contexts/atelier.php:60
+msgid "Glaze"
+msgstr ""
+
+#: includes/contexts/atelier.php:61
+msgid "Add color"
+msgstr ""
+
+#: includes/contexts/atelier.php:62
+msgid "Bring out the material"
+msgstr ""
+
+#: includes/contexts/atelier.php:65
+msgid "Fire"
+msgstr ""
+
+#: includes/contexts/atelier.php:66
+msgid "Let heat do its work"
+msgstr ""
+
+#: includes/contexts/atelier.php:67
+msgid "Make the piece durable"
+msgstr ""
+
+#: includes/contexts/atelier.php:70
+msgid "Three stages in making a ceramic piece."
+msgstr ""
+
+#: includes/contexts/atelier.php:71
+msgid "Making things leaves room for time and surprise. That is what makes each piece feel familiar and a little different."
+msgstr ""
+
+#: includes/contexts/atelier.php:72
+msgid "Come visit"
+msgstr ""
+
+#: includes/contexts/atelier.php:73
+msgid "Have a question about a piece, want to try working with clay, or have a project to imagine together?"
+msgstr ""
+
+#: includes/contexts/atelier.php:74
+msgid "Write to the studio"
+msgstr ""
+
+#: includes/contexts/atelier.php:79
+msgid "A sense for detail"
+msgstr ""
+
+#: includes/contexts/atelier.php:80
+msgid "Techniques that last"
+msgstr ""
+
+#: includes/contexts/atelier.php:81
+msgid "One piece, one story"
+msgstr ""
+
+#: includes/contexts/atelier.php:84
+msgid "Collections"
+msgstr ""
+
+#: includes/contexts/atelier.php:85
+msgid "In the studio"
+msgstr ""
+
+#: includes/contexts/atelier.php:88
+msgid "From technique to object"
+msgstr ""
+
+#: includes/contexts/atelier.php:89
+msgid "About the pieces"
+msgstr ""
+
+#: includes/contexts/atelier.php:90
+msgid "What interests you"
+msgstr ""
+
+#: includes/contexts/atelier.php:93
+msgid "Are all the pieces identical?"
+msgstr ""
+
+#: includes/contexts/atelier.php:94
+msgid "Each piece is shaped and glazed by hand. Subtle shades and variations are part of its character."
+msgstr ""
+
+#: includes/contexts/atelier.php:97
+msgid "How do I choose a piece?"
+msgstr ""
+
+#: includes/contexts/atelier.php:98
+msgid "Think about how you will use it, how it feels in your hands, and where it will fit in your home. We can help you choose a form and glaze."
+msgstr ""
+
+#: includes/contexts/atelier.php:101
+msgid "Can I try working with clay?"
+msgstr ""
+
+#: includes/contexts/atelier.php:102
+msgid "The workshops introduce you to the material and hand-building techniques. Write to us to ask about upcoming sessions."
+msgstr ""
+
+#: includes/contexts/atelier.php:105
+#: includes/contexts/classic-premium.php:105
+#: includes/contexts/editorial.php:105
+#: includes/contexts/standard.php:105
+msgid "Demo page: no data is sent."
+msgstr ""
+
+#: includes/contexts/atelier.php:106
+msgid "Rivage Studio · Sample page"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:5
+msgid "Linden House"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:6
+#: includes/contexts/classic-premium.php:76
+msgid "Time to stay a little differently"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:7
+msgid "A country house, a few rooms, and the pleasure of simple things. Every stay at Linden House begins with a moment to breathe."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:8
+#: includes/contexts/classic-premium.php:77
+msgid "A house with a history"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:10
+msgid "Behind the bright facade, weathered wood meets natural fabrics and objects collected over the years. No two things are quite alike, and each has its place."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:11
+msgid "Visitors come to discover the area, read by the window, and linger over a seasonal breakfast."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:13
+#: includes/contexts/classic-premium.php:78
+msgid "The art of taking your time"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:15
+msgid "A book on the desk, light from the garden, and a quiet room. Comfort is in the details."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:16
+msgid "We love places that invite you to slow down and leave you free to spend your days as you wish."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:18
+msgid "A reading corner overlooking the garden."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:19
+msgid "An antique walnut desk, a burgundy book, and a vase by the window in a guest house."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:20
+msgid "Before you arrive, you can "
+msgstr ""
+
+#: includes/contexts/classic-premium.php:21
+msgid "explore our rooms"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:22
+msgid " and choose the one that suits you."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:23
+msgid "Explore the house →"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:25
+msgid "Rooms with individual character"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:26
+msgid "A seasonal breakfast"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:27
+msgid "A garden for sunny days"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:29
+msgid "The best stays leave you remembering a place where you felt welcome."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:30
+msgid "The spirit of Linden House"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:33
+msgid "The rooms"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:34
+msgid "Natural materials and soft light make it easy to unwind."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:35
+msgid "View rooms"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:38
+#: includes/contexts/classic-premium.php:56
+msgid "Breakfast"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:39
+msgid "Seasonal produce, fresh bread, and time to start the day well."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:40
+msgid "Explore breakfast"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:43
+msgid "The surrounding area"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:44
+msgid "Paths, villages, and a few places we can recommend depending on what you enjoy."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:45
+msgid "Plan your stay"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:49
+msgid "Time"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:50
+msgid "At the house"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:51
+msgid "Atmosphere"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:55
+msgid "Morning"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:57
+msgid "Seasonal simplicity"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:60
+msgid "Daytime"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:61
+msgid "Garden and walks"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:62
+msgid "Exploration"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:65
+msgid "Evening"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:66
+msgid "Lounge and library"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:67
+msgid "Quiet and reading"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:70
+msgid "A day at your own pace at Linden House."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:71
+msgid "These are a few ways to spend time at the house. The rest is yours to fill with discoveries or leave unplanned."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:72
+msgid "Let’s talk about your stay"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:73
+msgid "Tell us your plans and dates, and we will reply personally."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:74
+#: includes/contexts/standard.php:74
+msgid "Send my request"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:79
+msgid "Thoughtful touches"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:80
+msgid "In the shade of the linden trees"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:81
+msgid "The pleasure of coming back"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:83
+msgid "Your stay"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:84
+msgid "The house"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:85
+msgid "The spirit of the place"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:86
+msgid "Plan a stay"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:88
+msgid "During your stay"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:89
+msgid "Before your visit"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:90
+msgid "What brings you here"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:93
+msgid "When should I visit?"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:94
+msgid "Each season offers a different way to enjoy the garden and surroundings. Write to us about your dates."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:97
+msgid "Is breakfast available?"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:98
+msgid "Breakfast is part of the Linden House experience, with seasonal produce, fresh bread, and time for yourself."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:101
+msgid "Can I plan a tailored getaway?"
+msgstr ""
+
+#: includes/contexts/classic-premium.php:102
+msgid "Tell us whether you are looking for walks, rest, or something new to discover. We can point you to a few places."
+msgstr ""
+
+#: includes/contexts/classic-premium.php:106
+msgid "Linden House · Sample page"
+msgstr ""
+
+#: includes/contexts/editorial.php:5
+msgid "The Shared Web"
+msgstr ""
+
+#: includes/contexts/editorial.php:6
+#: includes/contexts/editorial.php:76
+msgid "WordPress, an open web"
+msgstr ""
+
+#: includes/contexts/editorial.php:7
+msgid "Ideas, stories, and projects all find a place online. Publishing with WordPress begins with something you want to share."
+msgstr ""
+
+#: includes/contexts/editorial.php:8
+msgid "Space to make your voice heard"
+msgstr ""
+
+#: includes/contexts/editorial.php:10
+msgid "A personal journal, an independent magazine, or a community website can each have its own rhythm and identity. Content stays at the heart of the experience."
+msgstr ""
+
+#: includes/contexts/editorial.php:11
+msgid "Choosing type, giving text room, and making links clear creates the conditions for attentive reading."
+msgstr ""
+
+#: includes/contexts/editorial.php:13
+msgid "Composing one block at a time"
+msgstr ""
+
+#: includes/contexts/editorial.php:15
+msgid "A heading, an image, a few paragraphs. Blocks let you build a page with simple, reusable elements."
+msgstr ""
+
+#: includes/contexts/editorial.php:16
+msgid "A consistent theme gives them a shared visual language while leaving each author free to compose."
+msgstr ""
+
+#: includes/contexts/editorial.php:18
+msgid "From paper to pixels, an open composition built from modules and space."
+msgstr ""
+
+#: includes/contexts/editorial.php:19
+msgid "Folded white paper and blue pieces arranged to suggest a page and its blocks."
+msgstr ""
+
+#: includes/contexts/editorial.php:20
+msgid "To go further, take a moment to "
+msgstr ""
+
+#: includes/contexts/editorial.php:21
+msgid "explore block editing"
+msgstr ""
+
+#: includes/contexts/editorial.php:22
+msgid " and how it supports content creation."
+msgstr ""
+
+#: includes/contexts/editorial.php:23
+msgid "Read the feature →"
+msgstr ""
+
+#: includes/contexts/editorial.php:25
+msgid "Publish with an identity that feels like yours"
+msgstr ""
+
+#: includes/contexts/editorial.php:26
+msgid "Build pages with native blocks"
+msgstr ""
+
+#: includes/contexts/editorial.php:27
+msgid "Grow your site while keeping your content"
+msgstr ""
+
+#: includes/contexts/editorial.php:29
+msgid "A site comes to life when it makes you want to read, explore, and return."
+msgstr ""
+
+#: includes/contexts/editorial.php:30
+msgid "The Shared Web notebook"
+msgstr ""
+
+#: includes/contexts/editorial.php:33
+msgid "Write and publish"
+msgstr ""
+
+#: includes/contexts/editorial.php:34
+msgid "A space for longer ideas, brief updates, and stories worth sharing."
+msgstr ""
+
+#: includes/contexts/editorial.php:35
+msgid "Read articles"
+msgstr ""
+
+#: includes/contexts/editorial.php:38
+msgid "Compose freely"
+msgstr ""
+
+#: includes/contexts/editorial.php:39
+msgid "Combine text, images, and links in a layout designed around the content."
+msgstr ""
+
+#: includes/contexts/editorial.php:40
+msgid "Explore blocks"
+msgstr ""
+
+#: includes/contexts/editorial.php:43
+msgid "Keep your site alive"
+msgstr ""
+
+#: includes/contexts/editorial.php:44
+msgid "Add to your pages over time and keep the experience clear on every screen."
+msgstr ""
+
+#: includes/contexts/editorial.php:45
+msgid "View resources"
+msgstr ""
+
+#: includes/contexts/editorial.php:50
+msgid "Role"
+msgstr ""
+
+#: includes/contexts/editorial.php:51
+msgid "Example"
+msgstr ""
+
+#: includes/contexts/editorial.php:55
+msgid "Post"
+msgstr ""
+
+#: includes/contexts/editorial.php:56
+msgid "Share a point of view"
+msgstr ""
+
+#: includes/contexts/editorial.php:57
+msgid "A story or feature"
+msgstr ""
+
+#: includes/contexts/editorial.php:60
+msgid "Page"
+msgstr ""
+
+#: includes/contexts/editorial.php:61
+msgid "Present lasting information"
+msgstr ""
+
+#: includes/contexts/editorial.php:62
+msgid "About and contact"
+msgstr ""
+
+#: includes/contexts/editorial.php:65
+msgid "Block"
+msgstr ""
+
+#: includes/contexts/editorial.php:66
+msgid "Compose the content"
+msgstr ""
+
+#: includes/contexts/editorial.php:67
+msgid "Text, image, and button"
+msgstr ""
+
+#: includes/contexts/editorial.php:70
+msgid "A few pointers for getting started with WordPress publishing."
+msgstr ""
+
+#: includes/contexts/editorial.php:71
+msgid "A shared visual vocabulary connects posts, pages, and blocks. The design supports the reading and leaves the message in focus."
+msgstr ""
+
+#: includes/contexts/editorial.php:72
+msgid "An idea to share?"
+msgstr ""
+
+#: includes/contexts/editorial.php:73
+msgid "Suggest a topic, tell us about your experience, or get in touch about your next site."
+msgstr ""
+
+#: includes/contexts/editorial.php:74
+msgid "Send my message"
+msgstr ""
+
+#: includes/contexts/editorial.php:77
+msgid "Publish your way"
+msgstr ""
+
+#: includes/contexts/editorial.php:78
+msgid "Compose with blocks"
+msgstr ""
+
+#: includes/contexts/editorial.php:79
+msgid "Keep control of your content"
+msgstr ""
+
+#: includes/contexts/editorial.php:80
+msgid "An open project"
+msgstr ""
+
+#: includes/contexts/editorial.php:81
+msgid "Bring your ideas to life"
+msgstr ""
+
+#: includes/contexts/editorial.php:83
+msgid "Your contribution"
+msgstr ""
+
+#: includes/contexts/editorial.php:84
+msgid "Resources"
+msgstr ""
+
+#: includes/contexts/editorial.php:86
+msgid "Get in touch"
+msgstr ""
+
+#: includes/contexts/editorial.php:88
+msgid "A guide to publishing"
+msgstr ""
+
+#: includes/contexts/editorial.php:89
+msgid "Publishing made simple"
+msgstr ""
+
+#: includes/contexts/editorial.php:90
+msgid "Your topic"
+msgstr ""
+
+#: includes/contexts/editorial.php:93
+msgid "Do I need to know how to code?"
+msgstr ""
+
+#: includes/contexts/editorial.php:94
+msgid "Blocks let you build a page with headings, text, and media, then develop the content over time."
+msgstr ""
+
+#: includes/contexts/editorial.php:97
+msgid "How do I keep a page readable?"
+msgstr ""
+
+#: includes/contexts/editorial.php:98
+msgid "A clear hierarchy, distinct paragraphs, and descriptive links guide readers through the page."
+msgstr ""
+
+#: includes/contexts/editorial.php:101
+msgid "Can I expand my project?"
+msgstr ""
+
+#: includes/contexts/editorial.php:102
+msgid "Start with the essentials. The structure can take on new sections and formats as you grow."
+msgstr ""
+
+#: includes/contexts/editorial.php:106
+msgid "The Shared Web · Sample page"
+msgstr ""
+
+#: includes/contexts/standard.php:5
+msgid "Starting Point"
+msgstr ""
+
+#: includes/contexts/standard.php:6
+#: includes/contexts/standard.php:76
+msgid "A clear website for your projects"
+msgstr ""
+
+#: includes/contexts/standard.php:7
+msgid "Starting Point helps small teams explain what they do. Useful content, easy navigation, and a website that can grow with you."
+msgstr ""
+
+#: includes/contexts/standard.php:8
+#: includes/contexts/standard.php:77
+msgid "Start with the essentials"
+msgstr ""
+
+#: includes/contexts/standard.php:10
+msgid "A good website explains what you do, who it is for, and how to contact you. We organize that information before choosing the visual details."
+msgstr ""
+
+#: includes/contexts/standard.php:11
+msgid "A simple foundation brings out your services, your work, and the people who make it happen."
+msgstr ""
+
+#: includes/contexts/standard.php:13
+#: includes/contexts/standard.php:78
+msgid "A simple way forward"
+msgstr ""
+
+#: includes/contexts/standard.php:15
+msgid "We favor tools that make sense and choices that last. The goal is a website you can manage yourself."
+msgstr ""
+
+#: includes/contexts/standard.php:16
+msgid "From the first conversation to launch, each step meets a concrete need in your project."
+msgstr ""
+
+#: includes/contexts/standard.php:18
+msgid "A simple workspace that gives a web project a clear direction."
+msgstr ""
+
+#: includes/contexts/standard.php:19
+msgid "A laptop, notebook, and pencil on a light gray desk by a window."
+msgstr ""
+
+#: includes/contexts/standard.php:20
+msgid "To prepare for our first conversation, you can "
+msgstr ""
+
+#: includes/contexts/standard.php:21
+msgid "read about our approach"
+msgstr ""
+
+#: includes/contexts/standard.php:22
+msgid " and gather the content you already have."
+msgstr ""
+
+#: includes/contexts/standard.php:23
+msgid "Learn more →"
+msgstr ""
+
+#: includes/contexts/standard.php:25
+msgid "Explain clearly what you do"
+msgstr ""
+
+#: includes/contexts/standard.php:26
+msgid "Organize content and contact details"
+msgstr ""
+
+#: includes/contexts/standard.php:27
+msgid "Keep your website easy to update"
+msgstr ""
+
+#: includes/contexts/standard.php:29
+msgid "A useful website starts with a clear idea of what visitors come to find."
+msgstr ""
+
+#: includes/contexts/standard.php:30
+msgid "The Starting Point approach"
+msgstr ""
+
+#: includes/contexts/standard.php:33
+msgid "Present your work"
+msgstr ""
+
+#: includes/contexts/standard.php:34
+msgid "A website that explains your services and helps people get in touch."
+msgstr ""
+
+#: includes/contexts/standard.php:35
+msgid "View services"
+msgstr ""
+
+#: includes/contexts/standard.php:38
+msgid "Share your content"
+msgstr ""
+
+#: includes/contexts/standard.php:39
+msgid "Pages and posts organized to make your information easy to find."
+msgstr ""
+
+#: includes/contexts/standard.php:40
+msgid "Explore the approach"
+msgstr ""
+
+#: includes/contexts/standard.php:43
+msgid "Grow the site"
+msgstr ""
+
+#: includes/contexts/standard.php:44
+msgid "A solid foundation for adding content and taking the next steps."
+msgstr ""
+
+#: includes/contexts/standard.php:45
+msgid "Discuss the project"
+msgstr ""
+
+#: includes/contexts/standard.php:50
+msgid "Goal"
+msgstr ""
+
+#: includes/contexts/standard.php:51
+msgid "Deliverable"
+msgstr ""
+
+#: includes/contexts/standard.php:56
+msgid "Understand the need"
+msgstr ""
+
+#: includes/contexts/standard.php:57
+msgid "A shared direction"
+msgstr ""
+
+#: includes/contexts/standard.php:60
+msgid "Build"
+msgstr ""
+
+#: includes/contexts/standard.php:61
+msgid "Organize the content"
+msgstr ""
+
+#: includes/contexts/standard.php:62
+msgid "A site ready to publish"
+msgstr ""
+
+#: includes/contexts/standard.php:65
+msgid "Hand over"
+msgstr ""
+
+#: includes/contexts/standard.php:66
+msgid "Make the site easy to manage"
+msgstr ""
+
+#: includes/contexts/standard.php:67
+msgid "Practical guidance"
+msgstr ""
+
+#: includes/contexts/standard.php:70
+msgid "A simple path from the first conversation to taking over the site."
+msgstr ""
+
+#: includes/contexts/standard.php:71
+msgid "The approach adapts to your team and the content you have. Each decision should be easy to understand and serve the project."
+msgstr ""
+
+#: includes/contexts/standard.php:73
+msgid "Tell us about your work and what you would like to improve on your site."
+msgstr ""
+
+#: includes/contexts/standard.php:79
+msgid "Shared reference points"
+msgstr ""
+
+#: includes/contexts/standard.php:80
+msgid "Choices that last"
+msgstr ""
+
+#: includes/contexts/standard.php:81
+msgid "The next step"
+msgstr ""
+
+#: includes/contexts/standard.php:83
+msgid "Your project"
+msgstr ""
+
+#: includes/contexts/standard.php:84
+msgid "Services"
+msgstr ""
+
+#: includes/contexts/standard.php:88
+msgid "Project stages"
+msgstr ""
+
+#: includes/contexts/standard.php:89
+msgid "Before you start"
+msgstr ""
+
+#: includes/contexts/standard.php:90
+msgid "What you need"
+msgstr ""
+
+#: includes/contexts/standard.php:93
+msgid "Where should I start?"
+msgstr ""
+
+#: includes/contexts/standard.php:94
+msgid "Tell us what you do and what visitors need to know. We will outline the first pages together."
+msgstr ""
+
+#: includes/contexts/standard.php:97
+msgid "Can I add to my website?"
+msgstr ""
+
+#: includes/contexts/standard.php:98
+msgid "The structure makes space for new content and supports the next steps in your work."
+msgstr ""
+
+#: includes/contexts/standard.php:101
+msgid "How should I prepare?"
+msgstr ""
+
+#: includes/contexts/standard.php:102
+msgid "A few texts, some examples, and an idea of your priorities are enough to start the conversation."
+msgstr ""
+
+#: includes/contexts/standard.php:106
+msgid "Starting Point · Sample page"
+msgstr ""
+
+#: assets/abilities-ui.js:11
+msgid "Unable to connect."
+msgstr ""
+
+#: assets/abilities-ui.js:13
+msgid "AI connection"
+msgstr ""
+
+#: assets/abilities-ui.js:14
+msgid "Abilities require WordPress 6.9 or later."
+msgstr ""
+
+#: assets/abilities-ui.js:15
+msgid "Allow Studio actions for connected assistants"
+msgstr ""
+
+#: assets/abilities-ui.js:17
+msgid "WordPress Abilities: "
+msgstr ""
+
+#: assets/abilities-ui.js:17
+msgid "detected"
+msgstr ""
+
+#: assets/abilities-ui.js:17
+msgid "not detected"
+msgstr ""
+
+#: assets/abilities-ui.js:18
+msgid "Assistants can only access projects for the connected WordPress account. Reopen the project in Studio after an external edit."
+msgstr ""
+
+#: assets/abilities-ui.js:19
+msgid "Default MCP address"
+msgstr ""
+
+#: assets/abilities-ui.js:20
+msgid "To connect with MCP, install and activate MCP Adapter. Depending on the client, use a WordPress application password or compatible OAuth. Studio stores no secrets."
+msgstr ""
+
+#: assets/abilities-ui.js:21
+msgid "Available actions · "
+msgstr ""
+
+#: assets/abilities-ui.js:21
+msgid "Changes apply to the saved project. Installation, activation, and deletion remain in the interface."
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Composition"
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Wide width accommodates columns and media. Text, line heights, grid, and spacing stay fixed in rem. Arrange columns in Gutenberg."
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Fluid reading"
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Reading width, text, line heights, grid, and spacing scale together. The five Gutenberg spacing presets also follow the curve. Sizes stay within their bounds."
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Mixed"
+msgstr ""
+
+#: assets/adaptation.js:6
+msgid "Headings scale with their line height and surrounding spacing. Paragraphs, components, the main grid, and the five Gutenberg spacing presets remain fixed. Headings have local guides."
+msgstr ""
+
+#: assets/adaptation.js:38
+msgid "Link content and typography scaling"
+msgstr ""
+
+#: assets/adaptation.js:43
+msgid "Responsive scaling"
+msgstr ""
+
+#: assets/adaptation.js:44
+msgid "Fixed sizes in rem"
+msgstr ""
+
+#: assets/adaptation.js:44
+msgid "Fluid headings"
+msgstr ""
+
+#: assets/adaptation.js:44
+msgid "All text fluid"
+msgstr ""
+
+#: assets/adaptation.js:45
+msgid "Spacing and rhythm"
+msgstr ""
+
+#: assets/adaptation.js:45
+msgid "Fixed to the grid"
+msgstr ""
+
+#: assets/adaptation.js:45
+msgid "Follow typography"
+msgstr ""
+
+#: assets/adaptation.js:47
+msgid "Advanced settings"
+msgstr ""
+
+#: assets/adaptation.js:48
+msgid "Starting viewport (px)"
+msgstr ""
+
+#: assets/adaptation.js:48
+msgid "Ending viewport (px)"
+msgstr ""
+
+#: assets/adaptation.js:49
+msgid "Fluid text and widths share these limits. Values stay at their bounds beyond them."
+msgstr ""
+
+#: assets/adaptation.js:51
+msgid "Starting text and content scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:51
+msgid "Starting text scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:52
+msgid "Ending text and content scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:52
+msgid "Ending text scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:54
+msgid "Starting content scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:55
+msgid "Ending content scale (%)"
+msgstr ""
+
+#: assets/adaptation.js:56
+msgid "100% represents the reference sizes. Fluid text, including custom sizes, follows this curve."
+msgstr ""
+
+#: assets/adaptation.js:57
+msgid "Force fluid typography in WordPress"
+msgstr ""
+
+#: assets/adaptation.js:57
+msgid "Sizes entered in px or rem in Gutenberg follow this curve. Fixed sizes are unaffected."
+msgstr ""
+
+#: assets/adaptation.js:61
+msgid "Composition · fixed sizes"
+msgstr ""
+
+#: assets/adaptation.js:61
+msgid "Fluid reading · all text"
+msgstr ""
+
+#: assets/adaptation.js:61
+msgid "Mixed · fluid headings"
+msgstr ""
+
+#: assets/adaptation.js:62
+msgid "Layout"
+msgstr ""
+
+#: assets/adaptation.js:63
+msgid "Theme responsive profile"
+msgstr ""
+
+#: assets/adaptation.js:63
+msgid "Controls widths, fluid text, and spacing together."
+msgstr ""
+
+#: assets/adaptation.js:63
+msgid "Custom · base "
+msgstr ""
+
+#: assets/adaptation.js:64
+msgid "Restore profile "
+msgstr ""
+
+#: assets/adaptation.js:69
+msgid "General responsiveness: "
+msgstr ""
+
+#: assets/adaptation.js:69
+msgid "fluid size and line height"
+msgstr ""
+
+#: assets/adaptation.js:69
+msgid "fixed size in rem"
+msgstr ""
+
+#: assets/adaptation.js:69
+msgid ". The edited values are the reference values (100%)."
+msgstr ""
+
+#: assets/adaptation.js:70
+msgid "Custom width (px)"
+msgstr ""
+
+#: assets/adaptation.js:70
+msgid "Auto"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Body text"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Main heading"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Section heading"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Subsection"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Level 4 heading"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Level 5 heading"
+msgstr ""
+
+#: assets/app.js:11
+msgid "Level 6 heading"
+msgstr ""
+
+#: assets/app.js:13
+msgid "Major second · 1.125"
+msgstr ""
+
+#: assets/app.js:14
+msgid "Minor third · 1.2"
+msgstr ""
+
+#: assets/app.js:15
+msgid "Major third · 1.25"
+msgstr ""
+
+#: assets/app.js:16
+msgid "Perfect fourth · 1.333…"
+msgstr ""
+
+#: assets/app.js:17
+msgid "Perfect fifth · 1.5"
+msgstr ""
+
+#: assets/app.js:20
+msgid "WordPress font unavailable"
+msgstr ""
+
+#: assets/app.js:36
+msgid "Drag horizontally or use the Left and Right arrows"
+msgstr ""
+
+#: assets/app.js:65
+#: assets/effects-ui.js:24
+#: assets/effects-ui.js:28
+#: assets/effects-ui.js:33
+msgid "Unit"
+msgstr ""
+
+#: assets/app.js:66
+msgid "Grid unit in reference pixels"
+msgstr ""
+
+#: assets/app.js:90
+msgid "Enter a name between 1 and 160 bytes."
+msgstr ""
+
+#: assets/app.js:92
+#: assets/projects-ui.js:93
+msgid "Theme name"
+msgstr ""
+
+#: assets/app.js:93
+#: assets/design-ui.js:109
+msgid "Confirm"
+msgstr ""
+
+#: assets/app.js:93
+#: assets/app.js:422
+#: assets/app.js:435
+#: assets/charts-ui.js:50
+#: assets/design-ui.js:109
+#: assets/projects-ui.js:82
+#: assets/projects-ui.js:89
+#: assets/projects-ui.js:94
+msgid "Cancel"
+msgstr ""
+
+#: assets/app.js:95
+msgid "Edit theme name"
+msgstr ""
+
+#: assets/app.js:97
+msgid "Sample page"
+msgstr ""
+
+#: assets/app.js:97
+#: assets/design-ui.js:177
+#: assets/design-ui.js:297
+msgid "Colors"
+msgstr ""
+
+#: assets/app.js:100
+msgid "View"
+msgstr ""
+
+#: assets/app.js:172
+#: assets/app.js:308
+msgid "Project saved to your account."
+msgstr ""
+
+#: assets/app.js:224
+#: assets/app.js:408
+#: assets/design-ui.js:119
+msgid "Theme colors"
+msgstr ""
+
+#: assets/app.js:259
+msgid "Preview unavailable. Reload the page."
+msgstr ""
+
+#: assets/app.js:309
+msgid "Save failed."
+msgstr ""
+
+#: assets/app.js:314
+msgid "Theme installed on this site. Gutenberg customizations are preserved."
+msgstr ""
+
+#: assets/app.js:314
+#: assets/app.js:348
+msgid " The project still needs to be saved."
+msgstr ""
+
+#: assets/app.js:315
+#: assets/app.js:322
+#: assets/projects-ui.js:19
+msgid "Installation unavailable."
+msgstr ""
+
+#: assets/app.js:327
+msgid "Theme activated on this site."
+msgstr ""
+
+#: assets/app.js:328
+msgid "Unable to activate."
+msgstr ""
+
+#: assets/app.js:340
+#: assets/app.js:349
+#: assets/projects-ui.js:31
+msgid "Export failed."
+msgstr ""
+
+#: assets/app.js:348
+msgid "Theme exported with its spacing rhythm."
+msgstr ""
+
+#: assets/app.js:348
+msgid " Guides and handles are only shown in the editor."
+msgstr ""
+
+#: assets/app.js:378
+msgid "The grid already has 40 text examples."
+msgstr ""
+
+#: assets/app.js:379
+msgid "The grid already has 40 components. Remove an example before creating this style."
+msgstr ""
+
+#: assets/app.js:398
+msgid "The sample page keeps its layout. Add examples in the other views."
+msgstr ""
+
+#: assets/app.js:398
+#: assets/design-ui.js:111
+#: assets/design-ui.js:141
+msgid "+ Add to grid"
+msgstr ""
+
+#: assets/app.js:410
+msgid "Change history"
+msgstr ""
+
+#: assets/app.js:411
+msgid "Undo"
+msgstr ""
+
+#: assets/app.js:411
+msgid "Undo · Ctrl/Cmd+Z"
+msgstr ""
+
+#: assets/app.js:412
+msgid "Redo"
+msgstr ""
+
+#: assets/app.js:412
+msgid "Redo · Ctrl/Cmd+Shift+Z or Ctrl+Y"
+msgstr ""
+
+#: assets/app.js:412
+msgid "← My projects"
+msgstr ""
+
+#: assets/app.js:412
+msgid "Export and installation use the current settings without saving the project."
+msgstr ""
+
+#: assets/app.js:412
+#: assets/app.js:431
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/app.js:412
+msgid "Saved project"
+msgstr ""
+
+#: assets/app.js:414
+#: assets/projects-ui.js:82
+msgid "Save"
+msgstr ""
+
+#: assets/app.js:415
+msgid "Install the current settings on this site"
+msgstr ""
+
+#: assets/app.js:415
+msgid "Your account cannot install themes on this site"
+msgstr ""
+
+#: assets/app.js:415
+msgid "Install theme"
+msgstr ""
+
+#: assets/app.js:415
+msgid "Export the current settings without saving the project"
+msgstr ""
+
+#: assets/app.js:415
+msgid "Export .zip"
+msgstr ""
+
+#: assets/app.js:416
+#: assets/projects-ui.js:83
+msgid "Replace the existing theme?"
+msgstr ""
+
+#: assets/app.js:417
+#: assets/projects-ui.js:84
+msgid "The theme “"
+msgstr ""
+
+#: assets/app.js:417
+#: assets/projects-ui.js:84
+msgid "” already exists in the directory "
+msgstr ""
+
+#: assets/app.js:418
+#: assets/projects-ui.js:85
+msgid "The site uses this theme. Replacing it will change the site's appearance immediately."
+msgstr ""
+
+#: assets/app.js:419
+#: assets/projects-ui.js:86
+msgid "Files in this directory will be replaced. Gutenberg keeps saved styles and templates, which may still take precedence."
+msgstr ""
+
+#: assets/app.js:420
+#: assets/projects-ui.js:87
+msgid "I confirm that I want to replace this theme's files."
+msgstr ""
+
+#: assets/app.js:422
+#: assets/projects-ui.js:89
+msgid "Replace theme"
+msgstr ""
+
+#: assets/app.js:423
+msgid "Active theme"
+msgstr ""
+
+#: assets/app.js:423
+msgid "Theme installed"
+msgstr ""
+
+#: assets/app.js:424
+msgid "“"
+msgstr ""
+
+#: assets/app.js:424
+msgid "” is "
+msgstr ""
+
+#: assets/app.js:424
+msgid "the active theme."
+msgstr ""
+
+#: assets/app.js:424
+msgid "installed while keeping the current theme active."
+msgstr ""
+
+#: assets/app.js:425
+msgid "On this multisite, first allow the theme in Network Admin."
+msgstr ""
+
+#: assets/app.js:427
+msgid "Done"
+msgstr ""
+
+#: assets/app.js:428
+msgid "Activate theme"
+msgstr ""
+
+#: assets/app.js:429
+msgid "Open the editor"
+msgstr ""
+
+#: assets/app.js:430
+msgid "View themes"
+msgstr ""
+
+#: assets/app.js:432
+msgid "Save this project before returning to the list?"
+msgstr ""
+
+#: assets/app.js:436
+msgid "Leave without saving"
+msgstr ""
+
+#: assets/app.js:437
+msgid "Save and go back"
+msgstr ""
+
+#: assets/app.js:441
+msgid "Export unavailable. Enable the PHP zip extension."
+msgstr ""
+
+#: assets/app.js:442
+msgid " (8 to 192 px). Reduce the base size, ratio, or rank. The preview keeps the last valid rendering."
+msgstr ""
+
+#: assets/app.js:442
+msgid "Check the name, sizes (0.5–12 rem), line heights (0.8–3), and spacing (0–32 units)."
+msgstr ""
+
+#: assets/app.js:444
+#: assets/app.js:451
+#: assets/settings-ui.js:8
+msgid "Preview"
+msgstr ""
+
+#: assets/app.js:447
+msgid "Show or hide the grid · G"
+msgstr ""
+
+#: assets/app.js:449
+msgid "Grid options"
+msgstr ""
+
+#: assets/app.js:449
+msgid "Structure"
+msgstr ""
+
+#: assets/app.js:449
+#: assets/app.js:469
+msgid "Snapping"
+msgstr ""
+
+#: assets/app.js:449
+msgid "Snap line heights and spacing to the grid."
+msgstr ""
+
+#: assets/app.js:451
+msgid "Preview:"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Available width"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Phone · 375 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Large phone · 430 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Tablet · 768 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Landscape tablet · 1,024 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Laptop · 1,366 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Large laptop · 1,440 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Full HD display · 1,920 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "QHD display · 2,560 px"
+msgstr ""
+
+#: assets/app.js:451
+msgid "Zoom out to fit the selected width in the window. Disable to show at 100%. This setting only affects the preview."
+msgstr ""
+
+#: assets/app.js:451
+msgid "Adapt"
+msgstr ""
+
+#: assets/app.js:453
+msgid "View:"
+msgstr ""
+
+#: assets/app.js:455
+msgid "Preview "
+msgstr ""
+
+#: assets/app.js:455
+msgid " px · Text "
+msgstr ""
+
+#: assets/app.js:455
+msgid " px · Grid "
+msgstr ""
+
+#: assets/app.js:455
+msgid " · Local heading guides "
+msgstr ""
+
+#: assets/app.js:455
+msgid " · Scaled view "
+msgstr ""
+
+#: assets/app.js:456
+msgid "AI proposal preview · project settings are unchanged."
+msgstr ""
+
+#: assets/app.js:456
+#: assets/effects-ui.js:61
+msgid "Close"
+msgstr ""
+
+#: assets/app.js:457
+msgid "Preview of the selected view"
+msgstr ""
+
+#: assets/app.js:457
+msgid "Interactive typographic rhythm preview"
+msgstr ""
+
+#: assets/app.js:457
+msgid "Preparing the typography board…"
+msgstr ""
+
+#: assets/app.js:459
+msgid "Direct setting…"
+msgstr ""
+
+#: assets/app.js:459
+msgid "Updating…"
+msgstr ""
+
+#: assets/app.js:459
+msgid "Preview up to date"
+msgstr ""
+
+#: assets/app.js:459
+msgid "G: grid · Alt + drag: free movement"
+msgstr ""
+
+#: assets/app.js:460
+msgid "Inspector"
+msgstr ""
+
+#: assets/app.js:461
+msgid "Theme settings"
+msgstr ""
+
+#: assets/app.js:463
+msgid "General"
+msgstr ""
+
+#: assets/app.js:463
+msgid "AI"
+msgstr ""
+
+#: assets/app.js:464
+msgid "Proposal applied. Save the project to keep the changes."
+msgstr ""
+
+#: assets/app.js:467
+msgid "Colors and shadows"
+msgstr ""
+
+#: assets/app.js:468
+msgid "Grid and unit"
+msgstr ""
+
+#: assets/app.js:470
+msgid "Line height step"
+msgstr ""
+
+#: assets/app.js:470
+msgid "Spacing unit"
+msgstr ""
+
+#: assets/app.js:470
+msgid "Wide spacing"
+msgstr ""
+
+#: assets/app.js:471
+msgid "Transitions and animation"
+msgstr ""
+
+#: assets/app.js:471
+msgid "Smooth scrolling"
+msgstr ""
+
+#: assets/app.js:471
+msgid "Smooths scrolling to page anchors and respects reduced motion preferences."
+msgstr ""
+
+#: assets/app.js:471
+msgid "CSS transitions"
+msgstr ""
+
+#: assets/app.js:471
+msgid "Smooths color, border, and shadow changes on links, buttons, and fields, and image hover effects."
+msgstr ""
+
+#: assets/app.js:471
+msgid "JavaScript animations"
+msgstr ""
+
+#: assets/app.js:471
+msgid "Animates accordion opening and closing and tab panel entry. The standalone script loads at the end of the page."
+msgstr ""
+
+#: assets/app.js:471
+msgid "The preview and exported theme respect reduced motion preferences."
+msgstr ""
+
+#: assets/app.js:471
+msgid "WordPress export options"
+msgstr ""
+
+#: assets/app.js:472
+msgid "These options control the choices available in Gutenberg. The theme palette and the five Studio size and spacing presets are still exported."
+msgstr ""
+
+#: assets/app.js:473
+msgid "Studio generates no custom gradients or duotones. Disabling these palettes hides them in Gutenberg. WordPress keeps their CSS variables for existing content."
+msgstr ""
+
+#: assets/app.js:474
+msgid "Default fonts"
+msgstr ""
+
+#: assets/app.js:474
+#: assets/inspector-ui.js:116
+msgid "Default theme font"
+msgstr ""
+
+#: assets/app.js:474
+msgid "Manage fonts ↗"
+msgstr ""
+
+#: assets/app.js:474
+msgid "The default font was deleted. Choose another family or reinstall it in WordPress."
+msgstr ""
+
+#: assets/app.js:474
+msgid "Default heading font"
+msgstr ""
+
+#: assets/app.js:474
+#: assets/design-ui.js:278
+msgid "Theme font · "
+msgstr ""
+
+#: assets/app.js:475
+msgid "Scale and hierarchy"
+msgstr ""
+
+#: assets/app.js:476
+#: assets/design-ui.js:286
+msgid "Reference size (px)"
+msgstr ""
+
+#: assets/app.js:477
+#: assets/charts-ui.js:36
+msgid " · custom"
+msgstr ""
+
+#: assets/app.js:479
+msgid "Restore hierarchy"
+msgstr ""
+
+#: assets/app.js:481
+msgid "Scale ratio"
+msgstr ""
+
+#: assets/app.js:481
+msgid "Custom ratio…"
+msgstr ""
+
+#: assets/app.js:484
+msgid "Custom ratio"
+msgstr ""
+
+#: assets/app.js:487
+msgid " custom sizes retained. Only linked levels follow the scale."
+msgstr ""
+
+#: assets/app.js:488
+msgid "Link the whole hierarchy"
+msgstr ""
+
+#: assets/app.js:489
+msgid "Sizes available in Gutenberg"
+msgstr ""
+
+#: assets/app.js:490
+msgid "Exported font sizes"
+msgstr ""
+
+#: assets/app.js:492
+msgid "Small is 87.5% of the base size. Larger sizes follow the H3, H2, and H1 ranks in the selected hierarchy. Custom sizes remain specific to each element."
+msgstr ""
+
+#: assets/app.js:494
+msgid "Spacing between text elements"
+msgstr ""
+
+#: assets/app.js:495
+msgid "Recommended"
+msgstr ""
+
+#: assets/app.js:496
+msgid "Airy rhythm: headings sit close to their text, with more space before groups. Follows the grid and line heights."
+msgstr ""
+
+#: assets/app.js:496
+msgid "Follows the grid and line heights automatically. Each heading has its own spacing."
+msgstr ""
+
+#: assets/app.js:496
+msgid "Typography changed. Your custom spacing is preserved. You can restore the recommended rhythm."
+msgstr ""
+
+#: assets/app.js:496
+msgid "Your custom spacing is preserved."
+msgstr ""
+
+#: assets/app.js:498
+msgid "Current spacing by level"
+msgstr ""
+
+#: assets/app.js:499
+msgid "Current spacing by heading"
+msgstr ""
+
+#: assets/app.js:501
+#: assets/design-ui.js:124
+#: assets/preview.js:247
+msgid "Edit "
+msgstr ""
+
+#: assets/app.js:502
+msgid "Before follows a paragraph. After precedes a paragraph. Click a level to edit it. The first H1 has no preceding space."
+msgstr ""
+
+#: assets/app.js:503
+msgid "Recommended rhythm restored for the current typography."
+msgstr ""
+
+#: assets/app.js:503
+msgid "Restore the recommended rhythm"
+msgstr ""
+
+#: assets/app.js:506
+msgid "Element to edit"
+msgstr ""
+
+#: assets/app.js:506
+msgid " · linked to the scale"
+msgstr ""
+
+#: assets/app.js:506
+msgid " · custom size"
+msgstr ""
+
+#: assets/app.js:506
+msgid "Reset this element"
+msgstr ""
+
+#: assets/background-ui.js:9
+#: assets/design-ui.js:63
+#: assets/global-styles.js:37
+msgid "Transparent"
+msgstr ""
+
+#: assets/background-ui.js:13
+msgid "Site background"
+msgstr ""
+
+#: assets/background-ui.js:14
+msgid "Color"
+msgstr ""
+
+#: assets/background-ui.js:14
+msgid "Background color"
+msgstr ""
+
+#: assets/background-ui.js:15
+msgid "Background image"
+msgstr ""
+
+#: assets/background-ui.js:17
+msgid "Size"
+msgstr ""
+
+#: assets/background-ui.js:17
+msgid "Cover"
+msgstr ""
+
+#: assets/background-ui.js:17
+msgid "Contain"
+msgstr ""
+
+#: assets/background-ui.js:17
+msgid "Original size"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Position"
+msgstr ""
+
+#: assets/background-ui.js:18
+#: assets/effects-ui.js:23
+msgid "Top left"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Top center"
+msgstr ""
+
+#: assets/background-ui.js:18
+#: assets/effects-ui.js:23
+msgid "Top right"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Center left"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Center"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Center right"
+msgstr ""
+
+#: assets/background-ui.js:18
+#: assets/effects-ui.js:23
+msgid "Bottom left"
+msgstr ""
+
+#: assets/background-ui.js:18
+msgid "Bottom center"
+msgstr ""
+
+#: assets/background-ui.js:18
+#: assets/effects-ui.js:23
+msgid "Bottom right"
+msgstr ""
+
+#: assets/background-ui.js:19
+msgid "Repeat"
+msgstr ""
+
+#: assets/background-ui.js:19
+msgid "No repeat"
+msgstr ""
+
+#: assets/background-ui.js:19
+#: assets/effects-ui.js:40
+msgid "Horizontal"
+msgstr ""
+
+#: assets/background-ui.js:19
+#: assets/effects-ui.js:40
+msgid "Vertical"
+msgstr ""
+
+#: assets/background-ui.js:20
+msgid "Scrolling"
+msgstr ""
+
+#: assets/background-ui.js:20
+msgid "With the page"
+msgstr ""
+
+#: assets/background-ui.js:20
+msgid "Fixed"
+msgstr ""
+
+#: assets/background-ui.js:21
+msgid "Gradient"
+msgstr ""
+
+#: assets/background-ui.js:21
+msgid "Remove gradient"
+msgstr ""
+
+#: assets/background-ui.js:22
+msgid "Add a gradient"
+msgstr ""
+
+#: assets/background-ui.js:24
+msgid "The gradient overlays the image. Use transparent colors to keep the image visible."
+msgstr ""
+
+#: assets/charts-ui.js:24
+msgid "Simple reference points"
+msgstr ""
+
+#: assets/charts-ui.js:24
+msgid "Ideas in motion"
+msgstr ""
+
+#: assets/charts-ui.js:24
+msgid "Words take shape"
+msgstr ""
+
+#: assets/charts-ui.js:24
+msgid "A timeless style"
+msgstr ""
+
+#: assets/charts-ui.js:25
+msgid "Readable typography and familiar components."
+msgstr ""
+
+#: assets/charts-ui.js:25
+msgid "Clean lines, soft shapes, and a contemporary perspective."
+msgstr ""
+
+#: assets/charts-ui.js:25
+msgid "Expressive headings, quiet reading, and a fresh perspective."
+msgstr ""
+
+#: assets/charts-ui.js:25
+msgid "Elegant letters and considered details."
+msgstr ""
+
+#: assets/charts-ui.js:27
+msgid "Active tab"
+msgstr ""
+
+#: assets/charts-ui.js:27
+msgid "Other tab"
+msgstr ""
+
+#: assets/charts-ui.js:28
+msgid "An accordion"
+msgstr ""
+
+#: assets/charts-ui.js:30
+msgid " px · scale "
+msgstr ""
+
+#: assets/charts-ui.js:36
+#: assets/charts-ui.js:42
+msgid "Choose a design preset"
+msgstr ""
+
+#: assets/charts-ui.js:38
+msgid "Unable to apply changes."
+msgstr ""
+
+#: assets/charts-ui.js:39
+msgid "Design preset"
+msgstr ""
+
+#: assets/charts-ui.js:40
+msgid "Select a design preset"
+msgstr ""
+
+#: assets/charts-ui.js:41
+msgid "Undo application"
+msgstr ""
+
+#: assets/charts-ui.js:43
+msgid "Available design presets"
+msgstr ""
+
+#: assets/charts-ui.js:43
+msgid "Design preset "
+msgstr ""
+
+#: assets/charts-ui.js:45
+msgid "Applies to headings, paragraphs, links, solid and outline buttons, lists, quotes, code, captions, forms, separators, images, tables, tabs, and accordions, including panels and states."
+msgstr ""
+
+#: assets/charts-ui.js:46
+msgid "What will change"
+msgstr ""
+
+#: assets/charts-ui.js:47
+msgid "All element and variant styles are reset to the preset, including fonts, colors, spacing, borders, shadows, states, and custom CSS. Bullets return to the default and selected images and icons are removed from styles. Media files remain in WordPress."
+msgstr ""
+
+#: assets/charts-ui.js:48
+msgid "The project name, examples, variant names, site dimensions, grid unit and snapping, and responsive profile are preserved. You can undo the preset immediately after applying it."
+msgstr ""
+
+#: assets/charts-ui.js:50
+msgid "Apply the design preset "
+msgstr ""
+
+#: assets/chat-ui.js:28
+msgid "Use as reference"
+msgstr ""
+
+#: assets/chat-ui.js:42
+msgid "The project changed during generation. Request a new proposal to include the changes."
+msgstr ""
+
+#: assets/chat-ui.js:43
+msgid "Proposal unavailable."
+msgstr ""
+
+#: assets/chat-ui.js:50
+msgid "No text model is available for this provider. Check its configuration and try again."
+msgstr ""
+
+#: assets/chat-ui.js:50
+msgid "Test successful · "
+msgstr ""
+
+#: assets/chat-ui.js:50
+msgid ". A full proposal may use more of your quota."
+msgstr ""
+
+#: assets/chat-ui.js:51
+msgid "Test unavailable."
+msgstr ""
+
+#: assets/chat-ui.js:55
+msgid "Settings saved. Reload any open Studio tabs to use them."
+msgstr ""
+
+#: assets/chat-ui.js:58
+msgid "The WordPress AI Client is unavailable or disabled."
+msgstr ""
+
+#: assets/chat-ui.js:59
+msgid "Configure an AI provider in WordPress, then reload Studio."
+msgstr ""
+
+#: assets/chat-ui.js:60
+msgid "Provider"
+msgstr ""
+
+#: assets/chat-ui.js:60
+msgid "Automatic · WordPress"
+msgstr ""
+
+#: assets/chat-ui.js:61
+msgid "Model"
+msgstr ""
+
+#: assets/chat-ui.js:61
+msgid "Choose a model"
+msgstr ""
+
+#: assets/chat-ui.js:61
+msgid "Load models"
+msgstr ""
+
+#: assets/chat-ui.js:62
+msgid "Refresh templates"
+msgstr ""
+
+#: assets/chat-ui.js:62
+msgid "Test connection"
+msgstr ""
+
+#: assets/chat-ui.js:63
+msgid "The test sends a short prompt and uses your API quota. It omits the design and image. Models in the list may incur charges."
+msgstr ""
+
+#: assets/chat-ui.js:65
+#: assets/chat-ui.js:76
+#: assets/chat-ui.js:91
+msgid "Diagnostic: "
+msgstr ""
+
+#: assets/chat-ui.js:67
+msgid "Maximum response"
+msgstr ""
+
+#: assets/chat-ui.js:67
+msgid "2,048 tokens · default"
+msgstr ""
+
+#: assets/chat-ui.js:67
+msgid "4,096 tokens"
+msgstr ""
+
+#: assets/chat-ui.js:67
+msgid "8,192 tokens"
+msgstr ""
+
+#: assets/chat-ui.js:68
+msgid "Timeout"
+msgstr ""
+
+#: assets/chat-ui.js:68
+msgid "WordPress default"
+msgstr ""
+
+#: assets/chat-ui.js:68
+msgid "60 seconds"
+msgstr ""
+
+#: assets/chat-ui.js:68
+msgid "90 seconds"
+msgstr ""
+
+#: assets/chat-ui.js:69
+msgid "A higher budget may increase API usage. PHP and server timeout limits still apply. Failed requests are not retried automatically."
+msgstr ""
+
+#: assets/chat-ui.js:70
+msgid "Configure providers "
+msgstr ""
+
+#: assets/chat-ui.js:70
+msgid "Save AI settings"
+msgstr ""
+
+#: assets/chat-ui.js:71
+#: assets/chat-ui.js:72
+msgid "Design assistant"
+msgstr ""
+
+#: assets/chat-ui.js:72
+msgid "New"
+msgstr ""
+
+#: assets/chat-ui.js:74
+msgid "WordPress · Automatic"
+msgstr ""
+
+#: assets/chat-ui.js:75
+msgid "Change the provider and model in the plugin settings"
+msgstr ""
+
+#: assets/chat-ui.js:75
+msgid "Edit ↗"
+msgstr ""
+
+#: assets/chat-ui.js:77
+msgid "You"
+msgstr ""
+
+#: assets/chat-ui.js:77
+msgid "Assistant"
+msgstr ""
+
+#: assets/chat-ui.js:78
+msgid "Proposal · "
+msgstr ""
+
+#: assets/chat-ui.js:78
+msgid "No changes proposed"
+msgstr ""
+
+#: assets/chat-ui.js:80
+msgid "The project changed. Request a new proposal."
+msgstr ""
+
+#: assets/chat-ui.js:81
+msgid "See changes"
+msgstr ""
+
+#: assets/chat-ui.js:81
+msgid "default"
+msgstr ""
+
+#: assets/chat-ui.js:81
+msgid "Preview limited to the first 30 changes."
+msgstr ""
+
+#: assets/chat-ui.js:82
+msgid "Close preview"
+msgstr ""
+
+#: assets/chat-ui.js:82
+msgid "Preview changes"
+msgstr ""
+
+#: assets/chat-ui.js:82
+msgid "Apply"
+msgstr ""
+
+#: assets/chat-ui.js:83
+msgid "Refine the proposal with another message or apply it and save the project. You can still undo the change."
+msgstr ""
+
+#: assets/chat-ui.js:84
+#: assets/inspector-ui.js:152
+msgid "Reference: "
+msgstr ""
+
+#: assets/chat-ui.js:84
+msgid "Remove reference image"
+msgstr ""
+
+#: assets/chat-ui.js:86
+msgid "Describe the mood or attach a screenshot. For example, “A warm editorial style with simple headings and burgundy buttons.”"
+msgstr ""
+
+#: assets/chat-ui.js:87
+msgid "Suggestions for your request"
+msgstr ""
+
+#: assets/chat-ui.js:88
+msgid "Describe the design or changes…"
+msgstr ""
+
+#: assets/chat-ui.js:89
+msgid "Change image"
+msgstr ""
+
+#: assets/chat-ui.js:89
+msgid "Attach an image"
+msgstr ""
+
+#: assets/chat-ui.js:89
+msgid "Propose changes"
+msgstr ""
+
+#: assets/chat-ui.js:90
+msgid "The selected provider receives the project settings, recent messages, and the attached image. In automatic mode WordPress selects the provider. Usage depends on your API agreement. This version does not visit URLs."
+msgstr ""
+
+#: assets/commands-ui.js:106
+msgid "Applying…"
+msgstr ""
+
+#: assets/commands-ui.js:106
+msgid "Interpreting with AI…"
+msgstr ""
+
+#: assets/commands-ui.js:112
+#: assets/commands-ui.js:117
+msgid "The selection or its settings changed. Run the command again."
+msgstr ""
+
+#: assets/commands-ui.js:113
+msgid "The preview is updating. Run the spacing command again when it is ready."
+msgstr ""
+
+#: assets/commands-ui.js:120
+msgid "Unable to apply the command."
+msgstr ""
+
+#: assets/commands-ui.js:123
+msgid "active tab background accent 1"
+msgstr ""
+
+#: assets/commands-ui.js:123
+msgid "indent 24px; after 16px"
+msgstr ""
+
+#: assets/commands-ui.js:124
+msgid "Element command"
+msgstr ""
+
+#: assets/commands-ui.js:125
+msgid "Edit with a command"
+msgstr ""
+
+#: assets/commands-ui.js:127
+msgid "Apply command"
+msgstr ""
+
+#: assets/commands-ui.js:127
+msgid "Apply (Enter)"
+msgstr ""
+
+#: assets/commands-ui.js:128
+msgid "Press Enter to apply or Shift + Enter for a new line. Free-form requests send this component’s settings to the configured AI provider."
+msgstr ""
+
+#: assets/commands-ui.js:128
+msgid "Direct or AI commands · Enter to apply"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Preformatted code"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Form"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Image and figure"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Navigation"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:48
+msgid "Pagination"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Round bullets"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Circles"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Squares"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Numbers"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Arrows →"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Checklist ✓"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Dashes"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "No bullets"
+msgstr ""
+
+#: assets/design-ui.js:14
+msgid "Custom image"
+msgstr ""
+
+#: assets/design-ui.js:17
+msgid "Menu links"
+msgstr ""
+
+#: assets/design-ui.js:18
+msgid "Links and numbers"
+msgstr ""
+
+#: assets/design-ui.js:19
+msgid "Signature"
+msgstr ""
+
+#: assets/design-ui.js:20
+#: assets/design-ui.js:196
+#: assets/image-ui.js:44
+msgid "Image"
+msgstr ""
+
+#: assets/design-ui.js:22
+msgid "Help text"
+msgstr ""
+
+#: assets/design-ui.js:22
+msgid "Placeholder"
+msgstr ""
+
+#: assets/design-ui.js:22
+msgid "Groups"
+msgstr ""
+
+#: assets/design-ui.js:22
+msgid "Error messages"
+msgstr ""
+
+#: assets/design-ui.js:23
+#: assets/design-ui.js:24
+msgid "Content panel"
+msgstr ""
+
+#: assets/design-ui.js:23
+msgid "Panel area"
+msgstr ""
+
+#: assets/design-ui.js:23
+#: assets/design-ui.js:24
+msgid "Outer container"
+msgstr ""
+
+#: assets/design-ui.js:24
+msgid "Item: heading and panel"
+msgstr ""
+
+#: assets/design-ui.js:81
+msgid "Color in use: "
+msgstr ""
+
+#: assets/design-ui.js:82
+msgid "Theme"
+msgstr ""
+
+#: assets/design-ui.js:82
+msgid "Transparent background"
+msgstr ""
+
+#: assets/design-ui.js:83
+msgid "+ Add"
+msgstr ""
+
+#: assets/design-ui.js:83
+msgid "Remove the color assignment from this element"
+msgstr ""
+
+#: assets/design-ui.js:83
+msgid "Clear"
+msgstr ""
+
+#: assets/design-ui.js:84
+msgid "Manage palette"
+msgstr ""
+
+#: assets/design-ui.js:89
+#: assets/design-ui.js:107
+msgid "Color name"
+msgstr ""
+
+#: assets/design-ui.js:106
+msgid "New color"
+msgstr ""
+
+#: assets/design-ui.js:112
+msgid "Add a color to the top of the grid"
+msgstr ""
+
+#: assets/design-ui.js:112
+msgid "Add a color to the bottom of the grid"
+msgstr ""
+
+#: assets/design-ui.js:112
+msgid "Add a color to the theme palette"
+msgstr ""
+
+#: assets/design-ui.js:119
+msgid "Main palette"
+msgstr ""
+
+#: assets/design-ui.js:119
+msgid "Additional colors"
+msgstr ""
+
+#: assets/design-ui.js:132
+msgid "Delete color"
+msgstr ""
+
+#: assets/design-ui.js:133
+msgid "Base and Contrast are the theme background and text references."
+msgstr ""
+
+#: assets/design-ui.js:133
+msgid "Elements that use this color keep its current value."
+msgstr ""
+
+#: assets/design-ui.js:136
+msgid "+ Add a color"
+msgstr ""
+
+#: assets/design-ui.js:141
+msgid "Add to the top of the grid"
+msgstr ""
+
+#: assets/design-ui.js:141
+msgid "Add to the bottom of the grid"
+msgstr ""
+
+#: assets/design-ui.js:141
+msgid "Add a component to the board"
+msgstr ""
+
+#: assets/design-ui.js:153
+msgid "Arrows"
+msgstr ""
+
+#: assets/design-ui.js:156
+msgid "No number"
+msgstr ""
+
+#: assets/design-ui.js:175
+msgid "Multiples of the unit · "
+msgstr ""
+
+#: assets/design-ui.js:176
+#: assets/spacing-ui.js:9
+#: assets/spacing-ui.js:14
+msgid "× unit"
+msgstr ""
+
+#: assets/design-ui.js:179
+msgid "List type"
+msgstr ""
+
+#: assets/design-ui.js:179
+#: assets/preview.js:48
+msgid "Bulleted list"
+msgstr ""
+
+#: assets/design-ui.js:182
+msgid "New separator"
+msgstr ""
+
+#: assets/design-ui.js:182
+#: assets/styles-ui.js:43
+#: assets/styles-ui.js:44
+msgid "New style"
+msgstr ""
+
+#: assets/design-ui.js:184
+msgid "Part to edit"
+msgstr ""
+
+#: assets/design-ui.js:186
+msgid "State"
+msgstr ""
+
+#: assets/design-ui.js:186
+#: assets/preview.js:40
+#: assets/rhythm.js:25
+msgid "Normal"
+msgstr ""
+
+#: assets/design-ui.js:186
+#: assets/preview.js:40
+msgid "Hover"
+msgstr ""
+
+#: assets/design-ui.js:186
+#: assets/global-styles.js:24
+#: assets/preview.js:40
+msgid "Focus"
+msgstr ""
+
+#: assets/design-ui.js:186
+msgid "Read only"
+msgstr ""
+
+#: assets/design-ui.js:186
+#: assets/layout-ui.js:29
+msgid "Disabled"
+msgstr ""
+
+#: assets/design-ui.js:186
+msgid "State to edit"
+msgstr ""
+
+#: assets/design-ui.js:186
+msgid "Open"
+msgstr ""
+
+#: assets/design-ui.js:186
+msgid "Active"
+msgstr ""
+
+#: assets/design-ui.js:187
+msgid "Tab bar layout"
+msgstr ""
+
+#: assets/design-ui.js:188
+msgid "Alignment"
+msgstr ""
+
+#: assets/design-ui.js:188
+msgid "On the left"
+msgstr ""
+
+#: assets/design-ui.js:188
+msgid "Centered"
+msgstr ""
+
+#: assets/design-ui.js:188
+msgid "On the right"
+msgstr ""
+
+#: assets/design-ui.js:188
+msgid "Space between"
+msgstr ""
+
+#: assets/design-ui.js:190
+msgid "Active indicator"
+msgstr ""
+
+#: assets/design-ui.js:191
+msgid "Show indicator"
+msgstr ""
+
+#: assets/design-ui.js:192
+msgid "Thickness"
+msgstr ""
+
+#: assets/design-ui.js:198
+msgid "Alt text (example)"
+msgstr ""
+
+#: assets/design-ui.js:202
+msgid "Focus outline"
+msgstr ""
+
+#: assets/design-ui.js:209
+msgid "Add a list style"
+msgstr ""
+
+#: assets/design-ui.js:209
+#: assets/design-ui.js:211
+#: assets/design-ui.js:220
+#: assets/styles-ui.js:46
+msgid "Style name"
+msgstr ""
+
+#: assets/design-ui.js:209
+#: assets/design-ui.js:218
+#: assets/design-ui.js:225
+#: assets/styles-ui.js:63
+msgid "Create style"
+msgstr ""
+
+#: assets/design-ui.js:210
+msgid "Add a button style"
+msgstr ""
+
+#: assets/design-ui.js:212
+msgid "Copies the selected style and its hover state. Edits apply to the new style."
+msgstr ""
+
+#: assets/design-ui.js:219
+msgid "Add a separator style"
+msgstr ""
+
+#: assets/design-ui.js:233
+msgid "Uppercase"
+msgstr ""
+
+#: assets/design-ui.js:234
+msgid "Lowercase"
+msgstr ""
+
+#: assets/design-ui.js:235
+msgid "Capitalize"
+msgstr ""
+
+#: assets/design-ui.js:236
+msgid "Underline"
+msgstr ""
+
+#: assets/design-ui.js:237
+msgid "Strikethrough"
+msgstr ""
+
+#: assets/design-ui.js:240
+#: assets/design-ui.js:241
+msgid "Text style"
+msgstr ""
+
+#: assets/design-ui.js:252
+#: assets/design-ui.js:279
+msgid "Rank "
+msgstr ""
+
+#: assets/design-ui.js:252
+#: assets/design-ui.js:283
+#: assets/design-ui.js:284
+msgid "Custom size"
+msgstr ""
+
+#: assets/design-ui.js:278
+msgid "Heading font · "
+msgstr ""
+
+#: assets/design-ui.js:278
+msgid "Font unavailable"
+msgstr ""
+
+#: assets/design-ui.js:279
+msgid "Base size · rank 0"
+msgstr ""
+
+#: assets/design-ui.js:284
+msgid "Linked to the scale · rank "
+msgstr ""
+
+#: assets/design-ui.js:286
+msgid "Editing this size detaches it from the scale and keeps its fluid behavior."
+msgstr ""
+
+#: assets/design-ui.js:291
+msgid "Reference line height: "
+msgstr ""
+
+#: assets/design-ui.js:291
+msgid " · snapped to the grid"
+msgstr ""
+
+#: assets/design-ui.js:291
+msgid " · size: "
+msgstr ""
+
+#: assets/effects-ui.js:8
+msgid "Top"
+msgstr ""
+
+#: assets/effects-ui.js:8
+msgid "Right"
+msgstr ""
+
+#: assets/effects-ui.js:8
+msgid "Bottom"
+msgstr ""
+
+#: assets/effects-ui.js:8
+msgid "Left"
+msgstr ""
+
+#: assets/effects-ui.js:20
+#: assets/effects-ui.js:26
+#: assets/effects-ui.js:28
+msgid "Sides"
+msgstr ""
+
+#: assets/effects-ui.js:34
+msgid "Unlink "
+msgstr ""
+
+#: assets/effects-ui.js:34
+msgid "Link "
+msgstr ""
+
+#: assets/effects-ui.js:34
+msgid "Unlink sides"
+msgstr ""
+
+#: assets/effects-ui.js:34
+msgid "Link sides"
+msgstr ""
+
+#: assets/effects-ui.js:40
+msgid "Blur"
+msgstr ""
+
+#: assets/effects-ui.js:40
+msgid "Spread"
+msgstr ""
+
+#: assets/effects-ui.js:40
+msgid "Opacity"
+msgstr ""
+
+#: assets/effects-ui.js:42
+msgid "Shadow color"
+msgstr ""
+
+#: assets/effects-ui.js:46
+msgid "Edit shadow "
+msgstr ""
+
+#: assets/effects-ui.js:46
+msgid "Select shadow "
+msgstr ""
+
+#: assets/effects-ui.js:53
+#: assets/effects-ui.js:54
+msgid "Theme shadows"
+msgstr ""
+
+#: assets/effects-ui.js:58
+msgid "Layer 1"
+msgstr ""
+
+#: assets/effects-ui.js:60
+msgid "Layer "
+msgstr ""
+
+#: assets/effects-ui.js:64
+msgid "Shadow "
+msgstr ""
+
+#: assets/effects-ui.js:65
+msgid "+ Add a shadow"
+msgstr ""
+
+#: assets/effects-ui.js:67
+msgid "Shadow name"
+msgstr ""
+
+#: assets/effects-ui.js:70
+msgid "Drop shadow"
+msgstr ""
+
+#: assets/effects-ui.js:71
+msgid "Shadow mode"
+msgstr ""
+
+#: assets/effects-ui.js:71
+msgid "None"
+msgstr ""
+
+#: assets/effects-ui.js:72
+msgid "Choose a shadow"
+msgstr ""
+
+#: assets/effects-ui.js:73
+msgid "Box · box-shadow"
+msgstr ""
+
+#: assets/effects-ui.js:73
+msgid "Silhouette · drop-shadow"
+msgstr ""
+
+#: assets/effects-ui.js:75
+msgid "Follows the silhouette without spread."
+msgstr ""
+
+#: assets/effects-ui.js:89
+msgid "Advanced CSS"
+msgstr ""
+
+#: assets/effects-ui.js:89
+msgid "CSS declarations for this element"
+msgstr ""
+
+#: assets/effects-ui.js:89
+msgid "Declarations only, without selectors or braces. Can override visual settings."
+msgstr ""
+
+#: assets/effects-ui.js:90
+msgid "CSS not applied. Complete the declarations. Selectors, at-rules, URLs, and loading functions are unsupported."
+msgstr ""
+
+#: assets/effects-ui.js:95
+#: assets/layout-ui.js:22
+msgid "Spacing"
+msgstr ""
+
+#: assets/effects-ui.js:95
+msgid "spacing"
+msgstr ""
+
+#: assets/effects-ui.js:97
+msgid "Padding · inner spacing"
+msgstr ""
+
+#: assets/effects-ui.js:97
+msgid "Inner spacing · padding"
+msgstr ""
+
+#: assets/effects-ui.js:98
+msgid "Outer spacing · margin"
+msgstr ""
+
+#: assets/effects-ui.js:99
+#: assets/global-styles.js:36
+msgid "Borders"
+msgstr ""
+
+#: assets/effects-ui.js:99
+msgid "borders"
+msgstr ""
+
+#: assets/effects-ui.js:99
+msgid "Border · width"
+msgstr ""
+
+#: assets/flow.js:7
+msgid "bulleted list"
+msgstr ""
+
+#: assets/flow.js:7
+msgid "numbered list"
+msgstr ""
+
+#: assets/flow.js:7
+msgid "quote"
+msgstr ""
+
+#: assets/flow.js:7
+msgid "caption"
+msgstr ""
+
+#: assets/flow.js:7
+msgid "component"
+msgstr ""
+
+#: assets/global-styles.js:24
+msgid "Surface"
+msgstr ""
+
+#: assets/global-styles.js:30
+msgid "No color"
+msgstr ""
+
+#: assets/global-styles.js:36
+msgid "Button background"
+msgstr ""
+
+#: assets/global-styles.js:36
+msgid "Secondary surfaces"
+msgstr ""
+
+#: assets/global-styles.js:36
+msgid "Keyboard focus"
+msgstr ""
+
+#: assets/global-styles.js:39
+msgid "Color assignments"
+msgstr ""
+
+#: assets/image-ui.js:13
+#: assets/projects-ui.js:39
+msgid "Use this image"
+msgstr ""
+
+#: assets/image-ui.js:24
+msgid "Image #"
+msgstr ""
+
+#: assets/image-ui.js:25
+msgid "Replace image"
+msgstr ""
+
+#: assets/image-ui.js:25
+#: assets/projects-ui.js:79
+msgid "Choose an image"
+msgstr ""
+
+#: assets/image-ui.js:26
+msgid "Remove image"
+msgstr ""
+
+#: assets/image-ui.js:27
+msgid "Preview only. This image is excluded from the exported theme."
+msgstr ""
+
+#: assets/image-ui.js:27
+msgid "WordPress Media Library image · included in the exported theme."
+msgstr ""
+
+#: assets/image-ui.js:31
+msgid "Icon and image"
+msgstr ""
+
+#: assets/image-ui.js:32
+msgid "Custom bullet"
+msgstr ""
+
+#: assets/image-ui.js:32
+msgid "Decorative image"
+msgstr ""
+
+#: assets/image-ui.js:34
+msgid "Icon position"
+msgstr ""
+
+#: assets/image-ui.js:34
+msgid "Before text"
+msgstr ""
+
+#: assets/image-ui.js:34
+msgid "After text"
+msgstr ""
+
+#: assets/image-ui.js:36
+msgid "Image size (px)"
+msgstr ""
+
+#: assets/image-ui.js:37
+msgid "Distance from text (× unit)"
+msgstr ""
+
+#: assets/image-ui.js:38
+msgid "Vertical offset (px)"
+msgstr ""
+
+#: assets/image-ui.js:39
+msgid "Grid-linked distance · "
+msgstr ""
+
+#: assets/image-ui.js:43
+msgid "Separator appearance"
+msgstr ""
+
+#: assets/image-ui.js:44
+msgid "Line"
+msgstr ""
+
+#: assets/image-ui.js:45
+msgid "Width (%)"
+msgstr ""
+
+#: assets/image-ui.js:46
+msgid "Thickness (px)"
+msgstr ""
+
+#: assets/image-ui.js:48
+msgid "Separator image"
+msgstr ""
+
+#: assets/image-ui.js:49
+msgid "Height (× unit)"
+msgstr ""
+
+#: assets/image-ui.js:50
+msgid "Image display"
+msgstr ""
+
+#: assets/image-ui.js:50
+msgid "Contain · centered"
+msgstr ""
+
+#: assets/image-ui.js:50
+msgid "Repeat horizontally"
+msgstr ""
+
+#: assets/image-ui.js:50
+msgid "Stretch to full width"
+msgstr ""
+
+#: assets/image-ui.js:51
+msgid "Surrounding spacing"
+msgstr ""
+
+#: assets/image-ui.js:51
+msgid " (× unit)"
+msgstr ""
+
+#: assets/image-ui.js:52
+msgid "One unit = "
+msgstr ""
+
+#: assets/inspector-ui.js:74
+msgid "Reset "
+msgstr ""
+
+#: assets/inspector-ui.js:114
+msgid "Normal state / style reference"
+msgstr ""
+
+#: assets/inspector-ui.js:115
+msgid "Style reference"
+msgstr ""
+
+#: assets/inspector-ui.js:116
+msgid "Element reference"
+msgstr ""
+
+#: assets/inspector-ui.js:117
+msgid "Theme reference"
+msgstr ""
+
+#: assets/inspector-ui.js:120
+msgid "Local"
+msgstr ""
+
+#: assets/inspector-ui.js:120
+msgid "Inherited"
+msgstr ""
+
+#: assets/inspector-ui.js:120
+msgid "Custom value"
+msgstr ""
+
+#: assets/inspector-ui.js:120
+msgid "Inherited value"
+msgstr ""
+
+#: assets/inspector-ui.js:143
+msgid "Preview: "
+msgstr ""
+
+#: assets/inspector-ui.js:152
+msgid " · Preview: "
+msgstr ""
+
+#: assets/layout-ui.js:11
+msgid "Reference conversion: 1 rem = 16 px."
+msgstr ""
+
+#: assets/layout-ui.js:11
+msgid "Maximum width, constrained by the available space and site padding."
+msgstr ""
+
+#: assets/layout-ui.js:23
+msgid "Global block gap"
+msgstr ""
+
+#: assets/layout-ui.js:24
+msgid "Site padding"
+msgstr ""
+
+#: assets/layout-ui.js:24
+msgid "Site padding · padding"
+msgstr ""
+
+#: assets/layout-ui.js:26
+msgid "Content width (rem)"
+msgstr ""
+
+#: assets/layout-ui.js:27
+msgid "Wide width (rem)"
+msgstr ""
+
+#: assets/layout-ui.js:29
+msgid "Fluid widths"
+msgstr ""
+
+#: assets/layout-ui.js:29
+msgid "Content and wide width"
+msgstr ""
+
+#: assets/layout-ui.js:29
+msgid "Content only"
+msgstr ""
+
+#: assets/layout-ui.js:29
+msgid "Wide width only"
+msgstr ""
+
+#: assets/layout-ui.js:30
+msgid "Content: "
+msgstr ""
+
+#: assets/layout-ui.js:31
+msgid "Wide width up to (rem)"
+msgstr ""
+
+#: assets/layout-ui.js:31
+msgid "Maximum wide width (rem)"
+msgstr ""
+
+#: assets/preview-assets.js:13
+msgid "Preview asset unavailable. Try again."
+msgstr ""
+
+#: assets/preview.js:49
+#: assets/preview.js:123
+#: assets/styles-ui.js:12
+#: assets/styles-ui.js:29
+msgid "Styles"
+msgstr ""
+
+#: assets/preview.js:64
+msgid "Check the value of this field."
+msgstr ""
+
+#: assets/preview.js:65
+msgid "Submit · hover"
+msgstr ""
+
+#: assets/preview.js:94
+msgid "Click once to select the normal style. Click again to activate the tab."
+msgstr ""
+
+#: assets/preview.js:111
+msgid "Click once to select the normal style. Click again to open the accordion."
+msgstr ""
+
+#: assets/preview.js:201
+msgid "Restore the automatic grid position"
+msgstr ""
+
+#: assets/preview.js:202
+msgid "Move the grid vertically · Up and Down arrows"
+msgstr ""
+
+#: assets/preview.js:202
+msgid "Vertical grid offset"
+msgstr ""
+
+#: assets/preview.js:218
+msgid "Move the block in the article"
+msgstr ""
+
+#: assets/preview.js:219
+msgid "Move this block up"
+msgstr ""
+
+#: assets/preview.js:219
+msgid "Move this block down"
+msgstr ""
+
+#: assets/preview.js:346
+#: assets/preview.js:365
+msgid "Gutter: "
+msgstr ""
+
+#: assets/preview.js:401
+msgid "LINK"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "BUTTON"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "LIST"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "TABS"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "ACCORDION"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "SEPARATOR"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "QUOTE"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "CODE"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "CAPTION"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "FORM"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "IMAGE"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "TABLE"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "NAVIGATION"
+msgstr ""
+
+#: assets/preview.js:401
+msgid "PAGINATION"
+msgstr ""
+
+#: assets/preview.js:401
+msgid " · PANEL"
+msgstr ""
+
+#: assets/preview.js:401
+msgid " · ELEMENT"
+msgstr ""
+
+#: assets/preview.js:402
+msgid "Line height: "
+msgstr ""
+
+#: assets/preview.js:420
+msgid "this style"
+msgstr ""
+
+#: assets/preview.js:420
+msgid "this element"
+msgstr ""
+
+#: assets/preview.js:421
+msgid "Spacing: "
+msgstr ""
+
+#: assets/preview.js:421
+msgid " reference px"
+msgstr ""
+
+#: assets/preview.js:423
+msgid " · reference: "
+msgstr ""
+
+#: assets/preview.js:423
+msgid " px · rendered: "
+msgstr ""
+
+#: assets/preview.js:423
+msgid " px · drag or press ↑↓ · Alt: free movement"
+msgstr ""
+
+#: assets/projects-ui.js:12
+msgid "Unable to load."
+msgstr ""
+
+#: assets/projects-ui.js:18
+msgid "Theme “"
+msgstr ""
+
+#: assets/projects-ui.js:18
+msgid " ” installed. The active theme is unchanged."
+msgstr ""
+
+#: assets/projects-ui.js:33
+msgid "Saved version of “"
+msgstr ""
+
+#: assets/projects-ui.js:33
+msgid " ” exported."
+msgstr ""
+
+#: assets/projects-ui.js:35
+#: assets/projects-ui.js:48
+msgid "Action unavailable."
+msgstr ""
+
+#: assets/projects-ui.js:40
+msgid "Choose a PNG or JPG image."
+msgstr ""
+
+#: assets/projects-ui.js:53
+msgid "My new theme"
+msgstr ""
+
+#: assets/projects-ui.js:56
+msgid "Settings"
+msgstr ""
+
+#: assets/projects-ui.js:57
+msgid "My projects"
+msgstr ""
+
+#: assets/projects-ui.js:57
+msgid "Add a project"
+msgstr ""
+
+#: assets/projects-ui.js:58
+#: assets/projects-ui.js:91
+msgid "Limit of "
+msgstr ""
+
+#: assets/projects-ui.js:58
+#: assets/projects-ui.js:91
+msgid " projects reached. Existing projects can still be edited and exported. Delete a project to create another."
+msgstr ""
+
+#: assets/projects-ui.js:61
+msgid "No projects yet. Create your first theme."
+msgstr ""
+
+#: assets/projects-ui.js:64
+msgid "Open "
+msgstr ""
+
+#: assets/projects-ui.js:65
+msgid "Last saved"
+msgstr ""
+
+#: assets/projects-ui.js:67
+msgid "Rename "
+msgstr ""
+
+#: assets/projects-ui.js:67
+#: assets/projects-ui.js:94
+msgid "Rename"
+msgstr ""
+
+#: assets/projects-ui.js:69
+#: assets/settings-ui.js:7
+msgid "Theme information"
+msgstr ""
+
+#: assets/projects-ui.js:71
+msgid "Export the last saved version"
+msgstr ""
+
+#: assets/projects-ui.js:71
+msgid "Export ZIP"
+msgstr ""
+
+#: assets/projects-ui.js:73
+msgid "Install the last saved version"
+msgstr ""
+
+#: assets/projects-ui.js:73
+msgid "Your account cannot install themes"
+msgstr ""
+
+#: assets/projects-ui.js:73
+msgid "Install"
+msgstr ""
+
+#: assets/projects-ui.js:75
+msgid "Delete "
+msgstr ""
+
+#: assets/projects-ui.js:75
+msgid "Delete"
+msgstr ""
+
+#: assets/projects-ui.js:77
+msgid "1,200 × 900 px recommended — PNG or JPG."
+msgstr ""
+
+#: assets/projects-ui.js:78
+msgid "Theme image preview"
+msgstr ""
+
+#: assets/projects-ui.js:79
+msgid "Replace"
+msgstr ""
+
+#: assets/projects-ui.js:79
+msgid "Remove"
+msgstr ""
+
+#: assets/projects-ui.js:80
+msgid "Description"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "Author"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "Author website"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "Theme version"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "Theme website"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "License"
+msgstr ""
+
+#: assets/projects-ui.js:81
+msgid "License URL"
+msgstr ""
+
+#: assets/projects-ui.js:90
+msgid "Delete the project?"
+msgstr ""
+
+#: assets/projects-ui.js:90
+msgid "Duplicate project"
+msgstr ""
+
+#: assets/projects-ui.js:90
+msgid "Rename theme"
+msgstr ""
+
+#: assets/projects-ui.js:90
+msgid "New project"
+msgstr ""
+
+#: assets/projects-ui.js:93
+msgid "The project “"
+msgstr ""
+
+#: assets/projects-ui.js:93
+msgid " ” will be permanently deleted. Media and previously exported themes will be kept."
+msgstr ""
+
+#: assets/projects-ui.js:94
+msgid "Delete permanently"
+msgstr ""
+
+#: assets/projects-ui.js:94
+msgid "Duplicate and open"
+msgstr ""
+
+#: assets/projects-ui.js:94
+msgid "Create and open"
+msgstr ""
+
+#: assets/rhythm.js:37
+msgid "Heading → paragraph"
+msgstr ""
+
+#: assets/rhythm.js:37
+msgid "Paragraph → paragraph"
+msgstr ""
+
+#: assets/rhythm.js:37
+msgid "Paragraph → heading"
+msgstr ""
+
+#: assets/rhythm.js:37
+msgid "Heading → heading"
+msgstr ""
+
+#: assets/rhythm.js:37
+msgid "Content end"
+msgstr ""
+
+#: assets/settings-ui.js:4
+msgid "← Studio projects"
+msgstr ""
+
+#: assets/settings-ui.js:5
+msgid "AI assistant"
+msgstr ""
+
+#: assets/settings-ui.js:6
+msgid "External assistants"
+msgstr ""
+
+#: assets/settings-ui.js:7
+msgid "Version "
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "Project"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "1 MB · Custom CSS: 64 KB"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "Images"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "8 MB total · SVG: 1 MB per file"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "3 MB and 4 megapixels per image · 4 MB total"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "Fonts"
+msgstr ""
+
+#: assets/settings-ui.js:8
+msgid "4 MB per file · 8 MB total · 12 families"
+msgstr ""
+
+#: assets/settings-ui.js:9
+msgid "These settings apply to the plugin. WordPress Connectors manages API keys."
+msgstr ""
+
+#: assets/spacing-ui.js:11
+msgid "The next block’s before spacing takes precedence."
+msgstr ""
+
+#: assets/spacing-ui.js:11
+msgid "Container start"
+msgstr ""
+
+#: assets/spacing-ui.js:11
+msgid "Container end"
+msgstr ""
+
+#: assets/spacing-ui.js:14
+msgid "Spacing before"
+msgstr ""
+
+#: assets/spacing-ui.js:14
+msgid "Spacing after"
+msgstr ""
+
+#: assets/spacing-ui.js:19
+msgid "Use block relationships"
+msgstr ""
+
+#: assets/styles-ui.js:35
+msgid "Delete this style"
+msgstr ""
+
+#: assets/styles-ui.js:38
+msgid "Whole component style"
+msgstr ""
+
+#: assets/styles-ui.js:38
+msgid "Element style"
+msgstr ""
+
+#: assets/styles-ui.js:39
+msgid "The style includes all parts of the component."
+msgstr ""
+
+#: assets/styles-ui.js:39
+msgid "Style:"
+msgstr ""
+
+#: assets/styles-ui.js:39
+msgid "Style"
+msgstr ""
+
+#: assets/styles-ui.js:40
+msgid "+ Add a style"
+msgstr ""
+
+#: assets/styles-ui.js:45
+msgid "Add a style"
+msgstr ""

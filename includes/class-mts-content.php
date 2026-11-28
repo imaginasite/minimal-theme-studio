@@ -57,12 +57,12 @@ class MTS_Content {
         return $css;
     }
     public static function specimen($type,$id='example'){
-        if('quote'===$type){return '<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>Le design donne une forme aux idées et du sens aux détails.</p><!-- /wp:paragraph --><cite>Une citation pour inspirer</cite></blockquote><!-- /wp:quote -->';}
+        if('quote'===$type){return '<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>' . esc_html__( 'Design gives form to ideas and meaning to details.', 'minimal-theme-studio' ) . '</p><!-- /wp:paragraph --><cite>' . esc_html__( 'A quote for inspiration', 'minimal-theme-studio' ) . '</cite></blockquote><!-- /wp:quote -->';}
         if('preformatted'===$type){return '<!-- wp:code --><pre class="wp-block-code"><code>const theme = {
-  name: "Mon thème",
+  name: "' . esc_html__( 'My theme', 'minimal-theme-studio' ) . '",
   rhythm: 8
 };</code></pre><!-- /wp:code -->';}
-        if('caption'===$type){return '<!-- wp:html --><figure class="mts-caption-example"><div style="background:#f0f0f1;min-height:6rem;display:grid;place-items:center" aria-hidden="true">Aperçu d’un média</div><figcaption class="wp-element-caption">Une légende accompagne et précise le contenu du média.</figcaption></figure><!-- /wp:html -->';}
+        if('caption'===$type){return '<!-- wp:html --><figure class="mts-caption-example"><div style="background:#f0f0f1;min-height:6rem;display:grid;place-items:center" aria-hidden="true">' . esc_html__( 'Media preview', 'minimal-theme-studio' ) . '</div><figcaption class="wp-element-caption">' . esc_html__( 'A caption describes and adds context to the media.', 'minimal-theme-studio' ) . '</figcaption></figure><!-- /wp:html -->';}
         if('form'===$type){return MTS_Forms::specimen($id);}
         return '';
     }

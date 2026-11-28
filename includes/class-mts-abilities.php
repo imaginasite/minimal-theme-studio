@@ -13,15 +13,15 @@ class MTS_Abilities {
         return array('available'=>function_exists('wp_register_ability'),'enabled'=>self::enabled(),'mcp'=>class_exists('WP\\MCP\\Core\\McpAdapter'),'endpoint'=>rest_url('mcp/mcp-adapter-default-server'),'canConfigure'=>current_user_can('manage_options'),'abilities'=>array_keys(self::definitions()));
     }
     public static function settings($request){
-        if(!current_user_can('manage_options'))return self::error('Droits insuffisants.',403);
+        if(!current_user_can('manage_options'))return self::error(__( 'Insufficient permissions.', 'minimal-theme-studio' ),403);
         $input=$request->get_json_params();
-        if(!is_array($input)||array_keys($input)!==array('enabled')||!is_bool($input['enabled']))return self::error('Réglage de connexion invalide.');
+        if(!is_array($input)||array_keys($input)!==array('enabled')||!is_bool($input['enabled']))return self::error(__( 'Invalid connection setting.', 'minimal-theme-studio' ));
         update_option(self::OPTION,$input['enabled'],false);return self::status();
     }
     private static function error($message,$status=400){return new WP_Error('mts_ability',$message,array('status'=>$status));}
     public static function category(){
         if(function_exists('wp_register_ability_category')){
-            wp_register_ability_category('minimal-theme-studio',array('label'=>'Minimal Theme Studio','description'=>'Conception et validation de projets de thèmes blocs.'));
+            wp_register_ability_category('minimal-theme-studio',array('label'=>'Minimal Theme Studio','description'=>__( 'Design and validate block theme projects.', 'minimal-theme-studio' )));
         }
     }
     private static function object_schema($properties=array(),$required=array()){
@@ -40,14 +40,14 @@ class MTS_Abilities {
         'lecture'=>array('typography'=>'all','spacing'=>'follow','content'=>'follow','linkContentTypography'=>true),
         'mixte'=>array('typography'=>'titles','spacing'=>'follow','content'=>'stable','linkContentTypography'=>false));}
     private static function definitions(){
-        $id=array('type'=>'string','pattern'=>'^[a-z0-9-]{1,48}$','description'=>'Identifiant retourné par list-projects. Projets du compte et du site courants uniquement.');
-        $revision=array('type'=>'integer','minimum'=>1,'description'=>'Révision exacte retournée par get-project. Relire après un conflit.');
-        $name=array('type'=>'string','minLength'=>1,'maxLength'=>160,'description'=>'Nom du thème (160 octets maximum).');
-        $chart=array('type'=>'string','enum'=>array_keys(MTS_Charts::catalogue()),'description'=>'Optionnel : appliquer cette charte avant les modifications. Réinitialise les styles comme dans le Studio.');
+        $id=array('type'=>'string','pattern'=>'^[a-z0-9-]{1,48}$','description'=>__( 'ID returned by list-projects. Only projects for the current account and site.', 'minimal-theme-studio' ));
+        $revision=array('type'=>'integer','minimum'=>1,'description'=>__( 'Exact revision returned by get-project. Read again after a conflict.', 'minimal-theme-studio' ));
+        $name=array('type'=>'string','minLength'=>1,'maxLength'=>160,'description'=>__( 'Theme name (up to 160 bytes).', 'minimal-theme-studio' ));
+        $chart=array('type'=>'string','enum'=>array_keys(MTS_Charts::catalogue()),'description'=>__( 'Optional: apply this preset before the changes. Resets styles as in Studio.', 'minimal-theme-studio' ));
         $properties=array();$defaults=MTS_Project::defaults();
-        $units=array('scale'=>'base en rem (1 = 16 px), ratio sans unité. Recalcule les tailles liées.', 'typography'=>'body, h1…h6 : size en rem, lineHeight multiplicateur, rank entier 0…8, scaleLinked booléen, font identifiant. Une size seule devient personnalisée.', 'grid'=>'base en px (4…32), linked booléen.', 'layout'=>'Dimensions stockées en unités de grille, pas en rem. Lire get-capabilities et get-project.', 'design'=>'Palette et styles. Les tableaux de valeurs sont remplacés intégralement ; les objets sont fusionnés. Utiliser les clés et unités de get-project.', 'adaptation'=>'Bornes en px, facteurs numériques (1.25 = 125 %). Une liaison active synchronise les facteurs texte/contenu.', 'spacing'=>'Espacements en unités de grille.', 'headingGaps'=>'Espaces avant/après en unités de grille ; null rétablit le rythme global.', 'relations'=>'Espacements relationnels en unités de grille.');
+        $units=array('scale'=>__( 'base in rem (1 = 16 px), unitless ratio. Recalculates linked sizes.', 'minimal-theme-studio' ), 'typography'=>__( 'body, h1…h6: size in rem, lineHeight multiplier, integer rank 0–8, scaleLinked boolean, font ID. A size on its own becomes custom.', 'minimal-theme-studio' ), 'grid'=>__( 'base in px (4–32), linked is a boolean.', 'minimal-theme-studio' ), 'layout'=>__( 'Dimensions use grid units. See get-capabilities and get-project.', 'minimal-theme-studio' ), 'design'=>__( 'Palette and styles. Arrays are replaced in full and objects are merged. Use keys and units from get-project.', 'minimal-theme-studio' ), 'adaptation'=>__( 'Bounds in px, numeric factors (1.25 = 125%). Linking synchronizes the text and content factors.', 'minimal-theme-studio' ), 'spacing'=>__( 'Spacing in grid units.', 'minimal-theme-studio' ), 'headingGaps'=>__( 'Before and after spacing in grid units. null restores the global rhythm.', 'minimal-theme-studio' ), 'relations'=>__( 'Relational spacing in grid units.', 'minimal-theme-studio' ));
         foreach(array('name','defaultFont','headingFont','hierarchy','rhythmMode','scale','typography','grid','layout','design','adaptation','spacing','headingGaps','relations','editorOptions','motion','siteBackground','globalStyles')as $key){
-            $properties[$key]=self::value_schema($defaults[$key]);$properties[$key]['description']=$units[$key]??'Valeur du projet ; consulter get-project et get-capabilities.';
+            $properties[$key]=self::value_schema($defaults[$key]);$properties[$key]['description']=$units[$key]??__( 'Project value. See get-project and get-capabilities.', 'minimal-theme-studio' );
         }
         $properties['siteBackground']=MTS_Background::schema();$properties['globalStyles']=MTS_Global_Styles::schema();
         $properties['adaptation']['properties']['profile']['enum']=array_keys(self::profiles());
@@ -56,26 +56,26 @@ class MTS_Abilities {
         foreach(array('typography'=>array('stable','titles','all'),'spacing'=>array('stable','follow'),'content'=>array('stable','follow'))as $field=>$choices)$properties['adaptation']['properties'][$field]['enum']=$choices;
         foreach(array('minViewport'=>array(240,2400),'maxViewport'=>array(400,4000),'minScale'=>array(.75,1),'maxScale'=>array(1,1.5),'contentMinScale'=>array(.75,1),'contentMaxScale'=>array(1,1.5))as $field=>$range){$properties['adaptation']['properties'][$field]['minimum']=$range[0];$properties['adaptation']['properties'][$field]['maximum']=$range[1];}
 
-        $properties['adaptation']['properties']['profile']['description']='Appliquer le profil comme dans le Studio, puis les autres champs explicites. Réinitialise les bornes aux valeurs du profil.';
+        $properties['adaptation']['properties']['profile']['description']=__( 'Apply the profile as in Studio, then apply the other explicit fields. Resets the bounds to the profile values.', 'minimal-theme-studio' );
         foreach($properties['headingGaps']['properties']as &$gap_schema){foreach(array('before','after')as $side)$gap_schema['properties'][$side]=array('type'=>array('number','null'));}unset($gap_schema);
         $design_properties=array();foreach($defaults['design']as $key=>$v){$design_properties[$key]=array('type'=>in_array($key,array('palette','shadows','listStyles','buttonStyles','separatorStyles','canvas','textExamples','articleOrder'),true)?'array':'object');}
         $properties['design']=array('type'=>'object','properties'=>$design_properties,'additionalProperties'=>false,'description'=>$units['design']);
         $properties=MTS_Parameter_Schema::extend($properties);
-        $changes=array('type'=>'object','properties'=>$properties,'additionalProperties'=>false,'description'=>'Modification partielle. Objets fusionnés récursivement ; tableaux remplacés ; null conservé si accepté par le modèle. Champs absents conservés. Aucun code PHP ou sélecteur CSS arbitraire.');
+        $changes=array('type'=>'object','properties'=>$properties,'additionalProperties'=>false,'description'=>__( 'Partial update. Objects merge recursively, arrays are replaced, and null is kept where supported. Missing fields are preserved. Arbitrary PHP and CSS selectors are unsupported.', 'minimal-theme-studio' ));
         $edit=self::object_schema(array('project_id'=>$id,'revision'=>$revision,'changes'=>$changes,'theme'=>array('type'=>'object','description'=>'Supported native theme.json fragment. Discover via get-design-overview and get-element-schema.'),'studio'=>array('type'=>'object','description'=>'Studio-only grid, scale, adaptation and explicit element states. Never mix with changes.'),'chart'=>$chart,'command'=>MTS_Commands::command_schema()),array('project_id','revision'));
         $edit['anyOf']=array(array('required'=>array('changes')),array('required'=>array('theme')),array('required'=>array('studio')),array('required'=>array('command')));
         return array(
-            'get-inspector-controls'=>array('Lire les réglages de l’inspecteur','Pour modifier un élément : lire ce catalogue de libellés, valeurs, unités et limites, puis utiliser command dans preview-changes ou update-project. Aucune traduction vers les chemins internes n’est nécessaire.',self::object_schema(array('project_id'=>$id,'selection'=>MTS_Commands::selection_schema()),array('project_id','selection')),true),
-            'get-design-overview'=>array('Découvrir le design','Lire un résumé compact et le protocole WordPress du projet avant de demander un schéma d’élément.',self::object_schema(array('project_id'=>$id),array('project_id')),true),
-            'get-parameter-schema'=>array('Décrire un paramètre','Schéma ciblé et valeur courante pour tout paramètre de conception, y compris effets, variantes et médias.',self::object_schema(array('project_id'=>$id,'path'=>array('type'=>'string','maxLength'=>200)),array('project_id','path')),true),
-            'get-element-schema'=>array('Décrire un élément','Propriétés prises en charge, unités, états, valeurs courantes et exemple pour une cible du Studio. Lire les cibles via get-design-overview.',self::object_schema(array('project_id'=>$id,'element'=>array('type'=>'string','maxLength'=>100)),array('project_id','element')),true),
-            'get-capabilities'=>array('Lire les possibilités du Studio','Lire les chartes, polices, unités et limites avant de préparer un projet.',self::object_schema(),true),
-            'list-projects'=>array('Lister les projets','Lister les projets accessibles au compte connecté sur ce site.',self::object_schema(),true),
-            'get-project'=>array('Lire un projet','Lire sa configuration complète et sa révision avant de proposer des changements.',self::object_schema(array('project_id'=>$id),array('project_id')),true),
-            'create-project'=>array('Créer un projet','Créer un projet indépendant ; ne modifie pas le thème actif.',self::object_schema(array('name'=>$name,'chart'=>$chart),array('name')),false),
-            'duplicate-project'=>array('Dupliquer un projet','Créer une copie indépendante du projet à la révision demandée.',self::object_schema(array('project_id'=>$id,'revision'=>$revision,'name'=>$name),array('project_id','revision','name')),false),
-            'preview-changes'=>array('Préparer des modifications','Valider une proposition et résumer les différences sans enregistrer. Ce résultat est une configuration, pas une capture visuelle.', $edit,true),
-            'update-project'=>array('Enregistrer des modifications','Valider puis enregistrer toutes les modifications du projet en une opération. Ne pas appeler sans demande de modification de l’utilisateur. Relire la révision après chaque enregistrement.', $edit,false),
+            'get-inspector-controls'=>array(__( 'Read inspector controls', 'minimal-theme-studio' ),__( 'To edit an element, read its control labels, values, units, and limits, then use command in preview-changes or update-project. Use the control IDs directly.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id,'selection'=>MTS_Commands::selection_schema()),array('project_id','selection')),true),
+            'get-design-overview'=>array(__( 'Explore the design', 'minimal-theme-studio' ),__( 'Read a compact summary and the WordPress project protocol before requesting an element schema.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id),array('project_id')),true),
+            'get-parameter-schema'=>array(__( 'Describe a parameter', 'minimal-theme-studio' ),__( 'Targeted schema and current value for any design setting, including effects, variants, and media.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id,'path'=>array('type'=>'string','maxLength'=>200)),array('project_id','path')),true),
+            'get-element-schema'=>array(__( 'Describe an element', 'minimal-theme-studio' ),__( 'Supported properties, units, states, current values, and an example for a Studio target. See get-design-overview for targets.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id,'element'=>array('type'=>'string','maxLength'=>100)),array('project_id','element')),true),
+            'get-capabilities'=>array(__( 'Read Studio capabilities', 'minimal-theme-studio' ),__( 'Read the presets, fonts, units, and limits before preparing a project.', 'minimal-theme-studio' ),self::object_schema(),true),
+            'list-projects'=>array(__( 'List projects', 'minimal-theme-studio' ),__( 'List projects available to the connected account on this site.', 'minimal-theme-studio' ),self::object_schema(),true),
+            'get-project'=>array(__( 'Read a project', 'minimal-theme-studio' ),__( 'Read its full settings and revision before suggesting changes.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id),array('project_id')),true),
+            'create-project'=>array(__( 'Create a project', 'minimal-theme-studio' ),__( 'Create an independent project. The active theme is unchanged.', 'minimal-theme-studio' ),self::object_schema(array('name'=>$name,'chart'=>$chart),array('name')),false),
+            'duplicate-project'=>array(__( 'Duplicate a project', 'minimal-theme-studio' ),__( 'Create an independent copy of the project at the requested revision.', 'minimal-theme-studio' ),self::object_schema(array('project_id'=>$id,'revision'=>$revision,'name'=>$name),array('project_id','revision','name')),false),
+            'preview-changes'=>array(__( 'Prepare changes', 'minimal-theme-studio' ),__( 'Validate a proposal and summarize the differences without saving. The result contains settings only.', 'minimal-theme-studio' ), $edit,true),
+            'update-project'=>array(__( 'Save changes', 'minimal-theme-studio' ),__( 'Validate and save all project changes in one operation. Only use this when the user requests changes. Read the revision again after each save.', 'minimal-theme-studio' ), $edit,false),
         );
     }
     public static function register(){
@@ -89,13 +89,13 @@ class MTS_Abilities {
         }
     }
     public static function permission($input=array()){
-        if(!self::enabled()||!get_current_user_id()||!current_user_can('edit_theme_options'))return self::error('Connexion IA désactivée ou droits insuffisants.',403);
-        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES)return MTS_Limits::error('Demande trop volumineuse : limite de 1 Mo.');
+        if(!self::enabled()||!get_current_user_id()||!current_user_can('edit_theme_options'))return self::error(__( 'AI connection disabled or insufficient permissions.', 'minimal-theme-studio' ),403);
+        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES)return MTS_Limits::error(__( 'Request too large. The limit is 1 MB.', 'minimal-theme-studio' ));
         return true;
     }
     public static function execute($name,$input=array()){
         $allowed=self::permission($input);if(is_wp_error($allowed))return $allowed;
-        $definitions=self::definitions();if(!isset($definitions[$name]))return self::error('Action inconnue.');
+        $definitions=self::definitions();if(!isset($definitions[$name]))return self::error(__( 'Unknown action.', 'minimal-theme-studio' ));
         $valid=rest_validate_value_from_schema($input,$definitions[$name][2],'input');if(is_wp_error($valid))return $valid;
         if('get-capabilities'===$name)return self::capabilities();
         if('list-projects'===$name)return array('projects'=>MTS_Projects::listing());
@@ -109,7 +109,7 @@ class MTS_Abilities {
         if('get-parameter-schema'===$name)return MTS_Parameter_Schema::read($record['project'],$input['path'],self::changes_schema());
         if('get-inspector-controls'===$name){$scope=MTS_Commands::scope($record['project'],$input['selection']);if(is_wp_error($scope))return $scope;$catalogue=MTS_Commands::context($record['project'],$scope);return array('id'=>$record['id'],'revision'=>$record['revision'])+$catalogue+array('previewExample'=>array('project_id'=>$record['id'],'revision'=>$record['revision'],'command'=>array('selection'=>$input['selection'],'edits'=>$catalogue['responseExample']['edits'])));}
         if('get-element-schema'===$name)return MTS_Theme_Patch::schema($input['element'],$record['project']);
-        if($record['revision']!==$input['revision'])return self::error('Ce projet a changé. Relisez-le avant de continuer.',409);
+        if($record['revision']!==$input['revision'])return self::error(__( 'This project has changed. Read it again before continuing.', 'minimal-theme-studio' ),409);
         if('duplicate-project'===$name)return MTS_Projects::create($input['name'],$record['project']);
         $project=self::propose($record['project'],$input);if(is_wp_error($project))return $project;
         $diff=array();self::diff($record['project'],$project,'',$diff);
@@ -151,9 +151,9 @@ class MTS_Abilities {
     }
     private static function is_list($value){return is_array($value)&&(!$value||array_keys($value)===range(0,count($value)-1));}
     private static function merge($base,$patch,$depth=0){
-        if($depth>24)return self::error('Modifications trop imbriquées.');
+        if($depth>24)return self::error(__( 'Changes are nested too deeply.', 'minimal-theme-studio' ));
         foreach($patch as $key=>$value){
-            if(in_array((string)$key,array('__proto__','constructor','prototype'),true))return self::error('Clé de modification interdite.');
+            if(in_array((string)$key,array('__proto__','constructor','prototype'),true))return self::error(__( 'Change key is not allowed.', 'minimal-theme-studio' ));
             if($key==='textSelections'&&is_array($value)&&isset($base[$key])&&is_array($base[$key])){$base[$key]=array_replace($base[$key],$value);continue;}
             if(is_array($value)&&(!self::is_list($value)||!$value)&&isset($base[$key])&&is_array($base[$key])&&!self::is_list($base[$key])){
                 $next=self::merge($base[$key],$value,$depth+1);if(is_wp_error($next))return $next;$base[$key]=$next;
@@ -162,11 +162,11 @@ class MTS_Abilities {
     }
     private static function propose($original,$input){
         if(array_key_exists('command',$input)){
-            foreach(array('changes','theme','studio','chart')as $field)if(array_key_exists($field,$input))return self::error('Ne mélangez pas command avec les autres formats de proposition.');
+            foreach(array('changes','theme','studio','chart')as $field)if(array_key_exists($field,$input))return self::error(__( 'Keep command separate from other proposal formats.', 'minimal-theme-studio' ));
             $scope=MTS_Commands::scope($original,$input['command']['selection']);if(is_wp_error($scope))return $scope;$result=MTS_Commands::apply($original,$scope,$input['command']['edits']);return is_wp_error($result)?$result:$result['project'];
         }
         $base=isset($input['chart'])?MTS_Charts::apply($original,$input['chart']):$original;if(is_wp_error($base))return $base;
-        if(array_key_exists('changes',$input)&&(array_key_exists('theme',$input)||array_key_exists('studio',$input)))return self::error('Ne mélangez pas changes avec theme/studio.');
+        if(array_key_exists('changes',$input)&&(array_key_exists('theme',$input)||array_key_exists('studio',$input)))return self::error(__( 'Keep changes separate from theme/studio.', 'minimal-theme-studio' ));
         $changes=$input['changes']??MTS_Theme_Patch::translate($base,$input['theme']??array(),$input['studio']??array());if(is_wp_error($changes))return $changes;
         if(isset($changes['adaptation']['profile'])){
             $profile=$changes['adaptation']['profile'];

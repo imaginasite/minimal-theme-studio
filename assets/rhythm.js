@@ -1,6 +1,7 @@
 /* Pure rhythm calculations. Values in reference px (16px root); exports use rem. */
 (function (root) {
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => globalThis.MTS_PREVIEW?.translations?.[message]?.[0] ?? message);
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const round = (value) => Math.round(value * 1e6) / 1e6;
     function scaleSize(scale, rank) { return round(Number(scale.base) * Math.pow(Number(scale.ratio), Number(rank))); }
@@ -21,7 +22,7 @@
         return syncRhythm(next);
     }
     function hierarchyChanged(project) { const ranks=hierarchyRanks(project);return Object.entries(project.typography).some(([key,type])=>key!=='body'&&(!type.scaleLinked||type.rank!==ranks[key])); }
-    function presetSizes(project) {const ranks=hierarchyRanks(project);return [['small','Petit',project.scale.base*.875],['medium','Normal',project.scale.base],['large','Grand',scaleSize(project.scale,ranks.h3)],['x-large','Très grand',scaleSize(project.scale,ranks.h2)],['xx-large','Énorme',scaleSize(project.scale,ranks.h1)]];}
+    function presetSizes(project) {const ranks=hierarchyRanks(project);return [['small',__( 'Small', 'minimal-theme-studio' ),project.scale.base*.875],['medium',__( 'Normal', 'minimal-theme-studio' ),project.scale.base],['large',__( 'Large', 'minimal-theme-studio' ),scaleSize(project.scale,ranks.h3)],['x-large',__( 'Extra large', 'minimal-theme-studio' ),scaleSize(project.scale,ranks.h2)],['xx-large',__( 'Huge', 'minimal-theme-studio' ),scaleSize(project.scale,ranks.h1)]];}
     function linePixels(project, key) {
         const type = project.typography[key];
         const raw = Number(type.size) * 16 * Number(type.lineHeight);
@@ -33,7 +34,7 @@
         const step = linked && !bypass ? base / 2 : 1;
         return round(clamp(Math.floor(pixels / step + 0.5) * step / base, 0, 32));
     }
-    const relationLabels = { heading_body: 'Titre → paragraphe', body_body: 'Paragraphe → paragraphe', body_heading: 'Paragraphe → titre', heading_heading: 'Titre → titre', tail: 'Fin du contenu' };
+    const relationLabels = { heading_body: __( 'Heading → paragraph', 'minimal-theme-studio' ), body_body: __( 'Paragraph → paragraph', 'minimal-theme-studio' ), body_heading: __( 'Paragraph → heading', 'minimal-theme-studio' ), heading_heading: __( 'Heading → heading', 'minimal-theme-studio' ), tail: __( 'Content end', 'minimal-theme-studio' ) };
     function relationFor(previous, next) {
         if (!next) return 'tail';
         return (previous === 'body' ? 'body' : 'heading') + '_' + (next === 'body' ? 'body' : 'heading');

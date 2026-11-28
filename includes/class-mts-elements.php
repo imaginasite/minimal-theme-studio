@@ -20,7 +20,7 @@ class MTS_Elements {
         if(isset($enums[$prop])&&in_array($v,$enums[$prop],true))return $v;
         if(in_array($prop,array('outlineWidth','outlineOffset'),true)&&is_numeric($v)&&is_finite((float)$v)&&$v>=('outlineWidth'===$prop?1:0)&&$v<=16)return round((float)$v,3);
         if('outlineColor'===$prop&&is_string($v)&&(preg_match('/^#[a-f0-9]{6}(?:[0-9a-fA-F]{2})?$/iD',$v)||(0===strpos($v,'palette:')&&in_array(substr($v,8),array_column($palette,'slug'),true))))return $v;
-        return new WP_Error('mts_invalid_element','Propriété d’image, de tableau ou de focus invalide.',array('status'=>400));
+        return new WP_Error('mts_invalid_element',__( 'Invalid image, table, or focus property.', 'minimal-theme-studio' ),array('status'=>400));
     }
     public static function extra_props($p){
         $ratio = $p['aspectRatio'] ?? 'auto';
@@ -67,8 +67,8 @@ class MTS_Elements {
     public static function image_placeholder(){return '<!-- wp:image -->'."\n".'<figure class="wp-block-image"><img alt=""/></figure>'."\n".'<!-- /wp:image -->';}
     public static function specimen($type,$p,$assets=null){
         if('image'===$type&&'export'===($assets['mode']??''))return self::image_placeholder();
-        if('image'===$type){$src=esc_attr(self::image_data($p,$assets));return '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="'.$src.'" alt="'.esc_attr(MTS_Design::effective($p,'image')['imageAlt']??(MTS_Context::id($p)?MTS_Context::data($p)['alt']:'Image de démonstration')).'"/><figcaption class="wp-element-caption">Une image et sa légende.</figcaption></figure><!-- /wp:image -->';}
-        if('table'===$type){return '<!-- wp:table --><figure class="wp-block-table"><table><thead><tr><th>Élément</th><th>Usage</th><th>Rythme</th></tr></thead><tbody><tr><td>Titre</td><td>Structurer la lecture</td><td>Échelle</td></tr><tr><td>Paragraphe</td><td>Développer une idée</td><td>Grille</td></tr><tr><td>Légende</td><td>Préciser un média</td><td>Petit</td></tr></tbody></table><figcaption class="wp-element-caption">Un tableau pour comparer les styles.</figcaption></figure><!-- /wp:table -->';}
+        if('image'===$type){$src=esc_attr(self::image_data($p,$assets));return '<!-- wp:image {"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="'.$src.'" alt="'.esc_attr(MTS_Design::effective($p,'image')['imageAlt']??(MTS_Context::id($p)?MTS_Context::data($p)['alt']:__( 'Demo image', 'minimal-theme-studio' ))).'"/><figcaption class="wp-element-caption">' . esc_html__( 'An image and its caption.', 'minimal-theme-studio' ) . '</figcaption></figure><!-- /wp:image -->';}
+        if('table'===$type){return '<!-- wp:table --><figure class="wp-block-table"><table><thead><tr><th>' . esc_html__( 'Element', 'minimal-theme-studio' ) . '</th><th>' . esc_html__( 'Use', 'minimal-theme-studio' ) . '</th><th>' . esc_html__( 'Rhythm', 'minimal-theme-studio' ) . '</th></tr></thead><tbody><tr><td>' . esc_html__( 'Heading', 'minimal-theme-studio' ) . '</td><td>Structurer la lecture</td><td>' . esc_html__( 'Scale', 'minimal-theme-studio' ) . '</td></tr><tr><td>' . esc_html__( 'Paragraph', 'minimal-theme-studio' ) . '</td><td>' . esc_html__( 'Develop an idea', 'minimal-theme-studio' ) . '</td><td>' . esc_html__( 'Grid', 'minimal-theme-studio' ) . '</td></tr><tr><td>' . esc_html__( 'Caption', 'minimal-theme-studio' ) . '</td><td>' . esc_html__( 'Describe the media', 'minimal-theme-studio' ) . '</td><td>' . esc_html__( 'Small', 'minimal-theme-studio' ) . '</td></tr></tbody></table><figcaption class="wp-element-caption">' . esc_html__( 'A table for comparing styles.', 'minimal-theme-studio' ) . '</figcaption></figure><!-- /wp:table -->';}
         return '';
     }
 }

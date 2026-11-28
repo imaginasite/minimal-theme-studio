@@ -74,7 +74,7 @@ class MTS_Fonts {
             $request = new WP_REST_Request('POST', '/wp/v2/font-families');
             $request->set_param('font_family_settings', wp_json_encode(array('name'=>str_replace(' · Studio','',$font['label']), 'slug'=>$slug, 'fontFamily'=>$font['family'])));
             $response = rest_do_request($request);
-            if ($response->get_status() !== 201) { return new WP_Error('mts_font_install', 'Installation de la famille impossible dans la bibliothèque WordPress.', array('status'=>500)); }
+            if ($response->get_status() !== 201) { return new WP_Error('mts_font_install', __( 'Unable to install the family in the WordPress Font Library.', 'minimal-theme-studio' ), array('status'=>500)); }
             $id = $response->get_data()['id']; $created = array(); $failed = false;
             update_post_meta($id, '_mts_bundled_font', $slug);
             foreach ($font['faces'] as $face) {
@@ -95,7 +95,7 @@ class MTS_Fonts {
             if ($failed) {
                 foreach (get_posts(array('post_type'=>'wp_font_face','post_parent'=>$id,'numberposts'=>-1)) as $post) { wp_delete_post($post->ID,true); }
                 wp_delete_post($id,true); foreach ($created as $path) { wp_delete_file($path); }
-                return new WP_Error('mts_font_install','Installation des fichiers de police impossible dans WordPress.',array('status'=>500));
+                return new WP_Error('mts_font_install',__( 'Unable to install font files in WordPress.', 'minimal-theme-studio' ),array('status'=>500));
             }
             copy(dirname(__DIR__) . '/assets/fonts/' . $slug . '/OFL.txt', $dir['basedir'] . '/mts-' . $slug . '-OFL.txt');
         }
@@ -164,24 +164,24 @@ class MTS_Fonts {
         $bundled = self::bundled();
         $catalog = $bundled + self::installed();
         $families = array(); $files = array(); $native = array();
-        $used=array_values(array_diff(self::used($project),array('inherit')));if(count($used)>12){return MTS_Limits::error('Limitez le projet à 12 familles de police distinctes.');}
+        $used=array_values(array_diff(self::used($project),array('inherit')));if(count($used)>12){return MTS_Limits::error(__( 'Use no more than 12 distinct font families per project.', 'minimal-theme-studio' ));}
         $total=0;
         foreach ( $used as $slug ) {
             $is_bundled = isset($bundled[$slug]);
             if (!$is_bundled && 0 !== strpos($slug, 'wp-font-')) { continue; }
-            if ( ! isset( $catalog[ $slug ] ) ) { return new WP_Error( 'mts_font_missing', 'Une police utilisée a été supprimée de WordPress. Réinstallez-la ou choisissez une autre famille.', array( 'status' => 400 ) ); }
+            if ( ! isset( $catalog[ $slug ] ) ) { return new WP_Error( 'mts_font_missing', __( 'A font in use was deleted from WordPress. Reinstall it or choose another family.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
             $font = $catalog[ $slug ]; $faces = array();
-            if(count($font['faces'])>24){return MTS_Limits::error('Une famille ne peut pas embarquer plus de 24 variantes.');}
+            if(count($font['faces'])>24){return MTS_Limits::error(__( 'A family can include up to 24 variants.', 'minimal-theme-studio' ));}
             foreach ( $font['faces'] as $face ) {
                 $sources = array();
                 foreach ( $face['src'] as $url ) {
                     $path = $is_bundled ? dirname(__DIR__) . '/assets/fonts/' . $slug . '/' . $url : self::local_file( $url );
-                    if ( ! $path || !is_file($path) || !is_readable($path) ) { return new WP_Error( 'mts_font_unavailable', 'Fichier de police inaccessible : ' . $font['label'] . '. Vérifiez sa présence dans la bibliothèque WordPress locale.', array( 'status' => 400 ) ); }
+                    if ( ! $path || !is_file($path) || !is_readable($path) ) { return new WP_Error( 'mts_font_unavailable', __( 'Font file unavailable: ', 'minimal-theme-studio' ) . $font['label'] . __( '. Check that it is in the local WordPress Font Library.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
                     $size=filesize($path);$total+=$size;
-                    if($total>MTS_Limits::FONTS_BYTES){return MTS_Limits::error('Polices : limite totale de 8 Mo par projet.');}
-                    $contents = MTS_Limits::read($path,MTS_Limits::FONT_BYTES,'Une police');
+                    if($total>MTS_Limits::FONTS_BYTES){return MTS_Limits::error(__( 'Fonts are limited to 8 MB per project.', 'minimal-theme-studio' ));}
+                    $contents = MTS_Limits::read($path,MTS_Limits::FONT_BYTES,__( 'A font', 'minimal-theme-studio' ));
                     if(is_wp_error($contents)){return $contents;}
-                    if ( false === $contents ) { return new WP_Error( 'mts_font_read', 'Impossible de lire la police : ' . $font['label'], array( 'status' => 400 ) ); }
+                    if ( false === $contents ) { return new WP_Error( 'mts_font_read', __( 'Unable to read the font: ', 'minimal-theme-studio' ) . $font['label'], array( 'status' => 400 ) ); }
                     $extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
                     $relative = 'assets/fonts/' . hash( 'sha256', $contents ) . '.' . $extension;
                     if ( 'preview' === $mode ) {

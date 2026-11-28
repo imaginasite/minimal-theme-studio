@@ -2,17 +2,20 @@
 /**
  * Plugin Name: Minimal Theme Studio
  * Description: Design typography, grids, colors, and components visually and export a standalone block theme.
- * Version: 0.80.55
+ * Version: 0.80.56
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Minimal Theme Studio
  * License: GPL-2.0-or-later
  * Text Domain: minimal-theme-studio
+ * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'MTS_VERSION', '0.80.55' );
+define( 'MTS_VERSION', '0.80.56' );
+require_once __DIR__ . '/includes/class-mts-i18n.php';
+MTS_I18n::boot( __FILE__ );
 require_once __DIR__ . '/includes/class-mts-limits.php';
 require_once __DIR__ . '/includes/class-mts-css.php';
 require_once __DIR__ . '/includes/class-mts-fonts.php';

@@ -1,0 +1,102 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/charts-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Link": [
+                "Lien"
+            ],
+            "Button": [
+                "Bouton"
+            ],
+            "Outline": [
+                "Contour"
+            ],
+            "Cancel": [
+                "Annuler"
+            ],
+            " \u00b7 custom": [
+                " \u00b7 personnalis\u00e9e"
+            ],
+            "Simple reference points": [
+                "Des rep\u00e8res simples"
+            ],
+            "Ideas in motion": [
+                "Des id\u00e9es en mouvement"
+            ],
+            "Words take shape": [
+                "Les mots prennent forme"
+            ],
+            "A timeless style": [
+                "Un style intemporel"
+            ],
+            "Readable typography and familiar components.": [
+                "Une typographie lisible et des composants familiers."
+            ],
+            "Clean lines, soft shapes, and a contemporary perspective.": [
+                "Une ligne claire, des formes douces, un regard contemporain."
+            ],
+            "Expressive headings, quiet reading, and a fresh perspective.": [
+                "Des titres expressifs, une lecture calme, une nouvelle perspective."
+            ],
+            "Elegant letters and considered details.": [
+                "L\u2019\u00e9l\u00e9gance des lettres, la justesse des d\u00e9tails."
+            ],
+            "Active tab": [
+                "Onglet actif"
+            ],
+            "Other tab": [
+                "Autre onglet"
+            ],
+            "An accordion": [
+                "Un accord\u00e9on"
+            ],
+            " px \u00b7 scale ": [
+                " px \u00b7 \u00e9chelle "
+            ],
+            "Choose a design preset": [
+                "Choisir une charte visuelle"
+            ],
+            "Unable to apply changes.": [
+                "Application impossible."
+            ],
+            "Design preset": [
+                "Charte visuelle"
+            ],
+            "Select a design preset": [
+                "S\u00e9lectionner une charte visuelle"
+            ],
+            "Undo application": [
+                "Annuler l\u2019application"
+            ],
+            "Available design presets": [
+                "Chartes disponibles"
+            ],
+            "Design preset ": [
+                "Charte "
+            ],
+            "Applies to headings, paragraphs, links, solid and outline buttons, lists, quotes, code, captions, forms, separators, images, tables, tabs, and accordions, including panels and states.": [
+                "S\u2019applique aux titres, paragraphes, liens, boutons plein\/outline, listes, citations, code, l\u00e9gendes, formulaires, s\u00e9parateurs, images, tableaux, onglets et accord\u00e9ons \u2014 panneaux et \u00e9tats compris."
+            ],
+            "What will change": [
+                "Ce qui sera modifi\u00e9"
+            ],
+            "All element and variant styles are reset to the preset, including fonts, colors, spacing, borders, shadows, states, and custom CSS. Bullets return to the default and selected images and icons are removed from styles. Media files remain in WordPress.": [
+                "Tous les styles des \u00e9l\u00e9ments et variantes sont remis aux valeurs de la charte : polices, couleurs, espacements, bordures, ombres, \u00e9tats et CSS personnalis\u00e9. Les puces reviennent au mod\u00e8le par d\u00e9faut ; les images et ic\u00f4nes choisies sont retir\u00e9es des styles. Les m\u00e9dias restent dans la biblioth\u00e8que."
+            ],
+            "The project name, examples, variant names, site dimensions, grid unit and snapping, and responsive profile are preserved. You can undo the preset immediately after applying it.": [
+                "Le nom du projet, les exemples et noms de variantes, les dimensions du site, l\u2019unit\u00e9\/aimantation de grille et le profil d\u2019adaptation sont conserv\u00e9s. Vous pouvez annuler juste apr\u00e8s l\u2019application, avant de modifier les styles."
+            ],
+            "Apply the design preset ": [
+                "Appliquer la charte "
+            ]
+        }
+    }
+}

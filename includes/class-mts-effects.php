@@ -4,15 +4,37 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 class MTS_Effects {
     public static function defaults() {
         return array(
-            array('slug'=>'natural','name'=>'Naturelle','x'=>6,'y'=>6,'blur'=>9,'spread'=>0,'color'=>'#000000','opacity'=>20),
-            array('slug'=>'deep','name'=>'Profonde','x'=>12,'y'=>12,'blur'=>50,'spread'=>0,'color'=>'#000000','opacity'=>40),
-            array('slug'=>'sharp','name'=>'Nette','x'=>6,'y'=>6,'blur'=>0,'spread'=>0,'color'=>'#000000','opacity'=>20),
-            array('slug'=>'outlined','name'=>'Contour','x'=>6,'y'=>6,'blur'=>0,'spread'=>-3,'color'=>'#ffffff','opacity'=>100,
+            array('slug'=>'natural','name'=>__( 'Natural', 'minimal-theme-studio' ),'x'=>6,'y'=>6,'blur'=>9,'spread'=>0,'color'=>'#000000','opacity'=>20),
+            array('slug'=>'deep','name'=>__( 'Deep', 'minimal-theme-studio' ),'x'=>12,'y'=>12,'blur'=>50,'spread'=>0,'color'=>'#000000','opacity'=>40),
+            array('slug'=>'sharp','name'=>__( 'Crisp', 'minimal-theme-studio' ),'x'=>6,'y'=>6,'blur'=>0,'spread'=>0,'color'=>'#000000','opacity'=>20),
+            array('slug'=>'outlined','name'=>__( 'Outline', 'minimal-theme-studio' ),'x'=>6,'y'=>6,'blur'=>0,'spread'=>-3,'color'=>'#ffffff','opacity'=>100,
                 'layers'=>array(array('x'=>6,'y'=>6,'blur'=>0,'spread'=>0,'color'=>'#000000','opacity'=>100))),
-            array('slug'=>'crisp','name'=>'Franche','x'=>6,'y'=>6,'blur'=>0,'spread'=>0,'color'=>'#000000','opacity'=>100),
+            array('slug'=>'crisp','name'=>__( 'Bold contrast', 'minimal-theme-studio' ),'x'=>6,'y'=>6,'blur'=>0,'spread'=>0,'color'=>'#000000','opacity'=>100),
         );
     }
-    private static function error() { return new WP_Error('mts_invalid_effects','CSS ou effets invalides. Vérifiez les déclarations CSS, les côtés et les ombres.',array('status'=>400)); }
+
+    /** Built-in names written to projects by the English and previous French interfaces. */
+    public static function default_shadow_names() {
+        return array(
+            'natural' => array( 'Natural', 'Naturelle' ),
+            'deep' => array( 'Deep', 'Profonde' ),
+            'sharp' => array( 'Crisp', 'Nette' ),
+            'outlined' => array( 'Outline', 'Contour' ),
+            'crisp' => array( 'Bold contrast', 'Franche' ),
+        );
+    }
+
+    public static function matches_default_shadows( $shadows ) {
+        $defaults = self::defaults();
+        $names = self::default_shadow_names();
+        foreach ( $shadows as $index => &$shadow ) {
+            if ( isset( $defaults[ $index ], $names[ $shadow['slug'] ] ) && in_array( $shadow['name'], $names[ $shadow['slug'] ], true ) ) {
+                $shadow['name'] = $defaults[ $index ]['name'];
+            }
+        }
+        return $shadows == $defaults;
+    }
+    private static function error() { return new WP_Error('mts_invalid_effects',__( 'Invalid CSS or effects. Check the CSS declarations, sides, and shadows.', 'minimal-theme-studio' ),array('status'=>400)); }
     public static function properties() {
         return array('radiusCorners','radiusLinked','paddingSides','paddingUnit','paddingLinked','marginSides','marginUnit','marginLinked','borderSides','borderUnit','borderLinked','borderStyle','shadow','shadowType','shadowCustom','customCss');
     }

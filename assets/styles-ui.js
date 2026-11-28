@@ -1,6 +1,7 @@
 /* global wp */
 (function(){
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => message);
     const{createElement:el,useState}=wp.element;
     const{Button,SelectControl,TextControl,Modal}=wp.components;
     const families=['heading','body','tabs','accordion'];
@@ -8,7 +9,7 @@
     function baseKeys(family){
         return family==='tabs'?['tabs','tabs-container','tabs-list','tabs-panels','tabs-panel']:family==='accordion'?['accordion','accordion-container','accordion-item','accordion-panel']:[family];
     }
-    function collection(d,family,level){if(['list','ordered-list'].includes(family))return(d.listStyles||[]).filter(s=>!!s.ordered===(family==='ordered-list')); if(family==='heading'&&level)return(d.extraStyles?.heading||[]).filter(s=>s.level===level);return ['button','list','separator'].includes(family)?d[family+'Styles']||[]:d.extraStyles?.[family]||[];}
+    function collection(d,family,level){if(['list','ordered-list'].includes(family))return(d.listStyles||[]).filter(s=>!!s.ordered===(family==='ordered-list')); if(family==='heading'&&level)return(d.extraStyles?.heading||[]).filter(s=>s.level===level);return ['button','list','separator'].includes(family)?d[family+__( 'Styles', 'minimal-theme-studio' )]||[]:d.extraStyles?.[family]||[];}
     function protectedStyle(family,slug){return family==='button'&&slug==='outline'||family==='separator'&&['wide','dots'].includes(slug);}
     function resolve(project,key,state){
         if(!key.includes('--'))return null;
@@ -25,24 +26,24 @@
         const textSelections=Object.fromEntries(Object.entries(d.textSelections||{}).filter(([index,value])=>value!==slug||((window.MTS_CONFIG.textSamples[index]==='body'?'body':'heading')!==family)));
         const next={...d,styles,canvas,textSelections};
         if(['list','ordered-list'].includes(family))next.listStyles=(d.listStyles||[]).filter(s=>s.slug!==slug||!!s.ordered!==(family==='ordered-list'));
-        else if(['button','separator'].includes(family))next[family+'Styles']=collection(d,family).filter(s=>s.slug!==slug);
+        else if(['button','separator'].includes(family))next[family+__( 'Styles', 'minimal-theme-studio' )]=collection(d,family).filter(s=>s.slug!==slug);
         else next.extraStyles={...defaults(),...d.extraStyles,[family]:collection(d,family).filter(s=>s.slug!==slug)};
         return {...project,design:next};
     }
     function Delete({project,setProject,family,slug,onDeleted}){
         if(!slug||protectedStyle(family,slug))return null;
-        return el('div',{className:'mts-style-delete'},el(Button,{variant:'tertiary',isDestructive:true,onClick:()=>{setProject(p=>remove(p,family,slug));onDeleted?.();}},'Supprimer ce style'));
+        return el('div',{className:'mts-style-delete'},el(Button,{variant:'tertiary',isDestructive:true,onClick:()=>{setProject(p=>remove(p,family,slug));onDeleted?.();}},__( 'Delete this style', 'minimal-theme-studio' )));
     }
     function Choice({project,setProject,family,value,options,onChange,onAdd,disabled=false,onDeleted,children}){
-        return el('section',{className:'mts-style-choice','aria-label':['tabs','accordion'].includes(family)?'Style du composant entier':'Style de l’élément'},
-            el('div',{className:'mts-style-select-row'},el('span',{'aria-hidden':true,title:['tabs','accordion'].includes(family)?'Le style comprend toutes les parties du composant.':undefined},'Style :'),el(SelectControl,{label:'Style',hideLabelFromVision:true,value:value||'',options,onChange,__nextHasNoMarginBottom:true})),
-            el('div',{className:'mts-style-actions'},el(Button,{variant:'tertiary',disabled,onClick:onAdd},'+ Ajouter un style'),el(Delete,{project,setProject,family,slug:value,onDeleted})),children);
+        return el('section',{className:'mts-style-choice','aria-label':['tabs','accordion'].includes(family)?__( 'Whole component style', 'minimal-theme-studio' ):__( 'Element style', 'minimal-theme-studio' )},
+            el('div',{className:'mts-style-select-row'},el('span',{'aria-hidden':true,title:['tabs','accordion'].includes(family)?__( 'The style includes all parts of the component.', 'minimal-theme-studio' ):undefined},__( 'Style:', 'minimal-theme-studio' )),el(SelectControl,{label:__( 'Style', 'minimal-theme-studio' ),hideLabelFromVision:true,value:value||'',options,onChange,__nextHasNoMarginBottom:true})),
+            el('div',{className:'mts-style-actions'},el(Button,{variant:'tertiary',disabled,onClick:onAdd},__( '+ Add a style', 'minimal-theme-studio' )),el(Delete,{project,setProject,family,slug:value,onDeleted})),children);
     }
     function Manager({project,setProject,family,value,onSelect,sourceKey,onSelected}){
-        const[creating,setCreating]=useState(false),[name,setName]=useState('Nouveau style');const styles=collection(project.design,family,family==='heading'?sourceKey:null);
-        return el(Choice,{project,setProject,family,value,options:[{value:'',label:'Par défaut'},...styles.map(s=>({value:s.slug,label:s.name}))],onChange:slug=>{const next=onSelect(project,slug);setProject(next);onSelected?.(next,slug);},disabled:styles.length>=16,onAdd:()=>{setName('Nouveau style');setCreating(true);}},
-            creating&&el(Modal,{title:'Ajouter un style',onRequestClose:()=>setCreating(false)},
-                el(TextControl,{label:'Nom du style',value:name,onChange:setName,maxLength:60}),
+        const[creating,setCreating]=useState(false),[name,setName]=useState(__( 'New style', 'minimal-theme-studio' ));const styles=collection(project.design,family,family==='heading'?sourceKey:null);
+        return el(Choice,{project,setProject,family,value,options:[{value:'',label:__( 'Default', 'minimal-theme-studio' )},...styles.map(s=>({value:s.slug,label:s.name}))],onChange:slug=>{const next=onSelect(project,slug);setProject(next);onSelected?.(next,slug);},disabled:styles.length>=16,onAdd:()=>{setName(__( 'New style', 'minimal-theme-studio' ));setCreating(true);}},
+            creating&&el(Modal,{title:__( 'Add a style', 'minimal-theme-studio' ),onRequestClose:()=>setCreating(false)},
+                el(TextControl,{label:__( 'Style name', 'minimal-theme-studio' ),value:name,onChange:setName,maxLength:60}),
                 el(Button,{variant:'primary',disabled:!name.trim(),onClick:()=>{
                     const build=p=>{
                         let i=1;while(collection(p.design,family).some(s=>s.slug==='mts-'+family+'-'+i))i++;
@@ -59,7 +60,7 @@
                         const next={...p,design:{...p.design,styles:nextStyles,extraStyles:{...defaults(),...p.design.extraStyles,[family]:[...collection(p.design,family),{slug,name:name.trim(),...(family==='heading'?{level:sourceKey}:{})}]}}};
                         let result=onSelect(next,slug,true);if(['heading','body'].includes(family)&&window.MTS_TextExamples)result=MTS_TextExamples.ensure(result,sourceKey,slug).project;return {project:result,slug};
                     };const result=build(project);setProject(result.project);onSelected?.(result.project,result.slug,true);setCreating(false);
-                }},'Créer le style')));
+                }},__( 'Create style', 'minimal-theme-studio' ))));
     }
     function Native({project,setProject,selected,index,onExampleSelected}){
         const family=selected==='body'?'body':'heading',value=project.design.textSelections?.[index]||'';

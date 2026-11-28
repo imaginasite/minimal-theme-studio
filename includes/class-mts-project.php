@@ -5,10 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 class MTS_Project {
     public static function fonts() {
         return array(
-            'georgia' => array('label'=>'Georgia / Serif classique','family'=>'Georgia, "Times New Roman", serif'),
+            'georgia' => array('label'=>__( 'Georgia / Classic serif', 'minimal-theme-studio' ),'family'=>'Georgia, "Times New Roman", serif'),
             'arial' => array('label'=>'Arial / Helvetica','family'=>'Arial, Helvetica, sans-serif'),
-            'system' => array( 'label' => 'Système (system-ui)', 'family' => 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' ),
-            'sans' => array( 'label' => 'Sans-serif', 'family' => 'sans-serif' ),
+            'system' => array( 'label' => __( 'System (system-ui)', 'minimal-theme-studio' ), 'family' => 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' ),
+            'sans' => array( 'label' => __( 'Sans serif', 'minimal-theme-studio' ), 'family' => 'sans-serif' ),
             'serif' => array( 'label' => 'Serif', 'family' => 'serif' ),
             'mono' => array( 'label' => 'Monospace', 'family' => 'monospace' ),
             'cursive' => array( 'label' => 'Cursive', 'family' => 'cursive' ),
@@ -16,17 +16,17 @@ class MTS_Project {
     }
 
     public static function theme_info($input = array()) {
-        $defaults = array('description'=>'Thème blocs créé avec Minimal Theme Studio.','author'=>'','authorUri'=>'','themeVersion'=>'1.0.0','themeUri'=>'','license'=>'GPL-2.0-or-later','licenseUri'=>'https://www.gnu.org/licenses/gpl-2.0.html');
-        if (!is_array($input)) return new WP_Error('mts_theme_info','Informations du thème invalides.',array('status'=>400));
+        $defaults = array('description'=>__( 'Block theme created with Minimal Theme Studio.', 'minimal-theme-studio' ),'author'=>'','authorUri'=>'','themeVersion'=>'1.0.0','themeUri'=>'','license'=>'GPL-2.0-or-later','licenseUri'=>'https://www.gnu.org/licenses/gpl-2.0.html');
+        if (!is_array($input)) return new WP_Error('mts_theme_info',__( 'Invalid theme information.', 'minimal-theme-studio' ),array('status'=>400));
         $image=$input['screenshotId']??0;
-        if(!is_int($image)||$image<0)return new WP_Error('mts_theme_info','Image du thème invalide.',array('status'=>400));
+        if(!is_int($image)||$image<0)return new WP_Error('mts_theme_info',__( 'Invalid theme image.', 'minimal-theme-studio' ),array('status'=>400));
         $result=array('screenshotId'=>$image);
         foreach ($defaults as $key=>$default) {
             $value=$input[$key]??$default;
-            if (!is_string($value)||strlen($value)>('description'===$key?2000:500)) return new WP_Error('mts_theme_info','Valeur invalide ou trop longue : '.$key,array('status'=>400));
+            if (!is_string($value)||strlen($value)>('description'===$key?2000:500)) return new WP_Error('mts_theme_info',__( 'Invalid or overly long value: ', 'minimal-theme-studio' ).$key,array('status'=>400));
             $value=trim(str_replace(array('/*','*/'),'', $value));
             if (in_array($key,array('authorUri','themeUri','licenseUri'),true)) {
-                if ($value!=='' && (!preg_match('~^https?://~i',$value)||!filter_var($value,FILTER_VALIDATE_URL))) return new WP_Error('mts_theme_info','Indiquez une URL complète commençant par https:// ou http://.',array('status'=>400));
+                if ($value!=='' && (!preg_match('~^https?://~i',$value)||!filter_var($value,FILTER_VALIDATE_URL))) return new WP_Error('mts_theme_info',__( 'Enter a complete URL starting with https:// or http://.', 'minimal-theme-studio' ),array('status'=>400));
                 $value=esc_url_raw($value,array('http','https'));
             } else $value='description'===$key?sanitize_textarea_field($value):sanitize_text_field($value);
             $result[$key]=$value;
@@ -35,7 +35,7 @@ class MTS_Project {
     }
 
     public static function defaults() {
-        $project = array( 'version' => 16, 'themeInfo'=>self::theme_info(), 'hierarchy'=>'regular', 'chart'=>array('id'=>'','signature'=>''), 'adaptation' => MTS_Adaptation::defaults(), 'layout' => MTS_Layout::defaults(), 'design' => MTS_Design::defaults(), 'rhythmMode' => 'recommended', 'defaultFont' => 'system', 'headingFont'=>'inherit', 'globalStyles'=>MTS_Global_Styles::defaults(), 'siteBackground'=>MTS_Background::defaults(), 'motion'=>MTS_Motion::defaults(), 'editorOptions'=>MTS_Editor_Options::defaults(), 'name' => 'Mon thème minimal', 'grid' => array( 'base' => 8, 'linked' => true ), 'scale' => array( 'base' => 1, 'ratio' => 1.25 ), 'typography' => array(), 'spacing' => array(), 'relations' => array(), 'headingGaps' => self::heading_gap_defaults(), 'suggestionBasis' => null );
+        $project = array( 'version' => 16, 'themeInfo'=>self::theme_info(), 'hierarchy'=>'regular', 'chart'=>array('id'=>'','signature'=>''), 'adaptation' => MTS_Adaptation::defaults(), 'layout' => MTS_Layout::defaults(), 'design' => MTS_Design::defaults(), 'rhythmMode' => 'recommended', 'defaultFont' => 'system', 'headingFont'=>'inherit', 'globalStyles'=>MTS_Global_Styles::defaults(), 'siteBackground'=>MTS_Background::defaults(), 'motion'=>MTS_Motion::defaults(), 'editorOptions'=>MTS_Editor_Options::defaults(), 'name' => __( 'My minimal theme', 'minimal-theme-studio' ), 'grid' => array( 'base' => 8, 'linked' => true ), 'scale' => array( 'base' => 1, 'ratio' => 1.25 ), 'typography' => array(), 'spacing' => array(), 'relations' => array(), 'headingGaps' => self::heading_gap_defaults(), 'suggestionBasis' => null );
         $ranks = array( 'body' => 0, 'h1' => 5, 'h2' => 4, 'h3' => 3, 'h4' => 2, 'h5' => 1, 'h6' => 0 );
         foreach ( $ranks as $element => $rank ) {
             $project['typography'][ $element ] = array( 'font' => 'inherit', 'size' => self::scale_size( $project['scale'], $rank ), 'rank' => $rank, 'scaleLinked' => true, 'lineHeight' => 'body' === $element ? 1.5 : ( 'h2' === $element ? 1.25 : 1.333333 ) );
@@ -56,23 +56,23 @@ class MTS_Project {
 
     public static function validate( $input ) {
         if ( ! is_array( $input ) || ! isset( $input['name'], $input['typography'] ) || ! is_array( $input['typography'] ) ) {
-            return new WP_Error( 'mts_invalid_project', 'Projet incomplet.', array( 'status' => 400 ) );
+            return new WP_Error( 'mts_invalid_project', __( 'Incomplete project.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
         }
-        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error('Projet trop volumineux : limite de 1 Mo.');}
+        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES){return MTS_Limits::error(__( 'Project too large. The limit is 1 MB.', 'minimal-theme-studio' ));}
         $css_bytes=0;foreach($input['design']['styles']??array()as $states){if(!is_array($states)){continue;}foreach($states as $props){if(is_array($props)&&is_string($props['customCss']??null)){$css_bytes+=strlen($props['customCss']);}}}
-        if($css_bytes>MTS_Limits::CSS_BYTES){return MTS_Limits::error('CSS personnalisé : limite totale de 64 Ko par projet.');}
+        if($css_bytes>MTS_Limits::CSS_BYTES){return MTS_Limits::error(__( 'Custom CSS is limited to 64 KB per project.', 'minimal-theme-studio' ));}
         $name = trim( sanitize_text_field( $input['name'] ) );
         if ( '' === $name || strlen( $name ) > 160 ) {
-            return new WP_Error( 'mts_invalid_name', 'Saisissez un nom de thème (160 octets maximum).', array( 'status' => 400 ) );
+            return new WP_Error( 'mts_invalid_name', __( 'Enter a theme name of up to 160 bytes.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
         }
         $input=MTS_Styles::scope_headings($input);$input=MTS_Styles::scope_examples($input);if(is_wp_error($input))return $input;
-        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES)return MTS_Limits::error('Migration des styles trop volumineuse.');
-        $migrated_css=0;foreach($input['design']['styles']??array()as $states){if(!is_array($states))continue;foreach($states as $props)if(is_array($props)&&is_string($props['customCss']??null))$migrated_css+=strlen($props['customCss']);}if($migrated_css>MTS_Limits::CSS_BYTES)return MTS_Limits::error('CSS personnalisé : limite totale de 64 Ko par projet.');
+        if(strlen(wp_json_encode($input))>MTS_Limits::PROJECT_BYTES)return MTS_Limits::error(__( 'Style migration is too large.', 'minimal-theme-studio' ));
+        $migrated_css=0;foreach($input['design']['styles']??array()as $states){if(!is_array($states))continue;foreach($states as $props)if(is_array($props)&&is_string($props['customCss']??null))$migrated_css+=strlen($props['customCss']);}if($migrated_css>MTS_Limits::CSS_BYTES)return MTS_Limits::error(__( 'Custom CSS is limited to 64 KB per project.', 'minimal-theme-studio' ));
         $result = self::defaults();
         $result['name'] = $name;
         $info=self::theme_info($input['themeInfo']??array());if(is_wp_error($info))return $info;$result['themeInfo']=$info;
         $hierarchy=$input['hierarchy']??'regular';
-        if (!is_string($hierarchy)||!isset(MTS_Hierarchy::catalogue()[$hierarchy])) {return new WP_Error('mts_hierarchy','Hiérarchie invalide.',array('status'=>400));}
+        if (!is_string($hierarchy)||!isset(MTS_Hierarchy::catalogue()[$hierarchy])) {return new WP_Error('mts_hierarchy',__( 'Invalid hierarchy.', 'minimal-theme-studio' ),array('status'=>400));}
         $result['hierarchy']=$hierarchy;
         $chart=MTS_Charts::metadata($input['chart']??null);if(is_wp_error($chart)){return $chart;}$result['chart']=$chart;
         $design = MTS_Design::validate( $input['design'] ?? null, ($input['version']??1)<14 );
@@ -85,11 +85,11 @@ class MTS_Project {
         if ( is_wp_error( $layout ) ) { return $layout; }
         $result['layout'] = $layout;
         $adaptation=MTS_Adaptation::validate($input['adaptation']??null);if(is_wp_error($adaptation)){return $adaptation;}$result['adaptation']=$adaptation;
-        if ( array_key_exists( 'rhythmMode', $input ) && ! in_array( $input['rhythmMode'], array( 'recommended', 'custom' ), true ) ) { return new WP_Error( 'mts_invalid_rhythm_mode', 'Mode de rythme invalide.', array( 'status' => 400 ) ); }
+        if ( array_key_exists( 'rhythmMode', $input ) && ! in_array( $input['rhythmMode'], array( 'recommended', 'custom' ), true ) ) { return new WP_Error( 'mts_invalid_rhythm_mode', __( 'Invalid rhythm mode.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
         if ( isset( $input['scale'] ) ) {
             $scale = $input['scale'];
             if ( ! is_array( $scale ) || ! isset( $scale['base'], $scale['ratio'] ) || ! is_numeric( $scale['base'] ) || ! is_numeric( $scale['ratio'] ) || ! is_finite( (float) $scale['base'] ) || ! is_finite( (float) $scale['ratio'] ) || $scale['base'] < 0.5 || $scale['base'] > 3 || $scale['ratio'] < 1.01 || $scale['ratio'] > 1.6 ) {
-                return new WP_Error( 'mts_invalid_scale', 'Référence : 8 à 48 px ; rapport : 1,01 à 1,6.', array( 'status' => 400 ) );
+                return new WP_Error( 'mts_invalid_scale', __( 'Base size: 8 to 48 px. Ratio: 1.01 to 1.6.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
             }
             $result['scale'] = array( 'base' => round( (float) $scale['base'], 6 ), 'ratio' => round( (float) $scale['ratio'], 6 ) );
         }
@@ -106,38 +106,38 @@ class MTS_Project {
         if ( isset( $input['grid'] ) ) {
             $grid = $input['grid'];
             if ( ! is_array( $grid ) || ! isset( $grid['base'], $grid['linked'] ) || ! is_numeric( $grid['base'] ) || ! is_bool( $grid['linked'] ) || ! is_finite( (float) $grid['base'] ) || $grid['base'] < 4 || $grid['base'] > 32 ) {
-                return new WP_Error( 'mts_invalid_grid', 'La base de grille doit être comprise entre 4 et 32 px.', array( 'status' => 400 ) );
+                return new WP_Error( 'mts_invalid_grid', __( 'Grid base must be between 4 and 32 px.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
             }
             $result['grid'] = array( 'base' => round( (float) $grid['base'], 6 ), 'linked' => $grid['linked'] );
         }
         if ( isset( $input['spacing'] ) && ! is_array( $input['spacing'] ) ) {
-            return new WP_Error( 'mts_invalid_spacing', 'Espacements invalides.', array( 'status' => 400 ) );
+            return new WP_Error( 'mts_invalid_spacing', __( 'Invalid spacing.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
         }
         if ( isset( $input['relations'] ) ) {
-            if ( ! is_array( $input['relations'] ) ) { return new WP_Error( 'mts_invalid_relations', 'Relations invalides.', array( 'status' => 400 ) ); }
+            if ( ! is_array( $input['relations'] ) ) { return new WP_Error( 'mts_invalid_relations', __( 'Invalid spacing relationships.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
             foreach ( self::relation_defaults() as $rule => $default_gap ) {
                 $gap = isset( $input['relations'][ $rule ] ) ? $input['relations'][ $rule ] : null;
                 if ( ! is_numeric( $gap ) || ! is_finite( (float) $gap ) || $gap < 0 || $gap > 32 ) {
-                    return new WP_Error( 'mts_invalid_relations', 'Chaque espacement relationnel doit être compris entre 0 et 32 unités.', array( 'status' => 400 ) );
+                    return new WP_Error( 'mts_invalid_relations', __( 'Each relational gap must be between 0 and 32 units.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
                 }
                 $result['relations'][ $rule ] = round( (float) $gap, 6 );
             }
         }
         if ( isset( $input['headingGaps'] ) ) {
-            if ( ! is_array( $input['headingGaps'] ) ) { return new WP_Error( 'mts_invalid_heading_gap', 'Espacements par titre invalides.', array( 'status' => 400 ) ); }
+            if ( ! is_array( $input['headingGaps'] ) ) { return new WP_Error( 'mts_invalid_heading_gap', __( 'Invalid spacing by heading.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
             foreach ( self::heading_gap_defaults() as $tag => $unused ) {
-                if ( ! isset( $input['headingGaps'][ $tag ] ) || ! is_array( $input['headingGaps'][ $tag ] ) ) { return new WP_Error( 'mts_invalid_heading_gap', 'Niveau de titre manquant.', array( 'status' => 400 ) ); }
+                if ( ! isset( $input['headingGaps'][ $tag ] ) || ! is_array( $input['headingGaps'][ $tag ] ) ) { return new WP_Error( 'mts_invalid_heading_gap', __( 'Missing heading level.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
                 foreach ( array( 'before', 'after' ) as $side ) {
-                    if ( ! array_key_exists( $side, $input['headingGaps'][ $tag ] ) ) { return new WP_Error( 'mts_invalid_heading_gap', 'Espacement de titre incomplet.', array( 'status' => 400 ) ); }
+                    if ( ! array_key_exists( $side, $input['headingGaps'][ $tag ] ) ) { return new WP_Error( 'mts_invalid_heading_gap', __( 'Incomplete heading spacing.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
                     $gap = $input['headingGaps'][ $tag ][ $side ];
-                    if ( null !== $gap && ( ! is_numeric( $gap ) || ! is_finite( (float) $gap ) || $gap < 0 || $gap > 32 ) ) { return new WP_Error( 'mts_invalid_heading_gap', 'Espacement de titre : 0 à 32 unités.', array( 'status' => 400 ) ); }
+                    if ( null !== $gap && ( ! is_numeric( $gap ) || ! is_finite( (float) $gap ) || $gap < 0 || $gap > 32 ) ) { return new WP_Error( 'mts_invalid_heading_gap', __( 'Heading spacing must be between 0 and 32 units.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
                     $result['headingGaps'][ $tag ][ $side ] = null === $gap ? null : round( (float) $gap, 6 );
                 }
             }
         }
         if ( array_key_exists( 'suggestionBasis', $input ) && null === $input['suggestionBasis'] ) { $result['suggestionBasis'] = null; }
         if ( isset( $input['suggestionBasis'] ) ) {
-            if ( ! is_string( $input['suggestionBasis'] ) || strlen( $input['suggestionBasis'] ) > 1500 ) { return new WP_Error( 'mts_invalid_suggestion_basis', 'Référence des suggestions invalide.', array( 'status' => 400 ) ); }
+            if ( ! is_string( $input['suggestionBasis'] ) || strlen( $input['suggestionBasis'] ) > 1500 ) { return new WP_Error( 'mts_invalid_suggestion_basis', __( 'Invalid suggestion reference.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
             $result['suggestionBasis'] = sanitize_text_field( $input['suggestionBasis'] );
         }
         $fonts = self::fonts();
@@ -145,39 +145,39 @@ class MTS_Project {
         $legacy_fonts = ! array_key_exists( 'defaultFont', $input );
         $default_font = $legacy_fonts ? ( isset( $input['typography']['body']['font'] ) && 'inherit' !== $input['typography']['body']['font'] ? $input['typography']['body']['font'] : 'system' ) : $input['defaultFont'];
         if ( ! is_string( $default_font ) || ( ! isset( $fonts[ $default_font ] ) && ! preg_match( '/^wp-font-[1-9][0-9]*$/', $default_font ) ) ) {
-            return new WP_Error( 'mts_invalid_default_font', 'Police par défaut invalide.', array( 'status' => 400 ) );
+            return new WP_Error( 'mts_invalid_default_font', __( 'Invalid default font.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
         }
         $result['defaultFont'] = $default_font;
         $heading_font=$input['headingFont']??'inherit';
-        if(!is_string($heading_font)||('inherit'!==$heading_font&&!isset($fonts[$heading_font])&&!preg_match('/^wp-font-[1-9][0-9]*$/',$heading_font))){return new WP_Error('mts_heading_font','Police des titres invalide.',array('status'=>400));}
+        if(!is_string($heading_font)||('inherit'!==$heading_font&&!isset($fonts[$heading_font])&&!preg_match('/^wp-font-[1-9][0-9]*$/',$heading_font))){return new WP_Error('mts_heading_font',__( 'Invalid heading font.', 'minimal-theme-studio' ),array('status'=>400));}
         $result['headingFont']=$heading_font;
         $motion=MTS_Motion::validate($input['motion']??null);if(is_wp_error($motion))return $motion;$result['motion']=$motion;
         $options=MTS_Editor_Options::validate($input['editorOptions']??null);if(is_wp_error($options)){return $options;}$result['editorOptions']=$options;
         foreach ( $result['typography'] as $element => $default ) {
             $value = isset( $input['typography'][ $element ] ) ? $input['typography'][ $element ] : null;
             if ( ! is_array( $value ) || ! isset( $value['font'], $value['size'], $value['lineHeight'] ) || ! is_string( $value['font'] ) || ( 'inherit' !== $value['font'] && ! isset( $fonts[ $value['font'] ] ) && ! preg_match( '/^wp-font-[1-9][0-9]*$/', $value['font'] ) ) || ! is_numeric( $value['size'] ) || ! is_numeric( $value['lineHeight'] ) ) {
-                return new WP_Error( 'mts_invalid_typography', 'Typographie invalide pour ' . $element . '.', array( 'status' => 400 ) );
+                return new WP_Error( 'mts_invalid_typography', __( 'Invalid typography for ', 'minimal-theme-studio' ) . $element . '.', array( 'status' => 400 ) );
             }
             $size = (float) $value['size'];
             $line = (float) $value['lineHeight'];
             $rank = isset( $value['rank'] ) ? $value['rank'] : $default['rank'];
             $linked = isset( $input['scale'], $value['scaleLinked'] ) ? $value['scaleLinked'] : false;
             if ( ! is_bool( $linked ) || ! is_numeric( $rank ) || (float) $rank !== (float) (int) $rank || $rank < 0 || $rank > 8 || ( 'body' === $element && 0 !== (int) $rank ) ) {
-                return new WP_Error( 'mts_invalid_rank', 'Le rang d’un titre doit être un entier de 0 à 8 ; le texte courant reste au rang 0.', array( 'status' => 400 ) );
+                return new WP_Error( 'mts_invalid_rank', __( 'Heading rank must be an integer from 0 to 8. Body text stays at rank 0.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
             }
             if ( $linked ) { $size = self::scale_size( $result['scale'], (int) $rank ); }
             if ( ! is_finite( $size ) || ! is_finite( $line ) || $size < 0.5 || $size > 12 || $line < 0.8 || $line > 3 ) {
-                return new WP_Error( 'mts_invalid_range', 'Taille hors limites pour ' . $element . ' : 8 à 192 px. Réduisez la référence, le rapport ou le rang. Interligne : 0,8 à 3.', array( 'status' => 400 ) );
+                return new WP_Error( 'mts_invalid_range', __( 'Size out of range for ', 'minimal-theme-studio' ) . $element . __( ' : 8 to 192 px. Reduce the base size, ratio, or rank. Line height: 0.8 to 3.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
             }
             $result['typography'][ $element ] = array( 'font' => $legacy_fonts && $value['font'] === $default_font ? 'inherit' : $value['font'], 'size' => round( $size, 6 ), 'lineHeight' => round( $line, 6 ), 'rank' => (int) $rank, 'scaleLinked' => $linked );
             if ( isset( $input['spacing'] ) ) {
                 $space = isset( $input['spacing'][ $element ]['after'] ) ? $input['spacing'][ $element ]['after'] : null;
                 if ( ! is_numeric( $space ) || ! is_finite( (float) $space ) || $space < 0 || $space > 32 ) {
-                    return new WP_Error( 'mts_invalid_spacing', 'L’espace après un élément doit être compris entre 0 et 32 unités.', array( 'status' => 400 ) );
+                    return new WP_Error( 'mts_invalid_spacing', __( 'Space after an element must be between 0 and 32 units.', 'minimal-theme-studio' ), array( 'status' => 400 ) );
                 }
                 $result['spacing'][ $element ]['after'] = round( (float) $space, 6 );
                 $override = isset( $input['spacing'][ $element ]['override'] ) ? $input['spacing'][ $element ]['override'] : ( abs( (float) $space - 2 ) > 0.000001 );
-                if ( ! is_bool( $override ) ) { return new WP_Error( 'mts_invalid_spacing', 'Exception d’espacement invalide.', array( 'status' => 400 ) ); }
+                if ( ! is_bool( $override ) ) { return new WP_Error( 'mts_invalid_spacing', __( 'Invalid spacing exception.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
                 $result['spacing'][ $element ]['override'] = $override;
             }
         }
@@ -243,11 +243,11 @@ class MTS_Project {
     public static function font_presets( $scale, $hierarchy = 'regular' ) {
         $ranks=MTS_Hierarchy::preset_ranks($hierarchy);
         $definitions = array(
-            array( 'small', 'Petit', $scale['base'] * 0.875 ),
+            array( 'small', __( 'Small', 'minimal-theme-studio' ), $scale['base'] * 0.875 ),
             array( 'medium', 'Normal', $scale['base'] ),
-            array( 'large', 'Grand', self::scale_size( $scale, $ranks['large'] ) ),
-            array( 'x-large', 'Très grand', self::scale_size( $scale, $ranks['x-large'] ) ),
-            array( 'xx-large', 'Énorme', self::scale_size( $scale, $ranks['xx-large'] ) ),
+            array( 'large', __( 'Large', 'minimal-theme-studio' ), self::scale_size( $scale, $ranks['large'] ) ),
+            array( 'x-large', __( 'Extra large', 'minimal-theme-studio' ), self::scale_size( $scale, $ranks['x-large'] ) ),
+            array( 'xx-large', __( 'Huge', 'minimal-theme-studio' ), self::scale_size( $scale, $ranks['xx-large'] ) ),
         );
         return array_map( static function ( $item ) {
             return array( 'slug' => $item[0], 'name' => $item[1], 'size' => round( $item[2], 6 ) . 'rem', 'fluid' => false );
@@ -304,8 +304,8 @@ class MTS_Project {
         return MTS_Global_Styles::theme_json(MTS_Background::theme_json(MTS_CSS::theme_json(MTS_Editor_Options::theme_json(MTS_Adaptation::theme_json(MTS_Charts::theme_json(MTS_Design::theme_json( array(
             '$schema' => 'https://schemas.wp.org/wp/6.6/theme.json',
             'version' => 3,
-            'templateParts' => array( array('name'=>'header','title'=>'En-tête','area'=>'header'), array('name'=>'footer','title'=>'Pied de page','area'=>'footer') ),
-            'customTemplates' => array( array( 'name' => 'typography', 'title' => 'Typographie', 'postTypes' => array( 'page' ) ) ),
+            'templateParts' => array( array('name'=>'header','title'=>__( 'Header', 'minimal-theme-studio' ),'area'=>'header'), array('name'=>'footer','title'=>__( 'Footer', 'minimal-theme-studio' ),'area'=>'footer') ),
+            'customTemplates' => array( array( 'name' => 'typography', 'title' => __( 'Typography', 'minimal-theme-studio' ), 'postTypes' => array( 'page' ) ) ),
             'settings' => array(
                 'layout' => MTS_Layout::settings( $project ),
                 'useRootPaddingAwareAlignments' => true,
@@ -317,11 +317,11 @@ class MTS_Project {
                     'blockGap' => true,
                     'defaultSpacingSizes' => false,
                     'spacingSizes' => array(
-                        array( 'slug' => '30', 'name' => 'Très petit', 'size' => ( $grid['base'] / 16 ) . 'rem' ),
-                        array( 'slug' => '40', 'name' => 'Petit', 'size' => ( $grid['base'] / 8 ) . 'rem' ),
-                        array( 'slug' => '50', 'name' => 'Moyen', 'size' => ( $grid['base'] * 3 / 16 ) . 'rem' ),
-                        array( 'slug' => '60', 'name' => 'Grand', 'size' => ( $grid['base'] / 4 ) . 'rem' ),
-                        array( 'slug' => '70', 'name' => 'Très grand', 'size' => ( $grid['base'] / 2 ) . 'rem' ),
+                        array( 'slug' => '30', 'name' => __( 'Extra small', 'minimal-theme-studio' ), 'size' => ( $grid['base'] / 16 ) . 'rem' ),
+                        array( 'slug' => '40', 'name' => __( 'Small', 'minimal-theme-studio' ), 'size' => ( $grid['base'] / 8 ) . 'rem' ),
+                        array( 'slug' => '50', 'name' => __( 'Medium', 'minimal-theme-studio' ), 'size' => ( $grid['base'] * 3 / 16 ) . 'rem' ),
+                        array( 'slug' => '60', 'name' => __( 'Large', 'minimal-theme-studio' ), 'size' => ( $grid['base'] / 4 ) . 'rem' ),
+                        array( 'slug' => '70', 'name' => __( 'Extra large', 'minimal-theme-studio' ), 'size' => ( $grid['base'] / 2 ) . 'rem' ),
                     ),
                 ),
             ),
@@ -337,17 +337,17 @@ class MTS_Project {
     /** Shared presentation markup for the iframe and exported demo page. */
     public static function specimen( $project = null, $assets=null ) {
         $html = '';
-        $texts = array( 'Un jardin d’idées', 'Des formes simples et lisibles', 'Une hiérarchie qui respire', 'Le soin apporté aux détails', 'Un rythme naturel', 'Les petites choses comptent' );
+        $texts = array( __( 'A garden of ideas', 'minimal-theme-studio' ), __( 'Simple, legible forms', 'minimal-theme-studio' ), __( 'A hierarchy with room to breathe', 'minimal-theme-studio' ), __( 'Care in the details', 'minimal-theme-studio' ), __( 'A natural rhythm', 'minimal-theme-studio' ), __( 'Small details matter', 'minimal-theme-studio' ) );
         foreach ( $texts as $index => $text ) {
             $tag = 'h' . ( $index + 1 );
             $html .= '<!-- wp:heading {"level":' . ( $index + 1 ) . '} --><' . $tag . ' class="wp-block-heading">' . $text . '</' . $tag . '><!-- /wp:heading -->' . "\n";
             if ( 0 === $index ) {
-                $html .= '<!-- wp:paragraph --><p>Une page commence avec des mots. La typographie leur donne une voix : choisissez une famille, ajustez les proportions et observez le rythme de lecture.</p><!-- /wp:paragraph -->' . "\n";
+                $html .= '<!-- wp:paragraph --><p>' . esc_html__( 'A page starts with words. Typography gives them a voice. Choose a family, adjust the proportions, and observe the reading rhythm.', 'minimal-theme-studio' ) . '</p><!-- /wp:paragraph -->' . "\n";
             }
         }
-        $html = str_replace( '<!-- /wp:paragraph -->' . "\n", '<!-- /wp:paragraph -->' . "\n" . '<!-- wp:paragraph --><p>Deux paragraphes d’un même groupe restent proches. Un nouveau titre annonce un changement et demande davantage d’espace.</p><!-- /wp:paragraph -->' . "\n", $html );
-        $html = str_replace( '</h2><!-- /wp:heading -->', '</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Le sous-titre et ce paragraphe forment un groupe. Leur proximité rend la structure du contenu plus facile à lire.</p><!-- /wp:paragraph -->', $html );
-        $html .= '<!-- wp:paragraph --><p>Le texte courant accompagne les titres sans prendre toute la place. Un interligne confortable et une taille lisible facilitent la lecture, sur chaque page du site.</p><!-- /wp:paragraph -->';
+        $html = str_replace( '<!-- /wp:paragraph -->' . "\n", '<!-- /wp:paragraph -->' . "\n" . '<!-- wp:paragraph --><p>' . esc_html__( 'Two paragraphs in the same group stay close. A new heading signals a change and needs more space.', 'minimal-theme-studio' ) . '</p><!-- /wp:paragraph -->' . "\n", $html );
+        $html = str_replace( '</h2><!-- /wp:heading -->', '</h2><!-- /wp:heading --><!-- wp:paragraph --><p>' . esc_html__( 'The subheading and this paragraph form a group. Keeping them close makes the content structure easier to read.', 'minimal-theme-studio' ) . '</p><!-- /wp:paragraph -->', $html );
+        $html .= '<!-- wp:paragraph --><p>' . esc_html__( 'Body text supports the headings and gives them room. Comfortable line spacing and a legible size make each page easier to read.', 'minimal-theme-studio' ) . '</p><!-- /wp:paragraph -->';
         if($project)$html=MTS_Context::typography($html,$project);
         return ($project?MTS_Styles::text_html($html,$project):$html) . ( $project ? MTS_Design::specimen( $project, $assets ) : '' );
     }

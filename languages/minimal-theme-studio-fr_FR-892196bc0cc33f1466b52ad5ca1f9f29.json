@@ -1,0 +1,54 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/styles-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Default": [
+                "Par d\u00e9faut"
+            ],
+            "New style": [
+                "Nouveau style"
+            ],
+            "Style name": [
+                "Nom du style"
+            ],
+            "Create style": [
+                "Cr\u00e9er le style"
+            ],
+            "Styles": [
+                "Styles"
+            ],
+            "Delete this style": [
+                "Supprimer ce style"
+            ],
+            "Whole component style": [
+                "Style du composant entier"
+            ],
+            "Element style": [
+                "Style de l\u2019\u00e9l\u00e9ment"
+            ],
+            "The style includes all parts of the component.": [
+                "Le style comprend toutes les parties du composant."
+            ],
+            "Style:": [
+                "Style :"
+            ],
+            "Style": [
+                "Style"
+            ],
+            "+ Add a style": [
+                "+ Ajouter un style"
+            ],
+            "Add a style": [
+                "Ajouter un style"
+            ]
+        }
+    }
+}

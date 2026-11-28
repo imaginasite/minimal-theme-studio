@@ -1,6 +1,7 @@
 /* Deduplicate embedded preview media within this editor session only. */
 (function(root){
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => message);
     function create(){
         let cache=new Map();
         return {
@@ -9,7 +10,7 @@
                 const supplied=response.assets||{},used=new Map();
                 const html=response.html.replace(/mts-asset:([a-f0-9]{64})/g,(_,hash)=>{
                     const value=supplied[hash]||cache.get(hash);
-                    if(typeof value!=='string'||!/^data:(font|image)\/[a-z0-9.+-]+;base64,[a-zA-Z0-9+/=]+$/.test(value))throw new Error('Asset d’aperçu indisponible. Réessayez.');
+                    if(typeof value!=='string'||!/^data:(font|image)\/[a-z0-9.+-]+;base64,[a-zA-Z0-9+/=]+$/.test(value))throw new Error(__( 'Preview asset unavailable. Try again.', 'minimal-theme-studio' ));
                     used.set(hash,value);return value;
                 });
                 // Keep only current assets, with a strict count and memory budget.

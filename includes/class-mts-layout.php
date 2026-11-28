@@ -29,7 +29,7 @@ class MTS_Layout {
         }
         return $out;
     }
-    private static function error() { return new WP_Error( 'mts_invalid_layout', 'Dimensions invalides : contenu ≤ grande largeur minimale ≤ maximale, valeurs en unités de grille.', array( 'status' => 400 ) ); }
+    private static function error() { return new WP_Error( 'mts_invalid_layout', __( 'Invalid dimensions. Content width ≤ minimum wide width ≤ maximum wide width, in grid units.', 'minimal-theme-studio' ), array( 'status' => 400 ) ); }
     public static function value( $project ) { return $project['layout'] ?? self::defaults(); }
     public static function spacing_slug( $multiple ) { return array( 1 => '30', 2 => '40', 3 => '50', 4 => '60', 8 => '70' )[$multiple]; }
     public static function rem( $units, $base ) { return round( $units * $base / 16, 6 ) . 'rem'; }

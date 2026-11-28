@@ -54,7 +54,7 @@ class MTS_Styles {
         foreach(range(27,33)as $index){$slug=$d['textSelections'][$index]??'';if(!is_string($slug)||!$slug)continue;if(count($examples)>=40)return self::error();$tag=$tags[$index];$used=array_column($examples,'index');$slot=0;while(in_array(self::example_index($tag,$slot),$used,true))$slot++;$new=self::example_index($tag,$slot);$examples[]=array('index'=>$new,'type'=>$tag);$d['textSelections'][$new]=$slug;unset($d['textSelections'][$index]);}
         $d['textExamples']=$examples;$input['design']=$d;return $input;
     }
-    private static function error(){return new WP_Error('mts_invalid_styles','Styles de blocs ou sélection de texte invalides.',array('status'=>400));}
+    private static function error(){return new WP_Error('mts_invalid_styles',__( 'Invalid block styles or text selection.', 'minimal-theme-studio' ),array('status'=>400));}
     public static function validate($input){
         $out=array_fill_keys(array_keys(self::families()),array());if(null===$input){return $out;}
         if(!is_array($input)||array_diff(array_keys($input),array_keys($out))){return self::error();}

@@ -1,6 +1,7 @@
 /* Exact commands use no AI. Free wording uses the configured provider and the same scoped adapter. */
 (function(){
     'use strict';
+    const __ = globalThis.wp?.i18n?.__ ?? (message => message);
     const {createElement:el,useState,useRef,useEffect}=wp.element;
     const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’]/g,"'").trim();
     const partAliases={
@@ -102,29 +103,29 @@
             if(busy||!prompt.trim())return;
             let captured=current.current;const selectionKey=s=>JSON.stringify([s.type,s.style,s.part,s.state]),baseline=JSON.stringify(captured.project),scopeKey=selectionKey(captured.selection),ticket=++generation.current;
             const edits=parse(prompt,captured.selection,captured.project,window.MTS_CONFIG.fonts);let request={project:captured.project,selection:captured.selection,prompt:prompt.trim(),...(edits?{edits}:{})};
-            setBusy(true);setMessage(edits?'Application…':'Interprétation par l’IA…');setError(false);controller.current=new AbortController();
+            setBusy(true);setMessage(edits?__( 'Applying…', 'minimal-theme-studio' ):__( 'Interpreting with AI…', 'minimal-theme-studio' ));setError(false);controller.current=new AbortController();
             try{
                 const contextual=/^(body|h[1-6])$/.test(captured.selection.type)&&(edits?edits.some(e=>Object.hasOwn(e.values,'before')||Object.hasOwn(e.values,'after')):/avant|apr[eèé]s|before|after|espacement/i.test(prompt));
                 if(contextual&&!captured.selection.flow){
                     for(let i=0;i<90&&!current.current.selection.flow&&ticket===generation.current;i++)await new Promise(resolve=>setTimeout(resolve,16));
                     if(ticket!==generation.current)return;
-                    if(selectionKey(current.current.selection)!==scopeKey||JSON.stringify(current.current.project)!==baseline)throw new Error('La sélection ou ses réglages ont changé. Relancez la commande.');
-                    captured=current.current;if(!captured.selection.flow)throw new Error('L’aperçu se met à jour. Relancez la commande d’espacement lorsqu’il est prêt.');request={...request,selection:captured.selection};
+                    if(selectionKey(current.current.selection)!==scopeKey||JSON.stringify(current.current.project)!==baseline)throw new Error(__( 'The selection or its settings changed. Run the command again.', 'minimal-theme-studio' ));
+                    captured=current.current;if(!captured.selection.flow)throw new Error(__( 'The preview is updating. Run the spacing command again when it is ready.', 'minimal-theme-studio' ));request={...request,selection:captured.selection};
                 }
                 const result=await wp.apiFetch({path:'/minimal-theme-studio/v1/command',method:'POST',headers:{'X-WP-Nonce':MTS_CONFIG.restNonce},data:request,signal:controller.current.signal});
                 if(ticket!==generation.current)return;
-                if(current.current.identity!==captured.identity||selectionKey(current.current.selection)!==scopeKey||JSON.stringify(current.current.project)!==baseline)throw new Error('La sélection ou ses réglages ont changé. Relancez la commande.');
+                if(current.current.identity!==captured.identity||selectionKey(current.current.selection)!==scopeKey||JSON.stringify(current.current.project)!==baseline)throw new Error(__( 'The selection or its settings changed. Run the command again.', 'minimal-theme-studio' ));
                 if(result.changesCount){current.current.onApply(result.project,result.selection);setPrompt('');}
-                setMessage(result.summary||'Réglages appliqués.');
-            }catch(e){if(ticket!==generation.current||e.name==='AbortError')return;setError(true);setMessage(e.message||'La commande n’a pas pu être appliquée.');}
+                setMessage(result.summary||__( 'Settings applied.', 'minimal-theme-studio' ));
+            }catch(e){if(ticket!==generation.current||e.name==='AbortError')return;setError(true);setMessage(e.message||__( 'Unable to apply the command.', 'minimal-theme-studio' ));}
             finally{if(ticket===generation.current)setBusy(false);}
         }
-        const placeholder=selection.type==='form'?'placeholder italic ; border #999':selection.type==='tabs'?'onglet actif background accent 1':/^h[1-6]$/.test(selection.type)?'rang 7 ; font weight 400 italic':selection.type==='list'||selection.type==='ordered-list'?'retrait 24px ; après 16px':'font weight 400 italic #456577';
-        const field=el('section',{className:'mts-quick-command','aria-label':'Commande sur l’élément'},
-            el('label',{htmlFor:'mts-element-command'},'Modifier par une commande'),
+        const placeholder=selection.type==='form'?'placeholder italic ; border #999':selection.type==='tabs'?__( 'active tab background accent 1', 'minimal-theme-studio' ):/^h[1-6]$/.test(selection.type)?'rang 7 ; font weight 400 italic':selection.type==='list'||selection.type==='ordered-list'?__( 'indent 24px; after 16px', 'minimal-theme-studio' ):'font weight 400 italic #456577';
+        const field=el('section',{className:'mts-quick-command','aria-label':__( 'Element command', 'minimal-theme-studio' )},
+            el('label',{htmlFor:'mts-element-command'},__( 'Edit with a command', 'minimal-theme-studio' )),
             el('div',{className:'mts-command-input'},el('textarea',{id:'mts-element-command',value:prompt,rows:2,maxLength:2000,placeholder,onChange:e=>setPrompt(e.target.value),onKeyDown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent?.isComposing){e.preventDefault();submit();}},'aria-describedby':'mts-command-help mts-command-result'}),
-                el('button',{type:'button',disabled:busy||!prompt.trim(),onClick:submit,className:'mts-command-submit','aria-label':'Appliquer la commande',title:'Appliquer (Entrée)'},busy?'…':'↑')),
-            el('p',{id:'mts-command-help',className:'mts-command-help',title:'Entrée pour appliquer. Maj + Entrée pour une nouvelle ligne. Les demandes libres transmettent les réglages de ce composant au fournisseur IA configuré.'},'Commandes directes ou IA · Entrée pour appliquer'),
+                el('button',{type:'button',disabled:busy||!prompt.trim(),onClick:submit,className:'mts-command-submit','aria-label':__( 'Apply command', 'minimal-theme-studio' ),title:__( 'Apply (Enter)', 'minimal-theme-studio' )},busy?'…':'↑')),
+            el('p',{id:'mts-command-help',className:'mts-command-help',title:__( 'Press Enter to apply or Shift + Enter for a new line. Free-form requests send this component’s settings to the configured AI provider.', 'minimal-theme-studio' )},__( 'Direct or AI commands · Enter to apply', 'minimal-theme-studio' )),
             el('p',{id:'mts-command-result',className:'mts-command-result'+(error?' is-error':''),role:error?'alert':'status','aria-live':'polite'},message));
         return field;
     }

@@ -3,7 +3,7 @@ Tags: block themes, typography, theme design, editor styles, theme export
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.80.55
+Stable tag: 0.80.56
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,8 @@ Minimal Theme Studio is a WordPress admin workspace for designing a block theme.
 * Export a theme you can edit in the WordPress Site Editor and use independently of the plugin.
 
 The visual editor and local commands are available without an AI account. The optional design assistant can propose changes for you to preview and apply. You choose when to save the project.
+
+The interface is available in English and French. Studio follows the language selected for your WordPress profile or, by default, the site language.
 
 = External services =
 
@@ -52,6 +54,10 @@ The exported theme works independently. Edit its templates and styles in the Wor
 The studio renders an isolated preview. You can save the design as a project and export or install the theme when ready.
 
 == Changelog ==
+
+= 0.80.56 =
+
+* Made English the source language and included French translations for Studio, its preview, and the plugin description.
 
 = 0.80.55 =
 

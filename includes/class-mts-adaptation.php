@@ -27,7 +27,7 @@ class MTS_Adaptation {
         if ( $out['maxViewport'] - $out['minViewport'] < 160 ) { return self::error(); }
         return $out;
     }
-    private static function error() { return new WP_Error('mts_invalid_adaptation','Adaptation invalide : bornes d’écran espacées d’au moins 160 px ; échelle minimale 75–100 %, maximale 100–150 %.',array('status'=>400)); }
+    private static function error() { return new WP_Error('mts_invalid_adaptation',__( 'Invalid responsive settings. Viewport bounds must be at least 160 px apart. Minimum scale: 75–100%. Maximum scale: 100–150%.', 'minimal-theme-studio' ),array('status'=>400)); }
     public static function fluid( $p, $role ) {
         $a=self::value($p);
         if('reading'===$role){return 'follow'===($a['content']??'stable');}

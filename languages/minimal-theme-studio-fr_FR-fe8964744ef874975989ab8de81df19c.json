@@ -1,0 +1,57 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/settings-ui.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Preview": [
+                "Aper\u00e7u"
+            ],
+            "Theme information": [
+                "Informations"
+            ],
+            "\u2190 Studio projects": [
+                "\u2190 Projets du Studio"
+            ],
+            "AI assistant": [
+                "Assistant IA"
+            ],
+            "External assistants": [
+                "Assistants externes"
+            ],
+            "Version ": [
+                "Version "
+            ],
+            "Project": [
+                "Projet"
+            ],
+            "1 MB \u00b7 Custom CSS: 64 KB": [
+                "1 Mo \u00b7 CSS personnalis\u00e9 : 64 Ko"
+            ],
+            "Images": [
+                "Images"
+            ],
+            "8 MB total \u00b7 SVG: 1 MB per file": [
+                "8 Mo au total \u00b7 SVG : 1 Mo par fichier"
+            ],
+            "3 MB and 4 megapixels per image \u00b7 4 MB total": [
+                "3 Mo et 4 m\u00e9gapixels par image \u00b7 4 Mo au total"
+            ],
+            "Fonts": [
+                "Polices"
+            ],
+            "4 MB per file \u00b7 8 MB total \u00b7 12 families": [
+                "4 Mo par fichier \u00b7 8 Mo au total \u00b7 12 familles"
+            ],
+            "These settings apply to the plugin. WordPress Connectors manages API keys.": [
+                "Ces r\u00e9glages concernent le plugin et ne sont pas inclus dans les th\u00e8mes export\u00e9s. Les cl\u00e9s API sont g\u00e9r\u00e9es dans les connecteurs WordPress."
+            ]
+        }
+    }
+}

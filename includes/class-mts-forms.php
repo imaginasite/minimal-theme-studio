@@ -79,12 +79,12 @@ class MTS_Forms {
     }
     public static function specimen( $id = 'example' ) {
         $id = 'mts-form-' . sanitize_html_class( $id );
-        return '<!-- wp:html --><form class="mts-form-example" action="#" method="get"><fieldset><legend>Votre demande</legend><div class="mts-form-fields">' .
-            '<div class="mts-form-field"><label for="' . $id . '-name">Nom</label><input id="' . $id . '-name" type="text" placeholder="Votre nom" autocomplete="name" aria-describedby="' . $id . '-help"><small class="form-help" id="' . $id . '-help">Le nom à utiliser pour vous répondre.</small></div>' .
-            '<div class="mts-form-field"><label for="' . $id . '-email">E-mail <span aria-hidden="true">*</span></label><input id="' . $id . '-email" type="email" placeholder="vous@exemple.fr" autocomplete="email" required></div>' .
-            '<div class="mts-form-field"><label for="' . $id . '-subject">Sujet</label><select id="' . $id . '-subject"><option>Une question</option><option>Un projet</option></select></div>' .
-            '<div class="mts-form-field"><label for="' . $id . '-message">Message</label><textarea id="' . $id . '-message" rows="3" placeholder="Votre message"></textarea></div>' .
-            '<div class="mts-form-field"><label><input type="checkbox"> Je souhaite être recontacté.</label><label><input type="radio" name="' . $id . '-contact" value="email" checked> Par e-mail</label><label><input type="radio" name="' . $id . '-contact" value="phone"> Par téléphone</label></div>' .
-            '</div></fieldset><div class="mts-form-actions"><input type="submit" value="Envoyer"></div></form><!-- /wp:html -->';
+        return '<!-- wp:html --><form class="mts-form-example" action="#" method="get"><fieldset><legend>' . esc_html__( 'Your request', 'minimal-theme-studio' ) . '</legend><div class="mts-form-fields">' .
+            '<div class="mts-form-field"><label for="' . $id . '-name">' . esc_html__( 'Name', 'minimal-theme-studio' ) . '</label><input id="' . $id . '-name" type="text" placeholder="' . esc_attr__( 'Your name', 'minimal-theme-studio' ) . '" autocomplete="name" aria-describedby="' . $id . '-help"><small class="form-help" id="' . $id . '-help">' . esc_html__( 'The name we should use when we reply.', 'minimal-theme-studio' ) . '</small></div>' .
+            '<div class="mts-form-field"><label for="' . $id . '-email">' . esc_html__( 'Email', 'minimal-theme-studio' ) . ' <span aria-hidden="true">*</span></label><input id="' . $id . '-email" type="email" placeholder="' . esc_attr__( 'you@example.com', 'minimal-theme-studio' ) . '" autocomplete="email" required></div>' .
+            '<div class="mts-form-field"><label for="' . $id . '-subject">' . esc_html__( 'Subject', 'minimal-theme-studio' ) . '</label><select id="' . $id . '-subject"><option>' . esc_html__( 'A question', 'minimal-theme-studio' ) . '</option><option>' . esc_html__( 'A project', 'minimal-theme-studio' ) . '</option></select></div>' .
+            '<div class="mts-form-field"><label for="' . $id . '-message">Message</label><textarea id="' . $id . '-message" rows="3" placeholder="' . esc_attr__( 'Your message', 'minimal-theme-studio' ) . '"></textarea></div>' .
+            '<div class="mts-form-field"><label><input type="checkbox"> ' . esc_html__( 'Please contact me.', 'minimal-theme-studio' ) . '</label><label><input type="radio" name="' . $id . '-contact" value="email" checked> ' . esc_html__( 'By email', 'minimal-theme-studio' ) . '</label><label><input type="radio" name="' . $id . '-contact" value="phone"> ' . esc_html__( 'By phone', 'minimal-theme-studio' ) . '</label></div>' .
+            '</div></fieldset><div class="mts-form-actions"><input type="submit" value="' . esc_attr__( 'Submit', 'minimal-theme-studio' ) . '"></div></form><!-- /wp:html -->';
     }
 }

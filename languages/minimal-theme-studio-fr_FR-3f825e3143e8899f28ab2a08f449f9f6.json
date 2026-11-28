@@ -1,0 +1,558 @@
+{
+    "translation-revision-date": "2026-11-28 16:00+0000",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/app.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr_FR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Before": [
+                "Avant"
+            ],
+            "After": [
+                "Apr\u00e8s"
+            ],
+            "Heading": [
+                "Titre"
+            ],
+            "Element": [
+                "\u00c9l\u00e9ment"
+            ],
+            "Heading hierarchy": [
+                "Hi\u00e9rarchie des titres"
+            ],
+            "WordPress palettes": [
+                "Palettes WordPress"
+            ],
+            "Editor tools": [
+                "Outils de l\u2019\u00e9diteur"
+            ],
+            "Rhythm": [
+                "Rythme"
+            ],
+            "Grid": [
+                "Grille"
+            ],
+            "Components": [
+                "Composants"
+            ],
+            "Custom": [
+                "Personnalis\u00e9"
+            ],
+            "Project too large. The limit is 1 MB.": [
+                "Projet trop volumineux : limite de 1 Mo."
+            ],
+            "Size out of range for ": [
+                "Taille hors limites pour "
+            ],
+            "Typography": [
+                "Typographie"
+            ],
+            "Body text": [
+                "Texte courant"
+            ],
+            "Main heading": [
+                "Titre principal"
+            ],
+            "Section heading": [
+                "Titre de section"
+            ],
+            "Subsection": [
+                "Sous-section"
+            ],
+            "Level 4 heading": [
+                "Titre de niveau 4"
+            ],
+            "Level 5 heading": [
+                "Titre de niveau 5"
+            ],
+            "Level 6 heading": [
+                "Titre de niveau 6"
+            ],
+            "Major second \u00b7 1.125": [
+                "Seconde majeure \u00b7 1,125"
+            ],
+            "Minor third \u00b7 1.2": [
+                "Tierce mineure \u00b7 1,2"
+            ],
+            "Major third \u00b7 1.25": [
+                "Tierce majeure \u00b7 1,25"
+            ],
+            "Perfect fourth \u00b7 1.333\u2026": [
+                "Quarte juste \u00b7 1,333\u2026"
+            ],
+            "Perfect fifth \u00b7 1.5": [
+                "Quinte juste \u00b7 1,5"
+            ],
+            "WordPress font unavailable": [
+                "Police WordPress indisponible"
+            ],
+            "Drag horizontally or use the Left and Right arrows": [
+                "Glisser horizontalement ou utiliser les fl\u00e8ches gauche\/droite"
+            ],
+            "Unit": [
+                "Unit\u00e9"
+            ],
+            "Grid unit in reference pixels": [
+                "Unit\u00e9 de grille en pixels de r\u00e9f\u00e9rence"
+            ],
+            "Enter a name between 1 and 160 bytes.": [
+                "Indiquez un nom de 1 \u00e0 160 octets."
+            ],
+            "Theme name": [
+                "Nom du th\u00e8me"
+            ],
+            "Confirm": [
+                "Valider"
+            ],
+            "Cancel": [
+                "Annuler"
+            ],
+            "Edit theme name": [
+                "Modifier le nom du th\u00e8me"
+            ],
+            "Sample page": [
+                "Page d\u2019exemple"
+            ],
+            "Colors": [
+                "Couleurs"
+            ],
+            "View": [
+                "Vue"
+            ],
+            "Project saved to your account.": [
+                "Projet enregistr\u00e9 pour votre compte."
+            ],
+            "Theme colors": [
+                "Couleurs du th\u00e8me"
+            ],
+            "Preview unavailable. Reload the page.": [
+                "Aper\u00e7u indisponible. Rechargez la page."
+            ],
+            "Save failed.": [
+                "\u00c9chec de l\u2019enregistrement."
+            ],
+            "Theme installed on this site. Gutenberg customizations are preserved.": [
+                "Th\u00e8me install\u00e9 sur ce site. Les personnalisations Gutenberg sont conserv\u00e9es."
+            ],
+            " The project still needs to be saved.": [
+                " Le projet reste \u00e0 enregistrer."
+            ],
+            "Installation unavailable.": [
+                "Installation impossible."
+            ],
+            "Theme activated on this site.": [
+                "Th\u00e8me activ\u00e9 sur ce site."
+            ],
+            "Unable to activate.": [
+                "Activation impossible."
+            ],
+            "Export failed.": [
+                "\u00c9chec de l\u2019export."
+            ],
+            "Theme exported with its spacing rhythm.": [
+                "Th\u00e8me export\u00e9 avec son rythme."
+            ],
+            " Guides and handles are only shown in the editor.": [
+                " Les guides et poign\u00e9es restent dans l\u2019\u00e9diteur."
+            ],
+            "The grid already has 40 text examples.": [
+                "La grille contient d\u00e9j\u00e0 40 exemples de texte."
+            ],
+            "The grid already has 40 components. Remove an example before creating this style.": [
+                "La grille contient d\u00e9j\u00e0 40 composants. Retirez un exemple avant de cr\u00e9er ce style."
+            ],
+            "The sample page keeps its layout. Add examples in the other views.": [
+                "La page d\u2019exemple conserve sa composition. Ajoutez des exemples dans les autres vues."
+            ],
+            "+ Add to grid": [
+                "+ Ajouter \u00e0 la grille"
+            ],
+            "Change history": [
+                "Historique des modifications"
+            ],
+            "Undo": [
+                "Annuler"
+            ],
+            "Undo \u00b7 Ctrl\/Cmd+Z": [
+                "Annuler \u00b7 Ctrl\/Cmd+Z"
+            ],
+            "Redo": [
+                "R\u00e9tablir"
+            ],
+            "Redo \u00b7 Ctrl\/Cmd+Shift+Z or Ctrl+Y": [
+                "R\u00e9tablir \u00b7 Ctrl\/Cmd+Maj+Z ou Ctrl+Y"
+            ],
+            "\u2190 My projects": [
+                "\u2190 Mes projets"
+            ],
+            "Export and installation use the current settings without saving the project.": [
+                "L\u2019export et l\u2019installation utilisent les r\u00e9glages affich\u00e9s, sans enregistrer le projet."
+            ],
+            "Unsaved changes": [
+                "Modifications non enregistr\u00e9es"
+            ],
+            "Saved project": [
+                "Projet enregistr\u00e9"
+            ],
+            "Save": [
+                "Enregistrer"
+            ],
+            "Install the current settings on this site": [
+                "Installer les r\u00e9glages affich\u00e9s sur ce site"
+            ],
+            "Your account cannot install themes on this site": [
+                "Votre compte ne peut pas installer de th\u00e8mes sur ce site"
+            ],
+            "Install theme": [
+                "Installer le th\u00e8me"
+            ],
+            "Export the current settings without saving the project": [
+                "Exporter les r\u00e9glages affich\u00e9s sans enregistrer le projet"
+            ],
+            "Export .zip": [
+                "Exporter .zip"
+            ],
+            "Replace the existing theme?": [
+                "Remplacer le th\u00e8me existant ?"
+            ],
+            "The theme \u201c": [
+                "Le th\u00e8me \u00ab "
+            ],
+            "\u201d already exists in the directory ": [
+                " \u00bb existe dans le dossier "
+            ],
+            "The site uses this theme. Replacing it will change the site's appearance immediately.": [
+                "Ce th\u00e8me est utilis\u00e9 par le site. Le remplacement modifiera imm\u00e9diatement son apparence."
+            ],
+            "Files in this directory will be replaced. Gutenberg keeps saved styles and templates, which may still take precedence.": [
+                "Les fichiers de ce dossier seront remplac\u00e9s. Les styles et mod\u00e8les enregistr\u00e9s dans Gutenberg sont conserv\u00e9s et peuvent rester prioritaires."
+            ],
+            "I confirm that I want to replace this theme's files.": [
+                "Je confirme le remplacement des fichiers de ce th\u00e8me."
+            ],
+            "Replace theme": [
+                "Remplacer le th\u00e8me"
+            ],
+            "Active theme": [
+                "Th\u00e8me actif"
+            ],
+            "Theme installed": [
+                "Th\u00e8me install\u00e9"
+            ],
+            "\u201c": [
+                "\u00ab "
+            ],
+            "\u201d is ": [
+                " \u00bb est "
+            ],
+            "the active theme.": [
+                "le th\u00e8me actif."
+            ],
+            "installed while keeping the current theme active.": [
+                "install\u00e9 sans changer le th\u00e8me actif."
+            ],
+            "On this multisite, first allow the theme in Network Admin.": [
+                "Sur ce multisite, autorisez d\u2019abord le th\u00e8me dans l\u2019administration r\u00e9seau."
+            ],
+            "Done": [
+                "Terminer"
+            ],
+            "Activate theme": [
+                "Activer le th\u00e8me"
+            ],
+            "Open the editor": [
+                "Ouvrir l\u2019\u00e9diteur"
+            ],
+            "View themes": [
+                "Voir les th\u00e8mes"
+            ],
+            "Save this project before returning to the list?": [
+                "Enregistrer ce projet avant de revenir \u00e0 la liste ?"
+            ],
+            "Leave without saving": [
+                "Quitter sans enregistrer"
+            ],
+            "Save and go back": [
+                "Enregistrer et revenir"
+            ],
+            "Export unavailable. Enable the PHP zip extension.": [
+                "Export indisponible : activez l\u2019extension PHP ZipArchive."
+            ],
+            " (8 to 192 px). Reduce the base size, ratio, or rank. The preview keeps the last valid rendering.": [
+                " (8 \u00e0 192 px). R\u00e9duisez la r\u00e9f\u00e9rence, le rapport ou le rang. L\u2019aper\u00e7u conserve le dernier rendu valide."
+            ],
+            "Check the name, sizes (0.5\u201312 rem), line heights (0.8\u20133), and spacing (0\u201332 units).": [
+                "V\u00e9rifiez le nom, les tailles (0,5\u201312 rem), les interlignes (0,8\u20133) et les espaces (0\u201332 unit\u00e9s)."
+            ],
+            "Preview": [
+                "Aper\u00e7u"
+            ],
+            "Show or hide the grid \u00b7 G": [
+                "Afficher ou masquer la grille \u00b7 G"
+            ],
+            "Grid options": [
+                "Options de la grille"
+            ],
+            "Structure": [
+                "Structure"
+            ],
+            "Snapping": [
+                "Aimantation"
+            ],
+            "Snap line heights and spacing to the grid.": [
+                "Caler les interlignes et les espaces sur la grille."
+            ],
+            "Preview:": [
+                "Pr\u00e9visualisation :"
+            ],
+            "Available width": [
+                "Largeur disponible"
+            ],
+            "Phone \u00b7 375 px": [
+                "Mobile \u00b7 375 px"
+            ],
+            "Large phone \u00b7 430 px": [
+                "Grand mobile \u00b7 430 px"
+            ],
+            "Tablet \u00b7 768 px": [
+                "Tablette \u00b7 768 px"
+            ],
+            "Landscape tablet \u00b7 1,024 px": [
+                "Tablette paysage \u00b7 1 024 px"
+            ],
+            "Laptop \u00b7 1,366 px": [
+                "Ordinateur portable \u00b7 1 366 px"
+            ],
+            "Large laptop \u00b7 1,440 px": [
+                "Grand ordinateur portable \u00b7 1 440 px"
+            ],
+            "Full HD display \u00b7 1,920 px": [
+                "\u00c9cran Full HD \u00b7 1 920 px"
+            ],
+            "QHD display \u00b7 2,560 px": [
+                "\u00c9cran QHD \u00b7 2 560 px"
+            ],
+            "Zoom out to fit the selected width in the window. Disable to show at 100%. This setting only affects the preview.": [
+                "R\u00e9duire le zoom pour faire tenir la largeur choisie dans la fen\u00eatre. D\u00e9sactiver pour afficher \u00e0 100 %. Le th\u00e8me export\u00e9 reste inchang\u00e9."
+            ],
+            "Adapt": [
+                "Adapter"
+            ],
+            "View:": [
+                "Vue :"
+            ],
+            "Preview ": [
+                "Aper\u00e7u "
+            ],
+            " px \u00b7 Text ": [
+                " px \u00b7 Texte "
+            ],
+            " px \u00b7 Grid ": [
+                " px \u00b7 Grille "
+            ],
+            " \u00b7 Local heading guides ": [
+                " \u00b7 Rep\u00e8res locaux des titres "
+            ],
+            " \u00b7 Scaled view ": [
+                " \u00b7 Vue ajust\u00e9e "
+            ],
+            "AI proposal preview \u00b7 project settings are unchanged.": [
+                "Aper\u00e7u de la proposition IA \u00b7 les r\u00e9glages du projet restent inchang\u00e9s."
+            ],
+            "Close": [
+                "Fermer"
+            ],
+            "Preview of the selected view": [
+                "Aper\u00e7u de la vue s\u00e9lectionn\u00e9e"
+            ],
+            "Interactive typographic rhythm preview": [
+                "Aper\u00e7u interactif du rythme typographique"
+            ],
+            "Preparing the typography board\u2026": [
+                "Pr\u00e9paration de la planche typographique\u2026"
+            ],
+            "Direct setting\u2026": [
+                "R\u00e9glage direct\u2026"
+            ],
+            "Updating\u2026": [
+                "Mise \u00e0 jour\u2026"
+            ],
+            "Preview up to date": [
+                "Aper\u00e7u \u00e0 jour"
+            ],
+            "G: grid \u00b7 Alt + drag: free movement": [
+                "G : grille \u00b7 Alt + glisser : libre"
+            ],
+            "Inspector": [
+                "Inspecteur"
+            ],
+            "Theme settings": [
+                "Configuration du th\u00e8me"
+            ],
+            "General": [
+                "G\u00e9n\u00e9ral"
+            ],
+            "AI": [
+                "IA"
+            ],
+            "Proposal applied. Save the project to keep the changes.": [
+                "Proposition appliqu\u00e9e. Enregistrez le projet pour la conserver."
+            ],
+            "Colors and shadows": [
+                "Couleurs et ombres"
+            ],
+            "Grid and unit": [
+                "Grille et unit\u00e9"
+            ],
+            "Line height step": [
+                "Pas d\u2019interligne"
+            ],
+            "Spacing unit": [
+                "Unit\u00e9 d\u2019espacement"
+            ],
+            "Wide spacing": [
+                "Espacement large"
+            ],
+            "Transitions and animation": [
+                "Transitions et animations"
+            ],
+            "Smooth scrolling": [
+                "D\u00e9filement fluide"
+            ],
+            "Smooths scrolling to page anchors and respects reduced motion preferences.": [
+                "Adoucit les liens vers les ancres de la page et respecte la r\u00e9duction des animations."
+            ],
+            "CSS transitions": [
+                "Transitions CSS"
+            ],
+            "Smooths color, border, and shadow changes on links, buttons, and fields, and image hover effects.": [
+                "Adoucit les changements de couleur, de bordure et d\u2019ombre des liens, boutons et champs, ainsi que le survol des images."
+            ],
+            "JavaScript animations": [
+                "Animations JavaScript"
+            ],
+            "Animates accordion opening and closing and tab panel entry. The standalone script loads at the end of the page.": [
+                "Anime l\u2019ouverture et la fermeture des accord\u00e9ons et l\u2019apparition des panneaux d\u2019onglets. Script autonome charg\u00e9 en fin de page."
+            ],
+            "The preview and exported theme respect reduced motion preferences.": [
+                "L\u2019aper\u00e7u et le th\u00e8me export\u00e9 respectent la pr\u00e9f\u00e9rence de r\u00e9duction des animations."
+            ],
+            "WordPress export options": [
+                "Options WordPress \u00e0 l\u2019export"
+            ],
+            "These options control the choices available in Gutenberg. The theme palette and the five Studio size and spacing presets are still exported.": [
+                "Ces options r\u00e8glent les choix disponibles dans Gutenberg. La palette du th\u00e8me, les cinq tailles et les cinq espacements Studio restent export\u00e9s."
+            ],
+            "Studio generates no custom gradients or duotones. Disabling these palettes hides them in Gutenberg. WordPress keeps their CSS variables for existing content.": [
+                "Aucun d\u00e9grad\u00e9 ni duotone personnalis\u00e9 n\u2019est g\u00e9n\u00e9r\u00e9 par le Studio. D\u00e9sactiver ces palettes les masque dans Gutenberg ; WordPress conserve leurs variables CSS pour les contenus existants."
+            ],
+            "Default fonts": [
+                "Polices par d\u00e9faut"
+            ],
+            "Default theme font": [
+                "Police par d\u00e9faut du th\u00e8me"
+            ],
+            "Manage fonts \u2197": [
+                "G\u00e9rer les polices \u2197"
+            ],
+            "The default font was deleted. Choose another family or reinstall it in WordPress.": [
+                "La police par d\u00e9faut a \u00e9t\u00e9 supprim\u00e9e. Choisissez une autre famille ou r\u00e9installez-la dans WordPress."
+            ],
+            "Default heading font": [
+                "Police par d\u00e9faut des titres"
+            ],
+            "Theme font \u00b7 ": [
+                "Police du th\u00e8me \u00b7 "
+            ],
+            "Scale and hierarchy": [
+                "\u00c9chelle et hi\u00e9rarchie"
+            ],
+            "Reference size (px)": [
+                "Taille de r\u00e9f\u00e9rence (px)"
+            ],
+            " \u00b7 custom": [
+                " \u00b7 personnalis\u00e9e"
+            ],
+            "Restore hierarchy": [
+                "R\u00e9tablir la hi\u00e9rarchie"
+            ],
+            "Scale ratio": [
+                "Rapport de l\u2019\u00e9chelle"
+            ],
+            "Custom ratio\u2026": [
+                "Rapport personnalis\u00e9\u2026"
+            ],
+            "Custom ratio": [
+                "Rapport personnalis\u00e9"
+            ],
+            " custom sizes retained. Only linked levels follow the scale.": [
+                " taille(s) personnalis\u00e9e(s) conserv\u00e9e(s). Seuls les niveaux li\u00e9s suivent l\u2019\u00e9chelle."
+            ],
+            "Link the whole hierarchy": [
+                "Lier toute la hi\u00e9rarchie"
+            ],
+            "Sizes available in Gutenberg": [
+                "Tailles disponibles dans Gutenberg"
+            ],
+            "Exported font sizes": [
+                "Tailles de police export\u00e9es"
+            ],
+            "Small is 87.5% of the base size. Larger sizes follow the H3, H2, and H1 ranks in the selected hierarchy. Custom sizes remain specific to each element.": [
+                "Petit : 87,5 % de la r\u00e9f\u00e9rence. Les grandes tailles suivent les rangs H3, H2 et H1 de la hi\u00e9rarchie choisie. Les tailles personnalis\u00e9es restent propres aux \u00e9l\u00e9ments."
+            ],
+            "Spacing between text elements": [
+                "Espacements entre les textes"
+            ],
+            "Recommended": [
+                "Recommand\u00e9"
+            ],
+            "Airy rhythm: headings sit close to their text, with more space before groups. Follows the grid and line heights.": [
+                "Rythme a\u00e9r\u00e9 : titres proches de leur texte, grandes respirations avant les groupes. Suit la grille et les interlignes."
+            ],
+            "Follows the grid and line heights automatically. Each heading has its own spacing.": [
+                "Suit automatiquement la grille et les interlignes. Chaque titre a ses propres espacements."
+            ],
+            "Typography changed. Your custom spacing is preserved. You can restore the recommended rhythm.": [
+                "Typographie modifi\u00e9e : vos espacements personnalis\u00e9s sont conserv\u00e9s. Vous pouvez revenir au rythme recommand\u00e9."
+            ],
+            "Your custom spacing is preserved.": [
+                "Vos espacements personnalis\u00e9s sont conserv\u00e9s."
+            ],
+            "Current spacing by level": [
+                "Espaces actuels par niveau"
+            ],
+            "Current spacing by heading": [
+                "Espacements actuels par titre"
+            ],
+            "Edit ": [
+                "Modifier "
+            ],
+            "Before follows a paragraph. After precedes a paragraph. Click a level to edit it. The first H1 has no preceding space.": [
+                "Avant : apr\u00e8s un paragraphe. Apr\u00e8s : avant un paragraphe. Cliquez sur un niveau pour le modifier. Le premier H1 ne re\u00e7oit pas d\u2019espace avant."
+            ],
+            "Recommended rhythm restored for the current typography.": [
+                "Rythme recommand\u00e9 r\u00e9tabli pour la typographie actuelle."
+            ],
+            "Restore the recommended rhythm": [
+                "Revenir au rythme recommand\u00e9"
+            ],
+            "Element to edit": [
+                "\u00c9l\u00e9ment \u00e0 modifier"
+            ],
+            " \u00b7 linked to the scale": [
+                " \u00b7 li\u00e9 \u00e0 l\u2019\u00e9chelle"
+            ],
+            " \u00b7 custom size": [
+                " \u00b7 taille personnalis\u00e9e"
+            ],
+            "Reset this element": [
+                "R\u00e9initialiser cet \u00e9l\u00e9ment"
+            ]
+        }
+    }
+}
