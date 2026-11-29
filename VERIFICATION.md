@@ -2,7 +2,7 @@
 
 - `tests/group-styles.php` vérifie la migration des projets, les variantes portant le même slug, les champs hérités, les contrôles de l’inspecteur, la suppression, l’export natif et l’absence de média de démonstration. Les propositions IA, Abilities et MCP Adapter passent par la même validation. Les permissions et le rejet d’une révision obsolète sont couverts.
 - WordPress 7.1.5 et Chromium couvrent l’ajout en bas de la grille, le défilement, l’édition manuelle et par commande, Annuler/Rétablir et les deux types de retrait. Dans Gutenberg et sur le site, le thème exporté avec Studio désactivé couvre les variantes Groupe, une carte imbriquée dans une section sombre, une surcharge locale de paragraphe et un Groupe ordinaire. Le parcours rouvre les blocs après enregistrement pour vérifier leur validité.
-- Les parcours existants de l’inspecteur et des commandes passent. Plugin Check 2.2.0 passe sur les fichiers distribuables. L’assertion historique sur la palette dans `tests/design.php` échoue aussi sur `main`.
+- Les parcours existants de l’inspecteur et des commandes passent. Plugin Check 2.2.0 passe sur les fichiers distribuables. Les 43 contrôles de `tests/design.php` passent, dont le minimum de cinq couleurs, l’héritage du fond global des boutons et la surcharge explicite par un fond transparent.
 
 # Vérifications — 0.80.52
 
