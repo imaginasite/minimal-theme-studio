@@ -3,7 +3,7 @@ Tags: block themes, typography, theme design, editor styles, theme export
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.80.56
+Stable tag: 0.80.57
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,7 +55,7 @@ The studio renders an isolated preview. You can save the design as a project and
 
 == Changelog ==
 
-= Unreleased =
+= 0.80.57 =
 
 * Added named Section and Card styles to the Studio, design assistant, and WordPress Abilities. Exported themes offer both families as native Group block styles.
 
