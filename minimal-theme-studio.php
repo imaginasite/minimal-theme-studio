@@ -21,6 +21,7 @@ require_once __DIR__ . '/includes/class-mts-css.php';
 require_once __DIR__ . '/includes/class-mts-fonts.php';
 require_once __DIR__ . '/includes/class-mts-effects.php';
 require_once __DIR__ . '/includes/class-mts-images.php';
+require_once __DIR__ . '/includes/class-mts-group-styles.php';
 require_once __DIR__ . '/includes/class-mts-styles.php';
 require_once __DIR__ . '/includes/class-mts-content.php';
 require_once __DIR__ . '/includes/class-mts-elements.php';

@@ -4,6 +4,8 @@ Le champ **Modifier par une commande** de l’inspecteur utilise le fournisseur 
 
 Le point REST authentifié `POST /minimal-theme-studio/v1/command` reçoit le projet affiché, une consigne et la sélection `{type, style, part, state}`. Les raccourcis ajoutent `edits: [{part, state, style}]`, avec les propriétés natives du sous-ensemble existant. Sinon le client IA WordPress produit cette enveloppe structurée à partir des seuls réglages du composant, du nuancier et des noms/identifiants des polices disponibles. Aucun autre composant, réglage global, média, CSS libre ou création de style n’est accepté dans cette commande. Le protocole et les Abilities déjà présents permettent toujours aux clients externes de modifier les mêmes paramètres.
 
+Pour une section ou une carte déjà nommée, sélectionnez `type: "section"` ou `type: "card"`, le slug de Studio et l’une des parties `container`, `headings`, `text`, `links` ou `buttons`. L’Assistant et les Abilities acceptent `studio.createStyles` et `studio.elements` dans la même proposition. Utilisez les références de rôle de la palette du projet lors d’une adaptation.
+
 La réponse est validée par l’adaptateur natif et le modèle du projet, sans sauvegarde automatique. Le Studio applique le résultat en une étape de son historique et refuse une réponse devenue obsolète. Les champs de référence et l’adaptation responsive existants restent la source des tailles. La requête est soumise à la session et aux droits de l’inspecteur ; elle ne constitue pas un nouveau mécanisme d’authentification.
 
 # Accès IA externes — 0.77.0

@@ -154,7 +154,7 @@ class MTS_Charts {
         $p['hierarchy']=$s['hierarchy']??'regular';$ranks=MTS_Hierarchy::ranks($p['hierarchy']);
         foreach($ranks as $key=>$rank){$p['typography'][$key]=array('font'=>'inherit','size'=>MTS_Project::scale_size($p['scale'],$rank),'rank'=>$rank,'scaleLinked'=>true,'lineHeight'=>'body'===$key?($s['bodyLine']??1.5):($s['headingLine']??1.2));}
         foreach($s['alignBodyLeading']??array()as $key){$s['styles'][$key]['normal']['size']=$p['scale']['base'];$s['styles'][$key]['normal']['line']=round(MTS_Project::line_pixels($p['typography']['body'],$p['grid'])/($p['scale']['base']*16),6);}
-        $old_palette=$p['design']['palette'];$p['design']['palette']=$s['palette'];$p=MTS_Background::rebind($p,$old_palette);
+        $previous_design=$p['design'];$old_palette=$previous_design['palette'];$p['design']['palette']=$s['palette'];$p=MTS_Background::rebind($p,$old_palette);
         $p['design']['styles']=$s['styles'];
         $p['design']['shadows']=$s['shadows']??MTS_Effects::defaults();
         $p['design']['textSelections']=array();
@@ -162,8 +162,8 @@ class MTS_Charts {
         foreach($p['design']['buttonStyles']as $variant){$key='button--'.$variant['slug'];if(!isset($p['design']['styles'][$key])){$p['design']['styles'][$key]=$s['styles']['button'];unset($p['design']['styles'][$key]['disabled']);}}
         foreach($p['design']['listStyles']as $variant){$p['design']['styles'][(!empty($variant['ordered'])?'ordered-list':'list').'--'.$variant['slug']]=array('normal'=>array_replace(!empty($variant['ordered'])?array('indent'=>3,'gap'=>1):$s['styles']['list']['normal'],array('marker'=>$variant['marker'])));}
         foreach($p['design']['separatorStyles']as $variant){$key='separator--'.$variant['slug'];if(!isset($p['design']['styles'][$key])){$p['design']['styles'][$key]=$s['styles']['separator'];}}
-        foreach($p['design']['extraStyles']as $family=>$variants){foreach($variants as $variant){foreach(MTS_Styles::base_keys($family)as $key){$p['design']['styles'][$key.'--'.$variant['slug']]=$s['styles'][$key]??('heading'===$family?$s['styles'][$variant['level']??'h1']:array('normal'=>array('text'=>'palette:contrast','weight'=>'400')));}}}
-        $p['globalStyles']=MTS_Global_Styles::defaults();$p=MTS_Global_Styles::migrate($p,true);
+        foreach($p['design']['extraStyles']as $family=>$variants){if(in_array($family,MTS_Group_Styles::FAMILIES,true))continue;foreach($variants as $variant){foreach(MTS_Styles::base_keys($family)as $key){$p['design']['styles'][$key.'--'.$variant['slug']]=$s['styles'][$key]??('heading'===$family?$s['styles'][$variant['level']??'h1']:array('normal'=>array('text'=>'palette:contrast','weight'=>'400')));}}}
+        $p['globalStyles']=MTS_Global_Styles::defaults();$p=MTS_Global_Styles::migrate($p,true);$p=MTS_Group_Styles::rebind($p,$previous_design);
         $p=MTS_Project::apply_recommended($p);$p['chart']=array('id'=>$id,'signature'=>'');
         $p=MTS_Project::validate($p);if(is_wp_error($p)){return $p;}$p['chart']['signature']=self::signature($p);return $p;
     }
@@ -171,6 +171,7 @@ class MTS_Charts {
         $keys=array('hierarchy','defaultFont','headingFont','globalStyles','scale','typography','grid','rhythmMode','relations','headingGaps','spacing');$out=array_intersect_key($p,array_flip($keys));if(($out['hierarchy']??'regular')==='regular'){unset($out['hierarchy']);}
         if(($out['headingFont']??'inherit')==='inherit'){unset($out['headingFont']);}
         $out['design']=array_intersect_key($p['design'],array_flip(array('palette','styles','buttonStyles','listStyles','separatorStyles','extraStyles')));
+        foreach(MTS_Group_Styles::FAMILIES as $family)if(empty($out['design']['extraStyles'][$family]))unset($out['design']['extraStyles'][$family]);
         if(isset($p['design']['shadows'])&&!MTS_Effects::matches_default_shadows($p['design']['shadows']))$out['design']['shadows']=$p['design']['shadows'];
         if(!empty($p['design']['textSelections']))$out['design']['textSelections']=$p['design']['textSelections'];
         return $out;

@@ -453,6 +453,7 @@ msgstr "Arrière-plan"
 #: assets/design-ui.js:19
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: includes/class-mts-group-styles.php:12
 msgid "Text"
 msgstr "Texte"
 
@@ -489,12 +490,16 @@ msgstr "Avertissement"
 #: includes/class-mts-color-demo.php:8
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:11
 msgid "Headings"
 msgstr "Titres"
 
 #: includes/class-mts-color-demo.php:8
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:13
 msgid "Links"
 msgstr "Liens"
 
@@ -513,6 +518,8 @@ msgstr "Texte des boutons"
 #: includes/class-mts-color-demo.php:8
 #: includes/class-mts-color-demo.php:37
 #: assets/global-styles.js:24
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:14
 msgid "Buttons"
 msgstr "Boutons"
 
@@ -1064,6 +1071,7 @@ msgstr "Panneaux"
 #: assets/design-ui.js:17
 #: assets/design-ui.js:18
 #: assets/design-ui.js:21
+#: includes/class-mts-group-styles.php:10
 msgid "Container"
 msgstr "Conteneur"
 
@@ -2089,6 +2097,7 @@ msgid "Introduce your service, its benefits, and why it matters to your visitors
 msgstr "Présentez ici votre service, ses bénéfices et ce qui le rend utile à vos visiteurs."
 
 #: includes/class-mts-patterns.php:20
+#: includes/class-mts-group-styles.php:189
 msgid "Learn more"
 msgstr "En savoir plus"
 
@@ -6567,3 +6576,37 @@ msgstr "+ Ajouter un style"
 #: assets/styles-ui.js:45
 msgid "Add a style"
 msgstr "Ajouter un style"
+
+#: assets/design-ui.js:13
+#: assets/preview.js:51
+#: assets/preview.js:405
+#: includes/class-mts-group-styles.php:132
+msgid "Section"
+msgstr "Section"
+
+#: assets/design-ui.js:13
+#: assets/preview.js:51
+#: assets/preview.js:405
+#: includes/class-mts-group-styles.php:132
+msgid "Card"
+msgstr "Carte"
+
+#: assets/design-ui.js:195
+msgid "Add a style to customize this group."
+msgstr "Ajoutez un style pour personnaliser ce groupe."
+
+#: includes/class-mts-group-styles.php:179
+msgid "A featured card"
+msgstr "Une carte à la une"
+
+#: includes/class-mts-group-styles.php:179
+msgid "A section heading"
+msgstr "Un titre de section"
+
+#: includes/class-mts-group-styles.php:180
+msgid "A short description of the featured content."
+msgstr "Une courte description du contenu à la une."
+
+#: includes/class-mts-group-styles.php:180
+msgid "Use a section to introduce a topic and group related content."
+msgstr "Utilisez une section pour introduire un sujet et regrouper les contenus associés."

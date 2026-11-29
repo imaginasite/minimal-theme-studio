@@ -451,6 +451,7 @@ msgstr ""
 #: assets/design-ui.js:19
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: includes/class-mts-group-styles.php:12
 msgid "Text"
 msgstr ""
 
@@ -487,12 +488,16 @@ msgstr ""
 #: includes/class-mts-color-demo.php:8
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:11
 msgid "Headings"
 msgstr ""
 
 #: includes/class-mts-color-demo.php:8
 #: assets/global-styles.js:24
 #: assets/global-styles.js:36
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:13
 msgid "Links"
 msgstr ""
 
@@ -511,6 +516,8 @@ msgstr ""
 #: includes/class-mts-color-demo.php:8
 #: includes/class-mts-color-demo.php:37
 #: assets/global-styles.js:24
+#: assets/design-ui.js:16
+#: includes/class-mts-group-styles.php:14
 msgid "Buttons"
 msgstr ""
 
@@ -1062,6 +1069,7 @@ msgstr ""
 #: assets/design-ui.js:17
 #: assets/design-ui.js:18
 #: assets/design-ui.js:21
+#: includes/class-mts-group-styles.php:10
 msgid "Container"
 msgstr ""
 
@@ -2087,6 +2095,7 @@ msgid "Introduce your service, its benefits, and why it matters to your visitors
 msgstr ""
 
 #: includes/class-mts-patterns.php:20
+#: includes/class-mts-group-styles.php:189
 msgid "Learn more"
 msgstr ""
 
@@ -6564,4 +6573,38 @@ msgstr ""
 
 #: assets/styles-ui.js:45
 msgid "Add a style"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:51
+#: assets/preview.js:405
+#: includes/class-mts-group-styles.php:132
+msgid "Section"
+msgstr ""
+
+#: assets/design-ui.js:13
+#: assets/preview.js:51
+#: assets/preview.js:405
+#: includes/class-mts-group-styles.php:132
+msgid "Card"
+msgstr ""
+
+#: assets/design-ui.js:195
+msgid "Add a style to customize this group."
+msgstr ""
+
+#: includes/class-mts-group-styles.php:179
+msgid "A featured card"
+msgstr ""
+
+#: includes/class-mts-group-styles.php:179
+msgid "A section heading"
+msgstr ""
+
+#: includes/class-mts-group-styles.php:180
+msgid "A short description of the featured content."
+msgstr ""
+
+#: includes/class-mts-group-styles.php:180
+msgid "Use a section to introduce a topic and group related content."
 msgstr ""

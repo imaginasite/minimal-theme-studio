@@ -14,10 +14,10 @@ class MTS_Design {
                 array('slug'=>'accent-8','name'=>'Accent 8','color'=>'#b43843'),
                 array('slug'=>'accent-9','name'=>'Accent 9','color'=>'#986400'),
             ),
-            'shadows' => MTS_Effects::defaults(), 'styles' => array(), 'extraStyles'=>array('heading'=>array(),'body'=>array(),'tabs'=>array(),'accordion'=>array()),'textSelections'=>array(),'textExamples'=>array(),'articleOrder'=>array(), 'separatorStyles'=>array(array('slug'=>'wide','name'=>'Large'),array('slug'=>'dots','name'=>__( 'Dotted', 'minimal-theme-studio' ))), 'buttonStyles' => array(array('slug'=>'outline','name'=>__( 'Outline', 'minimal-theme-studio' ))), 'listStyles' => array(), 'canvas' => array(),
+            'shadows' => MTS_Effects::defaults(), 'styles' => array(), 'extraStyles'=>array_fill_keys(array_keys(MTS_Styles::families()),array()),'textSelections'=>array(),'textExamples'=>array(),'articleOrder'=>array(), 'separatorStyles'=>array(array('slug'=>'wide','name'=>'Large'),array('slug'=>'dots','name'=>__( 'Dotted', 'minimal-theme-studio' ))), 'buttonStyles' => array(array('slug'=>'outline','name'=>__( 'Outline', 'minimal-theme-studio' ))), 'listStyles' => array(), 'canvas' => array(),
         );
     }
-    public static function types() { return array_merge(array( 'link', 'button', 'tabs', 'accordion', 'list', 'separator' ),MTS_Content::types(),MTS_Navigation::types(),array('image','table','ordered-list')); }
+    public static function types() { return array_merge(array( 'link', 'button', 'tabs', 'accordion', 'list', 'separator' ),MTS_Content::types(),MTS_Navigation::types(),array('image','table','ordered-list'),MTS_Group_Styles::FAMILIES); }
     public static function part_blocks() {
         return array(
             'tabs-container' => 'core/tabs', 'tabs-list' => 'core/tab-list',
@@ -96,7 +96,10 @@ class MTS_Design {
             if ( ! is_array( $input['styles'] ) || count( $input['styles'] ) > count( $keys ) ) { return self::error(); }
             foreach ( $input['styles'] as $key => $states ) {
                 if ( ! in_array( $key, $keys, true ) || ! is_array( $states ) ) { return self::error(); }
+                $group_part = MTS_Group_Styles::part( $key );
+                if ( $group_part && false === strpos( $key, '--' ) ) { return self::error(); }
                 foreach ( $states as $state => $props ) {
+                    if ( $group_part && 'normal' !== $state ) { return self::error(); }
                     if ( ! in_array( $state, array( 'normal','hover','active','focus','disabled','readonly','invalid' ), true ) || ! is_array( $props ) ) { return self::error(); }
                     if('focus'===$state&&!MTS_Elements::focus_key($key)){return self::error();}
                     if(in_array($state,array('readonly','invalid'),true)&&'form'!==$key){return self::error();}
@@ -109,6 +112,7 @@ class MTS_Design {
                     }
                     $clean = array();
                     foreach ( $props as $prop => $val ) {
+                        if ( $group_part && ! in_array( $prop, MTS_Group_Styles::properties( $group_part ), true ) ) { return self::error(); }
                         if ( in_array($prop,array('indicatorVisible','indicatorHeight','indicatorColor'),true) && (('tabs'!==$key && 0!==strpos($key,'tabs--')) || 'active'!==$state) ) { return self::error(); }
                         if ( null === $val ) { if ( ! in_array( $prop, array_merge( array_keys(self::ranges()), array('text','background','borderColor','indicatorColor','indicatorVisible','font','weight','fontStyle','textTransform','decoration','marker','justify','wrap'), MTS_Effects::properties(), MTS_Images::properties(), MTS_Elements::properties() ), true ) ) { return self::error(); } $clean[$prop] = null; continue; }
                         if(in_array($prop,MTS_Elements::properties(),true)){
@@ -148,6 +152,13 @@ class MTS_Design {
                         } else { return self::error(); }
                         $clean[$prop] = $val;
                     }
+                    if ( $group_part ) {
+                        foreach ( $clean as $prop => $val ) {
+                            if ( null === $val || '' === $val ) { unset( $clean[$prop] ); }
+                            elseif ( is_array( $val ) && ! array_filter( $val, static function( $part_value ) { return null !== $part_value; } ) ) { unset( $clean[$prop] ); }
+                        }
+                        if ( ! $clean ) { continue; }
+                    }
                     $out['styles'][$key][$state] = $clean;
                 }
             }
@@ -158,7 +169,7 @@ class MTS_Design {
             foreach ( $input['canvas'] as $item ) {
                 if ( ! is_array( $item ) || ! isset( $item['id'], $item['type'] ) || ! self::slug_valid( $item['id'] ) || isset( $ids[$item['id']] ) || ! in_array( $item['type'], self::types(), true ) ) { return self::error(); }
                 $style = isset( $item['style'] ) ? $item['style'] : '';
-                if ( ! is_string( $style ) || ( '' !== $style && ( ! in_array($item['type'],array('list','ordered-list','button','separator','tabs','accordion'),true) || ! in_array( $style, array_column( 'button'===$item['type']?$out['buttonStyles']:('separator'===$item['type']?$out['separatorStyles']:(in_array($item['type'],array('list','ordered-list'),true)?array_values(array_filter($out['listStyles'],static function($s)use($item){return !empty($s['ordered'])===('ordered-list'===$item['type']);})):$out['extraStyles'][$item['type']])), 'slug' ), true ) ) ) ) { return self::error(); }
+                if ( ! is_string( $style ) || ( '' !== $style && ( ! in_array($item['type'],array_merge(array('list','ordered-list','button','separator'),array_keys(MTS_Styles::families())),true) || ! in_array( $style, array_column( 'button'===$item['type']?$out['buttonStyles']:('separator'===$item['type']?$out['separatorStyles']:(in_array($item['type'],array('list','ordered-list'),true)?array_values(array_filter($out['listStyles'],static function($s)use($item){return !empty($s['ordered'])===('ordered-list'===$item['type']);})):$out['extraStyles'][$item['type']])), 'slug' ), true ) ) ) ) { return self::error(); }
                 $out['canvas'][] = array( 'id' => $item['id'], 'type' => $item['type'], 'style' => $style ); $ids[$item['id']] = true;if(isset($item['order'])){if(!is_int($item['order'])||$item['order']<0||$item['order']>9999999999999)return self::error();$out['canvas'][count($out['canvas'])-1]['order']=$item['order'];}
             }
         }
@@ -354,7 +365,7 @@ class MTS_Design {
             if(!$nativeOrdered){if(in_array($marker,array('arrow','check','dash'),true)){$glyph=array('arrow'=>'→','check'=>'✓','dash'=>'—')[$marker];$css.=$selector.'>li::marker{content:"'.$glyph.'  ";}' ."\n";}else{$css.=$selector.'>li::marker{content:normal;}' ."\n";}}
             $css.=$selector.'>li+li{margin-block-start:'.(($props['gap']??1)*$b/16).'rem;}' ."\n";
         }
-        return MTS_Adaptation::css($css . MTS_Elements::css($p,$preview) . MTS_Navigation::css($p,$preview) . MTS_Content::css($p,$preview) . MTS_Images::css($p,$images,$preview) . MTS_Styles::css($p,$preview) . self::advanced_css( $p, $preview ) . MTS_Styles::css($p,$preview,true).MTS_Elements::focus_css($p,$preview),$p);
+        return MTS_Adaptation::css($css . MTS_Elements::css($p,$preview) . MTS_Navigation::css($p,$preview) . MTS_Content::css($p,$preview) . MTS_Images::css($p,$images,$preview) . MTS_Styles::css($p,$preview) . self::advanced_css( $p, $preview ) . MTS_Styles::css($p,$preview,true).MTS_Elements::focus_css($p,$preview),$p) . ( $preview ? MTS_Group_Styles::preview_css( $p ) : '' );
     }
     /** Native active-tab marker: independent of button borders and box spacing. */
     public static function indicator_css($selectors,$props) {
@@ -387,6 +398,7 @@ class MTS_Design {
     private static function block( $type,$html,$attrs=array() ) {return '<!-- wp:'.$type.(empty($attrs)?'':' '.wp_json_encode($attrs)).' -->'.$html.'<!-- /wp:'.$type.' -->';}
     public static function specimen( $p, $assets=null ) {
         $out='';foreach(self::design($p)['canvas']as $item){$type=$item['type'];$html=MTS_Content::specimen($type,$item['id']).MTS_Elements::specimen($type,$p,$assets).MTS_Navigation::specimen($type);$styleClass=$item['style']?' is-style-'.$item['style']:'';$styleAttrs=$item['style']?array('className'=>'is-style-'.$item['style']):array();
+            if(in_array($type,MTS_Group_Styles::FAMILIES,true)){$html=MTS_Group_Styles::specimen($item,'preview'===($assets['mode']??''));}
             if('separator'===$type){$cl=$item['style']?' is-style-'.$item['style']:'';$attrs=$item['style']?array('className'=>'is-style-'.$item['style']):array();$html=self::block('separator','<hr class="wp-block-separator has-alpha-channel-opacity'.$cl.'"/>',$attrs);}
             if('link'===$type){$html=self::block('paragraph','<p><a href="#exemple">' . esc_html__( 'A link to explore', 'minimal-theme-studio' ) . '</a></p>');}
             if('button'===$type){$cl=$item['style']?' is-style-'.$item['style']:'';$attrs=$item['style']?array('className'=>'is-style-'.$item['style']):array();$html=self::block('buttons','<div class="wp-block-buttons">'.self::block('button','<div class="wp-block-button'.$cl.'"><a class="wp-block-button__link wp-element-button" href="#exemple">' . esc_html__( 'Explore', 'minimal-theme-studio' ) . '</a></div>',$attrs).'</div>');}

@@ -35,5 +35,13 @@ $s=MTS_Commands::scope($p,array('type'=>'h1'));$r=MTS_Commands::apply($p,$s,arra
 $r=MTS_Commands::response($p,$s,'{"summary":"Rang 7.","edits":[{"part":"label","state":"normal","values":{"rank":7}}]}');controls_check(!is_wp_error($r)&&$r['project']['typography']['h1']['rank']===7,'The single AI response format applies rank controls');
 $c=MTS_Commands::context($p,$s);controls_check($c['protocol']==='inspector-controls-v2'&&in_array(7,$c['controls']['rank']['accepts']['enum'],true)&&$c['controls']['rank']['label']===__( 'Scale rank', 'minimal-theme-studio' ),'A small model receives the UI label and exact rank values');controls_check(!isset($c['styleSchema'],$c['rawCurrentProject'])&&isset($c['shadows'][0]['value']),'AI sees one vocabulary and available shadow presets');
 $r=control_edit($p,'button',array('shadowCustom'=>array('blur'=>18)));controls_check(!is_wp_error($r)&&$r['project']['design']['styles']['button']['normal']['shadow']==='custom'&&$r['project']['design']['styles']['button']['normal']['shadowCustom']['blur']===18.0,'A partial custom-shadow change preserves the other fields and enables its custom mode');
-foreach(array_merge(array('h1','h2','h3','h4','h5','h6','body'),MTS_Design::types())as $type){$scope=MTS_Commands::scope($p,array('type'=>$type));$context=MTS_Commands::context($p,$scope);controls_check(strlen(wp_json_encode($context))<55000,'Compact component context: '.$type);}
+$named=$p;
+foreach(MTS_Group_Styles::FAMILIES as $family)$named['design']['extraStyles'][$family][]=array('slug'=>'example','name'=>'Example');
+foreach(array_merge(array('h1','h2','h3','h4','h5','h6','body'),MTS_Design::types())as $type){
+    $selection=array('type'=>$type);
+    if(in_array($type,MTS_Group_Styles::FAMILIES,true))$selection['style']='example';
+    $scope=MTS_Commands::scope($named,$selection);
+    $context=MTS_Commands::context($named,$scope);
+    controls_check(strlen(wp_json_encode($context))<55000,'Compact component context: '.$type);
+}
 echo "$n inspector command control checks passed.\n";

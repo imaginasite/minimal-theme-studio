@@ -171,3 +171,13 @@ html[data-mts-mode="page"]:not([data-mts-comparison="on"]) .mts-landing-page{mar
 #mts-tools .mts-article-move button:focus-visible{outline:2px solid #0891b2;outline-offset:1px;}
 #mts-tools .mts-article-move button:disabled{opacity:.28;cursor:default;}
 #mts-tools .mts-article-move{z-index:5;}
+
+[data-mts-component-type="card"] > .wp-block-group {
+    max-inline-size: 24rem;
+}
+[data-mts-component-type="card"] > .wp-block-group > .wp-block-image img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}

@@ -4,7 +4,9 @@
     const __ = globalThis.wp?.i18n?.__ ?? (message => message);
     const {createElement:el,useState,useRef,useEffect}=wp.element;
     const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’]/g,"'").trim();
+    const groupParts={container:['conteneur','container'],headings:['titres','titre','headings','heading'],text:['texte','text','paragraphes','paragraphs'],links:['liens','lien','links','link'],buttons:['boutons','bouton','buttons','button']};
     const partAliases={
+        section:groupParts,card:groupParts,
         form:{placeholder:['placeholder','texte indicatif'],submit:["bouton d'envoi",'bouton envoyer','submit','bouton'],labels:['libelles','labels','label','legende'],help:['texte aide',"texte d'aide",'aide','help'],choice:['cases et radios','cases','radios','checkbox'],group:['fieldset','groupe','group'],error:["message d'erreur",'message erreur','erreurs'],label:['champs','champ','inputs','input']},
         tabs:{list:["barre d'onglets",'barre des onglets','barre','tab list'],panels:['panneaux','panels'],panel:['panneau','panel'],container:['conteneur','container'],label:['onglets','onglet','tab']},
         accordion:{panel:['panneau','contenu','panel'],item:['element','item'],container:['conteneur','container'],label:['titre','entete','heading']},
@@ -40,7 +42,7 @@
         source=normalize(source).replace(/(\d),(\d)/g,'$1.$2').replace(/\b(font|line|letter|text|border|background)[ _]+(weight|size|family|height|spacing|style|transform|decoration|color|radius|width)\b/g,'$1-$2').replace(/\btoutes? les bordures\b/g,'border').replace(/\btous les elements\b/g,'');
         const clauses=source.split(/[;\n]+/).map(s=>s.trim()).filter(Boolean),edits=[];
         if(!clauses.length)return null;
-        let part=selection.part||'label',state=selection.state||'normal',explicitPart=false;
+        let part=selection.part||(partAliases[selection.type]===groupParts?'container':'label'),state=selection.state||'normal',explicitPart=false;
         for(let rest of clauses){
             const style={},values={};let count=0,explicitState=false;
             for(let i=0;i<3;i++){

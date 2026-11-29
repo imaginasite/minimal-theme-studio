@@ -21,14 +21,14 @@ class MTS_Exporter {
         $screenshot=MTS_Images::screenshot($project['themeInfo']['screenshotId']??0);if(is_wp_error($screenshot))return $screenshot;
         $budget=MTS_Limits::total($screenshot+$images['files'],MTS_Limits::EXPORT_IMAGES_BYTES,__( 'Project images', 'minimal-theme-studio' ));if(is_wp_error($budget))return $budget;
         $budget=MTS_Limits::total($screenshot+$fonts['files']+$images['files'],MTS_Limits::ASSETS_BYTES,__( 'Theme assets', 'minimal-theme-studio' ));if(is_wp_error($budget)){return $budget;}
-        return $screenshot + $fonts['files'] + $images['files'] + MTS_Patterns::files($project) + MTS_Adaptation::export_files($project) + MTS_Motion::files($project) + MTS_Styles::editor_files($project) + self::parts() + array(
+        return $screenshot + $fonts['files'] + $images['files'] + MTS_Patterns::files($project) + MTS_Adaptation::export_files($project) + MTS_Motion::files($project) + MTS_Styles::editor_files($project) + MTS_Group_Styles::files($project) + self::parts() + array(
             'style.css' => $header,
             'theme.json' => wp_json_encode( $theme, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n",
             'templates/index.html' => self::template( $loop, $project ),
             'templates/single.html' => self::template( $single, $project ),
             'templates/page.html' => self::template( $single, $project ),
             'templates/typography.html' => self::template( MTS_Project::specimen( $project, $images ), $project ),
-            'functions.php' => self::bootstrap() . self::image_css_setup($images) . MTS_Adaptation::export_setup($project) . MTS_Design::theme_setup( $project ) . MTS_Patterns::setup($project) . MTS_Motion::setup($project),
+            'functions.php' => self::bootstrap() . self::image_css_setup($images) . MTS_Adaptation::export_setup($project) . MTS_Design::theme_setup( $project ) . MTS_Group_Styles::setup( $project ) . MTS_Patterns::setup($project) . MTS_Motion::setup($project),
             'README.txt' => self::readme( $name ),
         );
     }

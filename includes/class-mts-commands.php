@@ -3,7 +3,7 @@
 if(!defined('ABSPATH'))exit;
 class MTS_Commands {
     private static function error($message){return new WP_Error('mts_command',$message,array('status'=>400));}
-    private static function parts(){return array(
+    private static function parts(){return array_fill_keys(MTS_Group_Styles::FAMILIES,MTS_Group_Styles::parts())+array(
         'form'=>array('label'=>__( 'Fields', 'minimal-theme-studio' ),'labels'=>__( 'Labels', 'minimal-theme-studio' ),'help'=>__( 'Help', 'minimal-theme-studio' ),'placeholder'=>'Placeholder','choice'=>__( 'Checkboxes and radio buttons', 'minimal-theme-studio' ),'group'=>__( 'Group', 'minimal-theme-studio' ),'error'=>__( 'Error', 'minimal-theme-studio' ),'submit'=>__( 'Submit button', 'minimal-theme-studio' )),
         'tabs'=>array('label'=>__( 'Tab', 'minimal-theme-studio' ),'list'=>__( 'Tab bar', 'minimal-theme-studio' ),'panel'=>__( 'Panel', 'minimal-theme-studio' ),'panels'=>__( 'Panels', 'minimal-theme-studio' ),'container'=>__( 'Container', 'minimal-theme-studio' )),
         'accordion'=>array('label'=>__( 'Heading', 'minimal-theme-studio' ),'panel'=>__( 'Panel', 'minimal-theme-studio' ),'item'=>__( 'Element', 'minimal-theme-studio' ),'container'=>__( 'Container', 'minimal-theme-studio' )),
@@ -20,16 +20,17 @@ class MTS_Commands {
         if('form'===$type&&'labels'===$part)return 'form-label';
         if('caption'===$part)return 'caption';
         if('quote'===$type&&'signature'===$part)return 'quote-cite';
-        $key='label'===$part?$type:$type.'-'.$part;
+        $key=in_array($type,MTS_Group_Styles::FAMILIES,true)?MTS_Group_Styles::target($type,$part):('label'===$part?$type:$type.'-'.$part);
         if($style)$key=(preg_match('/^h[1-6]$/D',$type)?'heading':$key).'--'.$style;
         return $key;
     }
     public static function scope($project,$selection){
         if(!is_array($selection)||array_diff(array_keys($selection),array('type','style','part','state','flow')))return self::error(__( 'Invalid selection.', 'minimal-theme-studio' ));
-        $type=$selection['type']??'';$style=$selection['style']??'';$part=$selection['part']??'label';$state=$selection['state']??'normal';
+        $type=$selection['type']??'';$style=$selection['style']??'';$part=$selection['part']??(in_array($type,MTS_Group_Styles::FAMILIES,true)?'container':'label');$state=$selection['state']??'normal';
         if(!is_string($type)||!in_array($type,array_merge(array('body','h1','h2','h3','h4','h5','h6'),MTS_Design::types()),true)||!is_string($style)||strlen($style)>48||!is_string($part)||!is_string($state))return self::error(__( 'Invalid selection.', 'minimal-theme-studio' ));
         $names=array('body'=>__( 'Paragraph', 'minimal-theme-studio' ),'link'=>__( 'Link', 'minimal-theme-studio' ),'button'=>__( 'Button', 'minimal-theme-studio' ),'list'=>__( 'List', 'minimal-theme-studio' ),'ordered-list'=>__( 'Numbered list', 'minimal-theme-studio' ),'separator'=>__( 'Separator', 'minimal-theme-studio' ),'preformatted'=>__( 'Preformatted text', 'minimal-theme-studio' ),'caption'=>__( 'Caption', 'minimal-theme-studio' ));
         $labels=self::parts()[$type]??array('label'=>$names[$type]??strtoupper($type));
+        if(in_array($type,MTS_Group_Styles::FAMILIES,true)&&''===$style)return self::error(__( 'Add a style to customize this group.', 'minimal-theme-studio' ));
         if(!isset($labels[$part]))return self::error(__( 'Unknown part. Select the element again.', 'minimal-theme-studio' ));
         $targets=MTS_Theme_Patch::targets($project);$parts=array();
         foreach($labels as $id=>$label){$key=self::target($type,$style,$id);if(!in_array($key,$targets,true))return self::error(__( 'Unknown style. Select the element again.', 'minimal-theme-studio' ));$parts[$id]=array('target'=>$key,'label'=>$label,'states'=>MTS_Theme_Patch::states($key));}

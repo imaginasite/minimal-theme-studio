@@ -505,6 +505,12 @@ Les onglets Page de démonstration / Atelier et le sélecteur Textes d’essai s
 
 La vue **Composants** propose **+ Ajouter à la grille** en haut, à côté du sélecteur, et en bas de la planche. Les deux boutons ont les mêmes choix et les mêmes limites. Les exemples ajoutés précédemment sont conservés, ainsi que leur suppression. Ils restent les seuls exemples ajoutables ou supprimables : les autres compositions sont fixes.
 
+### Styles de section et de carte
+
+Dans **Composants → Ajouter à la grille**, choisissez **Section** ou **Carte**. L’exemple apparaît en bas de la planche et le Studio défile jusqu’à lui. Sous le titre de l’inspecteur, utilisez **+ Ajouter un style**, nommez-le, puis choisissez la partie à modifier parmi **Conteneur**, **Titres**, **Texte**, **Liens** et **Boutons**. Un champ vide suit les styles du thème et du conteneur parent. Le conteneur accepte notamment les couleurs, les bordures, les arrondis, les ombres, les marges, le padding et l’intervalle entre blocs. Le retrait d’un exemple laisse son style disponible. La suppression d’un style remet ses exemples sur **Par défaut**. Ces opérations suivent l’historique Annuler/Rétablir.
+
+Après export, sélectionnez un bloc **Groupe** dans Gutenberg et choisissez le style nommé sous **Styles**. Les deux familles ont des identifiants distincts dans les fichiers `styles/*.json` et suivent les références du projet. La carte peut conserver ses couleurs et ses réglages à l’intérieur d’une section sombre. Les réglages locaux d’un bloc dans Gutenberg gardent la priorité. Dans le modèle Typographie exporté, l’image de démonstration de la carte devient un bloc Image vide.
+
 L’inspecteur permet maintenant les mêmes choix et la même gestion des styles dans toutes les vues : création et suppression des variantes disponibles, modification des propriétés et sélection des états. Le renvoi vers l’atelier disparaît. Choisir une variante pour un exemple de la page ou de la hiérarchie est une affectation temporaire d’aperçu. Les propriétés et les définitions de variantes sont partagées avec le projet et exportées ; aucun exemple fixe supplémentaire ni affectation temporaire n’est enregistré dans la liste des composants. Le survol/focus demandé s’affiche sur l’exemple de la page ; les comparaisons côte à côte restent réservées aux composants.
 
 Le format du projet et le générateur du thème sont conservés. Cette organisation ne permet ni de réécrire les contenus ni de construire une page.
@@ -1076,8 +1082,11 @@ WP_ROOT=/chemin/vers/wordpress php tests/design.php
 WP_ROOT=/chemin/vers/wordpress php tests/presets.php
 WP_ROOT=/chemin/vers/wordpress php tests/layout.php
 WP_ROOT=/chemin/vers/wordpress php tests/component-parts.php
+WP_ROOT=/chemin/vers/wordpress php tests/group-styles.php
 WP_ROOT=/chemin/vers/wordpress MTS_TEST_FONT=/chemin/vers/une-police.woff2 php tests/font-library.php
 ```
+
+Le parcours `tests/group-styles-browser.cjs` utilise Playwright sur une installation jetable avec `MTS_QA_URL`, `MTS_QA_USER` et `MTS_QA_PASSWORD`. Pour le parcours Gutenberg, lancez d’abord `tests/group-styles.php` avec `MTS_GROUP_FIXTURE` pointant vers un fichier JSON temporaire. Il contient le ZIP à activer et le balisage d’une page de test. Désactivez le Studio sur ce site, puis passez l’identifiant de cette page dans `MTS_QA_POST`.
 
 Voir `VERIFICATION.md`. Licence GPL-2.0-or-later.
 

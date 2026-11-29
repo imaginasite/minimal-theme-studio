@@ -16,6 +16,15 @@
             "Error": [
                 "Erreur"
             ],
+            "Headings": [
+                "Titres"
+            ],
+            "Links": [
+                "Liens"
+            ],
+            "Buttons": [
+                "Boutons"
+            ],
             "Link": [
                 "Lien"
             ],
@@ -474,6 +483,15 @@
             ],
             " \u00b7 size: ": [
                 " \u00b7 taille : "
+            ],
+            "Section": [
+                "Section"
+            ],
+            "Card": [
+                "Carte"
+            ],
+            "Add a style to customize this group.": [
+                "Ajoutez un style pour personnaliser ce groupe."
             ]
         }
     }

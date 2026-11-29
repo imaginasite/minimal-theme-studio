@@ -47,6 +47,12 @@ class MTS_Parameter_Schema {
     }
     public static function read($p,$path,$schema){
         $parts=explode('.',$path);if(($parts[0]??'')==='design'&&($parts[1]??'')==='styles'&&isset($parts[2])&&!in_array($parts[2],MTS_Theme_Patch::targets($p),true))return new WP_Error('mts_parameter_schema',__( 'Unknown target: ', 'minimal-theme-studio' ).$parts[2],array('status'=>400));
+        $part=($parts[0]??'')==='design'&&($parts[1]??'')==='styles'&&isset($parts[2])?MTS_Group_Styles::part($parts[2]):null;
+        if($part){
+            $style=self::style();
+            $style['properties']=array_intersect_key($style['properties'],array_flip(MTS_Group_Styles::properties($part)));
+            $schema['properties']['design']['properties']['styles']['additionalProperties']=self::obj(array('normal'=>$style));
+        }
         $value=$p;$exists=true;foreach($path===''?array():explode('.',$path)as $key){if(isset($schema['properties'][$key]))$schema=$schema['properties'][$key];elseif(is_array($schema['additionalProperties']??null))$schema=$schema['additionalProperties'];elseif(isset($schema['items'])&&ctype_digit($key))$schema=$schema['items'];else return new WP_Error('mts_parameter_schema',__( 'Unknown setting: ', 'minimal-theme-studio' ).$path,array('status'=>400));if(is_array($value)&&array_key_exists($key,$value))$value=$value[$key];else{$exists=false;$value=null;}}
         return array('path'=>$path,'schema'=>$schema,'current'=>$value,'hasValue'=>$exists,'notes'=>array('Lengths in raw changes use the stored Studio units, not native theme.json units.','Lists replace, objects merge, null clears supported local overrides.','Model validation remains authoritative for cross-field constraints, states, assets and collection limits.','No active theme or provider credentials are controlled by project parameters.'));
     }

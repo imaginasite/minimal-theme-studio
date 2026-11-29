@@ -55,6 +55,10 @@ The studio renders an isolated preview. You can save the design as a project and
 
 == Changelog ==
 
+= Unreleased =
+
+* Added named Section and Card styles to the Studio, design assistant, and WordPress Abilities. Exported themes offer both families as native Group block styles.
+
 = 0.80.56 =
 
 * Made English the source language and included French translations for Studio, its preview, and the plugin description.

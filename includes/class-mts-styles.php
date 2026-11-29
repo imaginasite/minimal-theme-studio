@@ -11,7 +11,7 @@ class MTS_Styles {
         $sorted=$input;$expected=self::article_keys();sort($sorted);sort($expected);
         return $sorted===$expected?$input:self::error();
     }
-    public static function families(){return array('heading'=>'core/heading','body'=>'core/paragraph','tabs'=>'core/tabs','accordion'=>'core/accordion');}
+    public static function families(){return array('heading'=>'core/heading','body'=>'core/paragraph','tabs'=>'core/tabs','accordion'=>'core/accordion')+array_fill_keys(MTS_Group_Styles::FAMILIES,'core/group');}
     /** Upgrade formerly shared styles without losing any saved specimen assignment. */
     public static function scope_headings($input){
         $d=$input['design']??null;$old=$d['extraStyles']['heading']??null;
@@ -63,12 +63,16 @@ class MTS_Styles {
             foreach($styles as $style){
                 if(!is_array($style)||!isset($style['slug'],$style['name'])||!is_string($style['slug'])||!preg_match('/^[a-z][a-z0-9-]{0,47}$/D',$style['slug'])||isset($seen[$style['slug']])||!is_string($style['name'])||!trim($style['name'])||strlen($style['name'])>100){return self::error();}
                 $clean=array('slug'=>$style['slug'],'name'=>sanitize_text_field($style['name']));
+                if(in_array($family,MTS_Group_Styles::FAMILIES,true)&&(''===$clean['name']||false!==strpos($clean['slug'],'--')||'-'===substr($clean['slug'],-1)))return self::error();
                 if(isset($style['level'])){if('heading'!==$family||!is_string($style['level'])||!preg_match('/^h[1-6]$/D',$style['level']))return self::error();$clean['level']=$style['level'];}
                 $out[$family][]=$clean;$seen[$style['slug']]=true;
             }
         }$counts=array();foreach($out['heading']as $style){$level=$style['level']??'legacy';$counts[$level]=($counts[$level]??0)+1;if($counts[$level]>16)return self::error();}return $out;
     }
     public static function base_keys($family){
+        if(in_array($family,MTS_Group_Styles::FAMILIES,true)){
+            return array_map(static function($part)use($family){return MTS_Group_Styles::target($family,$part);},array_keys(MTS_Group_Styles::parts()));
+        }
         $keys=array($family);
         if(in_array($family,array('tabs','accordion'),true)){foreach(array_keys(MTS_Design::part_blocks())as $part){if(0===strpos($part,$family.'-')){$keys[]=$part;}}}
         return $keys;
@@ -78,7 +82,7 @@ class MTS_Styles {
     }
     public static function resolve($p,$key,$state){
         foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){foreach(self::base_keys($family)as $base){
-            if($key===$base.'--'.$s['slug']){$props=array_replace(MTS_Design::effective($p,'heading'===$family?($s['level']??$base):$base,$state),$p['design']['styles'][$key][$state]??array());if(isset($props['sizeRank']))$props['size']=min(6,MTS_Project::scale_size($p['scale'],(int)$props['sizeRank']));return $props;}
+            if($key===$base.'--'.$s['slug']){if(in_array($family,MTS_Group_Styles::FAMILIES,true))return $p['design']['styles'][$key][$state]??array();$props=array_replace(MTS_Design::effective($p,'heading'===$family?($s['level']??$base):$base,$state),$p['design']['styles'][$key][$state]??array());if(isset($props['sizeRank']))$props['size']=min(6,MTS_Project::scale_size($p['scale'],(int)$props['sizeRank']));return $props;}
         }}}return null;
     }
     public static function validate_selections($input,$extra,$examples=array()){
@@ -102,6 +106,7 @@ class MTS_Styles {
     }
     public static function theme_json($json,$p){
         foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){
+            if(in_array($family,MTS_Group_Styles::FAMILIES,true))continue;
             if('heading'===$family&&!empty($s['level'])){
                 $props=MTS_Design::effective($p,'heading--'.$s['slug']);
                 $rule=MTS_Design::css_props($props,$p['grid']['base']).($props['customCss']??'');
@@ -126,6 +131,7 @@ class MTS_Styles {
     public static function css($p,$preview=false,$advanced=false){
         $css='';$b=$p['grid']['base'];
         foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){foreach(self::base_keys($family)as $base){
+            if(in_array($family,MTS_Group_Styles::FAMILIES,true))continue;
             $key=$base.'--'.$s['slug'];$selector=self::selector($family,$base,$s['slug'],$s['level']??'');
             $states=array('normal');if($base===$family&&in_array($family,array('tabs','accordion'),true)){$states=array('normal','hover','active');}
             foreach($states as $state){
@@ -173,7 +179,7 @@ JS;
     }
     public static function setup($p){
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- Serialize the style slug and label as PHP literals in the exported theme's functions.php.
-        $code='';foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){$code.="    register_block_style( '".self::families()[$family]."', ".var_export(array('name'=>$s['slug'],'label'=>$s['name'].('heading'===$family&&!empty($s['level'])?' · '.strtoupper($s['level']):'')),true)." );\n";}}
+        $code='';foreach($p['design']['extraStyles']??array()as $family=>$styles){foreach($styles as $s){if(in_array($family,MTS_Group_Styles::FAMILIES,true))continue;$code.="    register_block_style( '".self::families()[$family]."', ".var_export(array('name'=>$s['slug'],'label'=>$s['name'].('heading'===$family&&!empty($s['level'])?' · '.strtoupper($s['level']):'')),true)." );\n";}}
         $out=$code?"add_action( 'init', function () {\n".$code."} );\n":'';
         if(self::editor_files($p))$out.="add_action( 'enqueue_block_editor_assets', function () {\n    wp_enqueue_script( 'mts-heading-styles', get_theme_file_uri( 'assets/editor-heading-styles.js' ), array( 'wp-blocks', 'wp-data', 'wp-dom-ready' ), hash_file( 'sha256', get_theme_file_path( 'assets/editor-heading-styles.js' ) ), true );\n} );\n";
         return $out;

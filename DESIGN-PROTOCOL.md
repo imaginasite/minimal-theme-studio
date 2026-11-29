@@ -89,4 +89,8 @@ Le chat reçoit un résumé et les descriptions des éléments concernés, sans 
 
 Le modèle choisit des paramètres ; le plugin calcule les tailles liées, le rythme et le responsive. Une proposition globale peut choisir une charte puis adapter les fondations, au lieu de renseigner chaque composant. Le budget de sortie est de 2 048 tokens par défaut, avec choix explicite de 4 096 ou 8 192 dans Paramètres IA, sans deuxième appel automatique. Les modèles doivent produire du texte JSON valide ; les images nécessitent toujours une capacité visuelle.
 
+### Sections et cartes
+
+Le catalogue `groupStyles` indique les deux familles du bloc `core/group`, leurs variantes et leurs parties. Une proposition peut créer `{ "type": "section", "slug": "dark", "name": "Sombre" }` dans `studio.createStyles` et renseigner simultanément `studio.elements.section--dark.normal` pour le conteneur ou `studio.elements.section-links--dark.normal` pour les liens. Les autres suffixes sont `headings`, `text` et `buttons`. Le bloc Groupe de base reste neutre. Les variations exportées portent le préfixe `mts-section-` ou `mts-card-`. Pour garder l’héritage, omettez les propriétés inchangées et envoyez `null` pour effacer une surcharge. Prévisualisez la proposition avec la révision courante avant de l’enregistrer.
+
 Les tests utilisent des fournisseurs déterministes dans le vrai client WordPress : ils vérifient le protocole et les protections, pas la qualité créative ni le taux de réussite d’un petit modèle local particulier.
